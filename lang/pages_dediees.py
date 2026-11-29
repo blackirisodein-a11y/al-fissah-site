@@ -108,6 +108,62 @@ PAGES = {
     temoignages=[7, 5, 0],
     faq=[Q_ESSAI, Q_PREREQUIS, Q_LANGUE, Q_DUO, Q_SESSION, Q_LIVRES],
  ),
+ # 29/11/2026, seconde série : la lecture (« apprendre l'arabe coranique en ligne », 43ᵉ) et les Mutûn.
+ 'cours-lecture-arabe': dict(
+    titre="Cours de lecture de l'arabe en ligne",
+    title="Cours de lecture de l'arabe en ligne : lire avec fluidité, jusqu'au Coran — Al-Fissah",
+    desc="Vous déchiffrez l'arabe mais lentement ? Cours en ligne pour lire avec fluidité, rapidité et précision, et aborder la lecture du Coran avec aisance. Essai gratuit.",
+    lead="Vous savez déjà déchiffrer, mais votre lecture reste lente ou hésitante ? Une méthode progressive pour lire l'arabe avec fluidité, jusqu'à la lecture du Coran.",
+    faits=["Fluidité", "Rapidité", "Précision", "Professeur du même sexe"],
+    prog='lecture', insc='programme=lecture',
+    sections=[
+      ("La méthode facile pour maîtriser la lecture", """<p>Ce programme est conçu pour les personnes qui ont déjà acquis les bases de la lecture arabe, mais qui souhaitent la perfectionner. Certains élèves savent lire, mais leur lecture reste lente, hésitante ou comporte encore des erreurs : la méthode les fait progresser étape par étape, grâce à un apprentissage structuré.</p>
+<p>Le programme permet notamment de :</p>
+<ul><li>améliorer la fluidité de la lecture ;</li><li>augmenter progressivement la vitesse de lecture ;</li><li>corriger les erreurs fréquentes ;</li><li>développer une lecture plus précise et naturelle ;</li><li>renforcer la confiance de l'élève ;</li><li>lire les textes arabes avec davantage d'aisance.</li></ul>"""),
+      ("Pour lire le Coran avec aisance", """<p>Ce programme est particulièrement adapté à ceux qui veulent se préparer à aborder avec plus d'aisance la lecture du Coran, des livres et des différents textes en arabe. Il se complète naturellement par des <a href="cours-coran-adultes.html">cours de Coran pour adultes</a> ou <a href="cours-coran-enfants.html">pour enfants</a>.</p>"""),
+      ("Vous ne savez pas encore lire ?", """<p>Les programmes de langue arabe de l'école commencent dès l'alphabet et acceptent les grands débutants, sans aucun prérequis : voir les <a href="cours-arabe-enfants.html">cours d'arabe pour enfants</a> et les <a href="cours-arabe-adultes.html">cours d'arabe pour adultes</a>. Chaque élève étudie avec un professeur du même sexe.</p>"""),
+    ],
+    temoignages=[1, 22, 3],
+    faq=[Q_ESSAI,
+         ("À qui s'adresse ce programme ?", "<p>Aux personnes qui ont déjà acquis les bases de la lecture arabe et qui veulent la perfectionner : lecture lente, hésitante ou avec des erreurs.</p>"),
+         ("Je ne sais pas du tout lire l'arabe : est-ce pour moi ?", "<p>Commencez plutôt par un programme de langue arabe : ils démarrent dès l'alphabet et acceptent les grands débutants. Le cours d'essai permet d'évaluer votre niveau.</p>"),
+         Q_SESSION, Q_MATERIEL],
+ ),
+ 'cours-mutun': dict(
+    titre="Mémorisation des Mutûn en ligne",
+    title="Mémorisation des Mutûn en ligne avec un professeur, en 5 niveaux — Al-Fissah",
+    desc="Mémorisez les textes de la science islamique en ligne : 5 niveaux progressifs (croyance, hadith, fiqh, grammaire arabe, fondements), avec l'accompagnement d'un professeur.",
+    lead="Un parcours progressif en 5 niveaux pour apprendre et mémoriser les principaux textes islamiques, avec l'accompagnement d'un professeur.",
+    faits=["5 niveaux", "Textes classiques", "Avec professeur", "Professeur du même sexe"],
+    prog='mutun', insc='programme=mutun',
+    tarifs="Le tarif de ce programme n'est pas publié sur le site : <a href=\"contact.html\">contactez l'administration</a> pour le connaître.",
+    sections=[
+      ("Un parcours progressif", """<p>Ce programme est destiné à l'apprentissage et à la mémorisation des principaux textes islamiques. Organisé en 5 niveaux, il permet à l'élève d'avancer progressivement dans l'étude de la croyance, du hadith, du fiqh, de la langue arabe et d'autres sciences islamiques. Chaque niveau comprend une sélection de textes adaptés à la progression de l'élève, à mémoriser avec l'accompagnement d'un professeur.</p>"""),
+      ("Les textes des 5 niveaux", """<p><b>Niveau 1</b> — Les annulatifs de l'Islam (Nawâqid al-Islâm) ; Les Quatre Principes ; Les Trois Fondements et leurs preuves ; Les Quarante hadiths de An-Nawawî.</p>
+<p><b>Niveau 2</b> — La Bayqûniyya (terminologie du hadith) ; Tuhfat al-Atfâl (règles du Tajwîd) ; Conditions, piliers et obligations de la prière ; Kitâb at-Tawhîd.</p>
+<p><b>Niveau 3</b> — Le poème d'Abû Ishâq Al-Ilbîrî ; Al-Âjurrûmiyya (introduction à la grammaire) ; Al-‘Aqîda Al-Wâsitiyya.</p>
+<p><b>Niveau 4</b> — Al-Waraqât (fondements de la jurisprudence) ; Ar-Rahbiyya (règles de l'héritage) ; Al-‘Aqîda At-Tahâwiyya.</p>
+<p><b>Niveau 5</b> — Bulûgh Al-Marâm (hadiths des règles juridiques) ; Zâd Al-Mustaqni‘ (jurisprudence) ; Alfiyya Ibn Mâlik (grammaire arabe).</p>"""),
+      ("Une école sans affiliation", """<p>L'école Al-Fissah se spécialise dans l'enseignement de la langue arabe, du Coran et de ses différentes matières. Elle n'a aucune affiliation politique. Chaque élève étudie avec un professeur du même sexe.</p>"""),
+    ],
+    temoignages=[],
+    faq=[Q_ESSAI,
+         ("Combien de niveaux compte le programme ?", "<p>Cinq niveaux, chacun avec une sélection de textes adaptés à la progression de l'élève.</p>"),
+         ("Quelles matières sont étudiées ?", "<p>La croyance, le hadith, le fiqh, la langue arabe et d'autres sciences islamiques.</p>"),
+         Q_SESSION, Q_MATERIEL],
+ ),
 }
 
-ORDRE = ['cours-coran-enfants', 'cours-coran-adultes', 'cours-arabe-enfants', 'cours-arabe-adultes']
+ORDRE = ['cours-coran-enfants', 'cours-coran-adultes', 'cours-arabe-enfants', 'cours-arabe-adultes', 'cours-lecture-arabe', 'cours-mutun']
+
+# Bloc « Nos cours en ligne » de l'accueil (français) : une carte par page dédiée.
+ACCUEIL = dict(
+    kick="Nos cours", h2="Nos cours en ligne", p="En direct avec un professeur, pour les enfants et les adultes.",
+    cartes={'cours-coran-enfants': ("Coran pour enfants", "Individuel, dès 30 minutes"),
+            'cours-coran-adultes': ("Coran pour adultes", "Débutants et avancés"),
+            'cours-arabe-enfants': ("Arabe pour enfants", "5 à 18 ans, 12 manuels"),
+            'cours-arabe-adultes': ("Arabe pour adultes", "Priorité à l'oral"),
+            'cours-lecture-arabe': ("Lecture de l'arabe", "Fluidité et précision"),
+            'cours-mutun': ("Mémorisation des Mutûn", "5 niveaux, avec professeur")},
+    lien="Découvrir",
+)
