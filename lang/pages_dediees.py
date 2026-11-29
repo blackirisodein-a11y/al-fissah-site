@@ -192,3 +192,51 @@ ACCUEIL = dict(
             'cours-mutun': ("Mémorisation des Mutûn", "5 niveaux, avec professeur")},
     lien="Découvrir",
 )
+
+# Page « École de langue arabe en ligne » (29/11/2026, référencement) — en français seulement.
+# Recherche visée : « école de langue arabe en ligne » (al-fissah.com en 43ᵉ position, page 5, relevé du
+# 29/11/2026). Page d'entrée qui présente l'école et mène aux six pages de cours ci-dessus. Mêmes règles :
+# uniquement des faits déjà publiés sur le site. Pas de fiche Course (ce n'est pas un cours) : FAQPage seule.
+ECOLE_SLUG = 'ecole-arabe-en-ligne'
+ECOLE = dict(
+    titre="École de langue arabe en ligne",
+    title="École de langue arabe en ligne pour enfants et adultes — Al-Fissah",
+    desc="École de langue arabe en ligne : cours en direct avec un professeur arabophone, enfants dès 5 ans et adultes, "
+         "immersion 100 % arabe, professeur du même sexe. Essai gratuit de 30 min.",
+    lead="Une véritable école arabe à la maison, pour les enfants et les adultes non arabophones : des cours en direct "
+         "avec un professeur arabophone formé, en immersion 100 % arabe, et un suivi rigoureux dans votre espace étudiant.",
+    faits=["Cours en ligne depuis 2020", "Enfants dès 5 ans et adultes", "Immersion 100 % arabe", "Professeur du même sexe"],
+    sections=[
+      ("Une vraie école, pas une simple application", """<p>Al-Fissah est une <b>école internationale de langue arabe et de Coran</b> spécialisée dans l'enseignement aux non-arabophones. Chaque élève étudie <b>en direct avec un professeur</b> : arabophone, formé à l'enseignement aux non-arabophones, et du même sexe que l'élève. Pas de vidéos à regarder seul : un enseignant qui vous écoute, vous corrige et vous fait progresser, cours après cours.</p>
+<p>Notre objectif : créer une véritable école arabe à la maison, avec une relation <b>Vous – Nous – Professeur</b>. Plus besoin de sortir ni de voyager : l'école vient chez vous, en France comme partout dans le monde.</p>"""),
+      ("Quel cours pour vous ?", """<ul>
+<li><a href="cours-arabe-enfants.html"><b>Cours d'arabe pour enfants (5 à 18 ans)</b></a> — « L'arabe entre les mains de nos enfants » : 12 manuels avec audio, images, dialogues et exercices.</li>
+<li><a href="cours-arabe-adultes.html"><b>Cours d'arabe pour adultes</b></a> — « L'arabe entre tes mains » : 8 manuels en 10 niveaux, priorité à l'oral et à la compréhension. Grands débutants acceptés.</li>
+<li><a href="cours-lecture-arabe.html"><b>Cours de lecture de l'arabe</b></a> — pour ceux qui déchiffrent déjà et veulent lire avec fluidité, jusqu'à la lecture du Coran.</li>
+<li><a href="cours-coran-enfants.html"><b>Cours de Coran pour enfants</b></a> et <a href="cours-coran-adultes.html"><b>pour adultes</b></a> — avec des professeurs diplômés, expérimentés dans l'enseignement du Livre d'Allah.</li>
+<li><a href="cours-mutun.html"><b>Mémorisation des textes (mutûn)</b></a> et <a href="programmes.html#aide-scolaire"><b>aide scolaire</b></a> pour les élèves du primaire.</li>
+</ul>"""),
+      ("Une méthode : l'immersion totale en arabe", """<p>Les cours se déroulent <b>exclusivement en arabe, dès le premier niveau</b> : écouter, parler, comprendre, sans français ni anglais. C'est ce qui permet à un non-arabophone d'avancer au mieux et de devenir à son tour arabophone.</p>
+<p>Nos programmes ont été conçus par des académiciens spécialistes de l'enseignement aux non-arabophones. Un examen à la fin de chaque livre valide le passage au niveau supérieur.</p>"""),
+      ("Un suivi comme dans une école", """<p>Après chaque cours, l'espace étudiant réunit les remarques du professeur, les devoirs et les notes. Les parents suivent l'avancement de leurs enfants et consultent le planning en direct ; chaque mois, ils reçoivent par e-mail un bilan de ce qui a été travaillé.</p>"""),
+    ],
+    tarifs="Les cours sont organisés en <b>sessions de 4 semaines</b>, renouvelables. Vous choisissez le nombre d'heures par semaine : "
+           "<b>28 €</b> pour 1 h par semaine, 48 € pour 2 h, 72 € pour 3 h, jusqu'à 168 € pour 7 h. En binôme : 36 € la session "
+           "d'1 h par semaine pour deux. Réduction de 10 % à partir de deux inscriptions dans une même famille. "
+           "<a href=\"tarifs.html\">Toutes les formules →</a>",
+    essai_h2="Commencer : un cours d'essai gratuit",
+    essai_p="Le plus simple pour découvrir l'école est de réserver un <b>cours d'essai gratuit de 30 minutes</b>, sans engagement. "
+            "Vous rencontrez un professeur et découvrez le déroulement d'un cours ; l'administration vous guide ensuite vers le bon programme.",
+    temoignages=[9, 10, 4],
+    faq_h2="Questions fréquentes sur l'école en ligne",
+    faq=[
+      ("Peut-on apprendre l'arabe en ligne en partant de zéro ?", "<p>Oui. Les programmes de langue arabe commencent dès l'alphabet et acceptent les grands débutants, enfants comme adultes, sans aucun prérequis.</p>"),
+      ("À partir de quel âge ?", "<p>Le programme pour enfants accueille les élèves de 5 à 18 ans ; les adultes suivent « L'arabe entre tes mains ».</p>"),
+      Q_LANGUE,
+      ("Mon professeur sera-t-il un homme ou une femme ?", "<p>Chaque élève étudie avec un professeur du même sexe.</p>"),
+      ("Les cours sont-ils individuels ?", "<p>Oui, en individuel, de 1 h à 7 h par semaine. La langue arabe peut aussi se suivre en binôme, avec la personne de votre choix.</p>"),
+      Q_LIVRES,
+      ("Y a-t-il un engagement ?", "<p>Non. Une session dure 4 semaines ; pour arrêter, il suffit d'en faire la demande depuis votre compte au moins 7 jours avant la fin de la session en cours.</p>"),
+    ],
+    accueil_lien="Tout savoir sur notre école de langue arabe en ligne",
+)
