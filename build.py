@@ -522,7 +522,24 @@ LD_SYMS = ''.join(f'<span class="ld-sym{" o" if o else ""}" style="left:{x}%;ani
 CLASSROOM_RAW = open(os.path.join(ROOT, 'part_classroom.html'), encoding='utf-8').read()
 sys.path.insert(0, os.path.join(ROOT, 'lang'))
 from testimonials import TESTI  # témoignages réels, en français
-import pages_dediees as DED   # 29/11/2026 : quatre pages par recherche Google, en français seulement
+import pages_dediees as DED   # 29/11/2026 : pages par recherche Google (français)
+import pages_dediees_en as DED_EN   # 29/11/2026 : les mêmes pages en anglais (adresses anglaises : SLUG)
+DED_LANGS = {'fr': DED, 'en': DED_EN}
+
+def ded_slug(c, k):
+    """Nom de fichier d'une page dédiée dans une langue : la clé (française) ou son adresse anglaise."""
+    return k if c == 'fr' else DED_LANGS[c].SLUG[k]
+
+def ded_url(c, k):
+    return f"{SITE}/{'' if c == 'fr' else c + '/'}{ded_slug(c, k)}.html"
+
+def ded_cle(page):
+    """Clé de la page dédiée dont `page` est le nom de fichier (toutes langues), sinon None."""
+    for c in DED_LANGS:
+        for k in DED_LANGS[c].ORDRE:
+            if ded_slug(c, k) == page:
+                return k
+    return None
 
 def testi_traduits(code):
     """Témoignages traduits (accord du client, 29/09/2026) : lang/testimonials_{code}.py,
@@ -551,6 +568,7 @@ class Builder:
         self.c, self.L = code, L
         self.out = ROOT if code == 'fr' else os.path.join(ROOT, code)
         self.rel = '' if code == 'fr' else '../'
+        self.D = DED_LANGS.get(code)   # pages dédiées de cette langue (None : aucune)
         os.makedirs(self.out, exist_ok=True)
 
     def rel_page(self, page):
@@ -607,11 +625,14 @@ class Builder:
     def insc_url(self, query=''):
         return (self.app_url('inscription') if APP else 'inscription.html') + (('?' + query) if query else '')
 
-    def head(self, title, desc, page, extra='', ariane=None, langs=None):
+    def head(self, title, desc, page, extra='', ariane=None, langs=None, variantes=None):
         L = self.L; m = L['meta']
         noindex = '\n<meta name="robots" content="noindex, nofollow">' if PREVIEW else ''
         pp = '' if page == 'index' else page + '.html'
         hreflang = '\n'.join(f'<link rel="alternate" hreflang="{c}" href="{SITE}/{"" if c=="fr" else c+"/"}{pp}">' for c in (langs or LANGS))
+        if variantes:
+            hreflang = '\n'.join(f'<link rel="alternate" hreflang="{c}" href="{u}">' for c, u in variantes)
+        x_default = dict(variantes)['fr'] if variantes else f'{SITE}/{pp}'
         org = json.dumps({"@context":"https://schema.org","@type":"EducationalOrganization","name":"Al-Fissah","alternateName":["École Al-Fissah","Institut Al-Fissah","AL-FISSAH","الفصاح"],"url":SITE,"logo":LOGO_ABS,
                           "description":m['org_desc'],"email":"c.alfissah@gmail.com",
                           "sameAs":["https://www.instagram.com/ecolealfissah/","https://twitter.com/AlFissah","https://www.youtube.com/@ecole-al-fissah","https://blog.al-fissah.com"]}, ensure_ascii=False)
@@ -636,7 +657,7 @@ class Builder:
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="canonical" href="{self.url(page)}">
 {hreflang}
-<link rel="alternate" hreflang="x-default" href="{SITE}/{pp}">
+<link rel="alternate" hreflang="x-default" href="{x_default}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{LOGO_ABS}">
@@ -661,7 +682,8 @@ class Builder:
 
     def langswitch(self, page):
         p = 'index.html' if page == 'index' else page + '.html'
-        cible = lambda c: p if (page not in DED.PAGES or c == 'fr') else 'programmes.html'
+        k_ded = ded_cle(page)
+        cible = lambda c: p if k_ded is None else (ded_slug(c, k_ded) + '.html' if c in DED_LANGS else 'programmes.html')
         items = ''.join(f'<a href="{self.rel}{"" if c=="fr" else c+"/"}{cible(c)}" hreflang="{c}" lang="{c}"{" class=\"on\"" if c==self.c else ""}>{LANG_NAMES[c]}</a>' for c in LANGS)
         return f'<div class="langsw"><button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false" aria-label="{self.c.upper()} — {self.L["nav"]["language"]}">{self.c.upper()}<span aria-hidden="true"> ▾</span></button><div class="langmenu">{items}</div></div>'
 
@@ -760,7 +782,7 @@ class Builder:
           <li><a href="temoignages.html">{n['temoignages']}</a></li>
           <li><a href="{self.essai_url()}">{f['essai']}</a></li>
           {self.liens_espace_eleves(f, 'profs')}
-          {''.join(f'<li><a href="{k}.html">{DED.PAGES[k]["titre"]}</a></li>' for k in DED.ORDRE) if self.c == 'fr' else ''}
+          {''.join(f'<li><a href="{ded_slug(self.c, k)}.html">{self.D.PAGES[k]["titre"]}</a></li>' for k in self.D.ORDRE) if self.D else ''}
         </ul>
       </div>
       <div>
@@ -1158,10 +1180,10 @@ class Builder:
     def nos_cours(self):
         """Accueil, en français (29/11/2026) : bloc « Nos cours en ligne », une carte par page dédiée.
         L'accueil est la page la plus forte du site : ce lien dit à Google que ces pages comptent."""
-        if self.c != 'fr':
+        if not self.D:
             return ''
-        A = DED.ACCUEIL
-        cartes = ''.join(f'<a class="nc-carte" href="{k}.html"><b>{A["cartes"][k][0]}</b><span>{A["cartes"][k][1]}</span><em>{A["lien"]} →</em></a>' for k in DED.ORDRE)
+        A = self.D.ACCUEIL
+        cartes = ''.join(f'<a class="nc-carte" href="{ded_slug(self.c, k)}.html"><b>{A["cartes"][k][0]}</b><span>{A["cartes"][k][1]}</span><em>{A["lien"]} →</em></a>' for k in self.D.ORDRE)
         return (f'<section id="nos-cours"><div class="wrap">\n'
                 f'  <div class="head center io"><span class="kick">{A["kick"]}</span><h2>{A["h2"]}</h2><p>{A["p"]}</p></div>\n'
                 f'  <div class="nc-grille io d1">{cartes}</div>\n'
@@ -1169,33 +1191,37 @@ class Builder:
 
     def liens_dedies(self, prog_id):
         """Page Programmes, en français : lien vers la ou les pages dédiées du programme (29/11/2026)."""
-        if self.c != 'fr':
+        if not self.D:
             return ''
-        ks = [k for k in DED.ORDRE if DED.PAGES[k]['prog'] == prog_id]
-        return ('<p class="pd-dedie">' + ' · '.join(f'<a href="{k}.html">{DED.PAGES[k]["titre"]} →</a>' for k in ks) + '</p>') if ks else ''
+        ks = [k for k in self.D.ORDRE if self.D.PAGES[k]['prog'] == prog_id]
+        return ('<p class="pd-dedie">' + ' · '.join(f'<a href="{ded_slug(self.c, k)}.html">{self.D.PAGES[k]["titre"]} →</a>' for k in ks) + '</p>') if ks else ''
 
     def build_dediees(self):
         """Pages dédiées (29/11/2026) : une par recherche Google visée, en français seulement (lang/pages_dediees.py)."""
-        if self.c != 'fr':
+        if not self.D:
             return
-        C = DED.COMMUN
+        D = self.D; C = D.COMMUN
+        tr = testi_traduits(self.c)   # témoignages traduits (anglais), sinon les originaux
+        etiquettes = self.L['temoignages']['tags']
         def texte(t): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)).replace('&nbsp;', ' ').replace('&amp;', '&').strip()
         def extrait(t, n=260):
             t = texte(t)
             return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + '…'
-        for k in DED.ORDRE:
-            P = DED.PAGES[k]
+        for k in D.ORDRE:
+            P = D.PAGES[k]; slug = ded_slug(self.c, k)
             faits = ''.join(f'<span>{x}</span>' for x in P['faits'])
             sections = ''.join(f'<h2>{h}</h2>{b}' for h, b in P['sections'])
-            avis = ''.join(f'<blockquote class="quote"><span class="stars">★★★★★</span><p>« {extrait(TESTI[i][3])} »</p><footer>{TESTI[i][0]} — {TESTI[i][2]}</footer></blockquote>' for i in P['temoignages'])
+            guil = ('« ', ' »') if self.c == 'fr' else ('“', '”')
+            avis = ''.join(f'<blockquote class="quote"><span class="stars">★★★★★</span><p>{guil[0]}{extrait(tr[i] if tr else TESTI[i][3])}{guil[1]}</p><footer>{TESTI[i][0]} — {etiquettes.get(TESTI[i][2], TESTI[i][2])}</footer></blockquote>' for i in P['temoignages'])
             # Sans témoignage propre au programme (Mutûn) : pas de bloc, plutôt qu'un avis hors sujet.
             bloc_avis = (f'<article class="prose dedie-bloc"><h2>{C["avis_h2"]}</h2></article>\n  <div class="quotes dedie-avis">{avis}</div>\n'
                          f'  <p class="tarif-note"><a href="temoignages.html">{C["avis_lien"]} →</a></p>') if avis else ''
             faq = ''.join(self.qa(q, a, 'prose-lite') for q, a in P['faq'])
             # « À lire aussi » (29/11/2026) : articles de l'école sur le même sujet (espace étudiant).
-            liens_articles = ''.join(f'<li><a href="{DED.ARTICLES_URL}{DED.ARTICLES[a][0]}">{DED.ARTICLES[a][1]}</a></li>' for a in DED.A_LIRE.get(k, []))
-            a_lire = f'<h2>{DED.A_LIRE_H2}</h2><ul>{liens_articles}</ul>' if liens_articles else ''
-            autres =''.join(f'<li><a href="{a}.html">{DED.PAGES[a]["titre"]}</a></li>' for a in DED.ORDRE if a != k)
+            # (articles en français : seulement sur les pages françaises)
+            liens_articles = ''.join(f'<li><a href="{D.ARTICLES_URL}{D.ARTICLES[a][0]}">{D.ARTICLES[a][1]}</a></li>' for a in getattr(D, 'A_LIRE', {}).get(k, []))
+            a_lire = f'<h2>{D.A_LIRE_H2}</h2><ul>{liens_articles}</ul>' if liens_articles else ''
+            autres = ''.join(f'<li><a href="{ded_slug(self.c, a)}.html">{D.PAGES[a]["titre"]}</a></li>' for a in D.ORDRE if a != k)
             html = f"""<div class="page-hero">
   <div class="wrap">
     <p class="crumbs"><a href="index.html">{self.L['nav']['accueil']}</a> › <a href="programmes.html">{C['crumb_prog']}</a> › {P['titre']}</p>
@@ -1223,14 +1249,15 @@ class Builder:
 """
             prog = next(p for p in self.L['progs']['items'] if p['id'] == P['prog'])
             cours = json.dumps({"@context": "https://schema.org", "@type": "Course", "name": P['titre'], "description": P['desc'],
-                                "url": self.url(k), "inLanguage": "ar", "alternateName": texte(prog['titre']),
+                                "url": self.url(slug), "inLanguage": "ar", "alternateName": texte(prog['titre']),
                                 "provider": {"@type": "EducationalOrganization", "name": "Al-Fissah", "url": SITE},
                                 **fiche_cours(P['prog'], self.url('tarifs'))}, ensure_ascii=False)
             faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": texte(a)}} for q, a in P['faq']]}, ensure_ascii=False)
             extra = f'<script type="application/ld+json">{cours}</script>\n<script type="application/ld+json">{faq_ld}</script>'
-            ariane = [(C['crumb_prog'], self.url('programmes')), (P['titre'], self.url(k))]
-            self.write(k + '.html', self.head(P['title'], P['desc'], k, extra, ariane=ariane, langs=['fr']) + self.chrome(k) + html + self.footer())
+            ariane = [(C['crumb_prog'], self.url('programmes')), (P['titre'], self.url(slug))]
+            variantes = [(c, ded_url(c, k)) for c in DED_LANGS]
+            self.write(slug + '.html', self.head(P['title'], P['desc'], slug, extra, ariane=ariane, variantes=variantes) + self.chrome(slug) + html + self.footer())
 
     def build_404(self):
         L = self.L; N = L['nf']
@@ -1451,9 +1478,11 @@ def sitemap(codes):
                 alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{SITE}/{"" if a == "fr" else a + "/"}{"" if p == "index" else p + ".html"}"/>' for a in codes)
                 pr = '1.0' if p == 'index' else ('0.8' if p in ('programmes', 'tarifs') else '0.6')
                 f.write(f'  <url><loc>{loc}</loc>{alts}<lastmod>{lastmod}</lastmod><changefreq>monthly</changefreq><priority>{pr}</priority></url>\n')
-        if 'fr' in codes:
-            for k in DED.ORDRE:
-                f.write(f'  <url><loc>{SITE}/{k}.html</loc><lastmod>{lastmod}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n')
+        for k in DED.ORDRE:
+            alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{ded_url(a, k)}"/>' for a in DED_LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{ded_url("fr", k)}"/>'
+            for c in DED_LANGS:
+                if c in codes:
+                    f.write(f'  <url><loc>{ded_url(c, k)}</loc>{alts}<lastmod>{lastmod}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n')
         f.write('</urlset>\n')
     with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8') as f:
         if PREVIEW:
