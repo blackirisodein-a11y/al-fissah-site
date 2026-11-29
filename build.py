@@ -44,7 +44,7 @@ ACCES = {  # libellés des trois accès, par langue
 }
 YEAR = '2026'
 MAIL = 'c.alfissah@gmail.com'
-ASSET_VER = '15'
+ASSET_VER = '16'
 INLINE = '--inline' in sys.argv   # pages autonomes : style, script et logos intégrés   # à incrémenter à chaque modification de style.css ou main.js
 
 # --- adresse du site : site.conf, puis --site / --preview en ligne de commande ---
@@ -869,7 +869,7 @@ class Builder:
   <div class="progs">
 {cards}  </div>
 </div></section>
-
+{self.nos_cours()}
 {videotheque}
 
 <section id="adultes"><div class="wrap split">
@@ -1155,6 +1155,18 @@ class Builder:
 '''
         self.write('mentions-legales.html', self.head(M['title'], M['desc'], 'mentions-legales') + self.chrome('mentions-legales') + html + self.footer())
 
+    def nos_cours(self):
+        """Accueil, en français (29/11/2026) : bloc « Nos cours en ligne », une carte par page dédiée.
+        L'accueil est la page la plus forte du site : ce lien dit à Google que ces pages comptent."""
+        if self.c != 'fr':
+            return ''
+        A = DED.ACCUEIL
+        cartes = ''.join(f'<a class="nc-carte" href="{k}.html"><b>{A["cartes"][k][0]}</b><span>{A["cartes"][k][1]}</span><em>{A["lien"]} →</em></a>' for k in DED.ORDRE)
+        return (f'<section id="nos-cours"><div class="wrap">\n'
+                f'  <div class="head center io"><span class="kick">{A["kick"]}</span><h2>{A["h2"]}</h2><p>{A["p"]}</p></div>\n'
+                f'  <div class="nc-grille io d1">{cartes}</div>\n'
+                f'</div></section>\n')
+
     def liens_dedies(self, prog_id):
         """Page Programmes, en français : lien vers la ou les pages dédiées du programme (29/11/2026)."""
         if self.c != 'fr':
@@ -1176,8 +1188,11 @@ class Builder:
             faits = ''.join(f'<span>{x}</span>' for x in P['faits'])
             sections = ''.join(f'<h2>{h}</h2>{b}' for h, b in P['sections'])
             avis = ''.join(f'<blockquote class="quote"><span class="stars">★★★★★</span><p>« {extrait(TESTI[i][3])} »</p><footer>{TESTI[i][0]} — {TESTI[i][2]}</footer></blockquote>' for i in P['temoignages'])
+            # Sans témoignage propre au programme (Mutûn) : pas de bloc, plutôt qu'un avis hors sujet.
+            bloc_avis = (f'<article class="prose dedie-bloc"><h2>{C["avis_h2"]}</h2></article>\n  <div class="quotes dedie-avis">{avis}</div>\n'
+                         f'  <p class="tarif-note"><a href="temoignages.html">{C["avis_lien"]} →</a></p>') if avis else ''
             faq = ''.join(self.qa(q, a, 'prose-lite') for q, a in P['faq'])
-            autres = ''.join(f'<li><a href="{a}.html">{DED.PAGES[a]["titre"]}</a></li>' for a in DED.ORDRE if a != k)
+            autres =''.join(f'<li><a href="{a}.html">{DED.PAGES[a]["titre"]}</a></li>' for a in DED.ORDRE if a != k)
             html = f"""<div class="page-hero">
   <div class="wrap">
     <p class="crumbs"><a href="index.html">{self.L['nav']['accueil']}</a> › <a href="programmes.html">{C['crumb_prog']}</a> › {P['titre']}</p>
@@ -1191,11 +1206,9 @@ class Builder:
   <article class="prose">
     {sections}
     <h2>{C['deroulement_h2']}</h2>{C['deroulement']}
-    <h2>{C['tarifs_h2']}</h2><p>{C['tarifs_p']} <a href="tarifs.html">{C['tarifs_lien']} →</a></p>
-    <h2>{C['avis_h2']}</h2>
+    <h2>{C['tarifs_h2']}</h2><p>{P.get('tarifs') or (C['tarifs_p'] + ' <a href="tarifs.html">' + C['tarifs_lien'] + ' →</a>')}</p>
   </article>
-  <div class="quotes dedie-avis">{avis}</div>
-  <p class="tarif-note"><a href="temoignages.html">{C['avis_lien']} →</a></p>
+  {bloc_avis}
   <article class="prose dedie-bloc"><h2>{C['faq_h2']}</h2></article>
   <div class="faq wide">{faq}</div>
   <article class="prose dedie-bloc">
