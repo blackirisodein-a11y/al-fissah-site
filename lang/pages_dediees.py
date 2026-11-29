@@ -156,6 +156,31 @@ PAGES = {
 
 ORDRE = ['cours-coran-enfants', 'cours-coran-adultes', 'cours-arabe-enfants', 'cours-arabe-adultes', 'cours-lecture-arabe', 'cours-mutun']
 
+# « À lire aussi » (29/11/2026) : les articles de l'école (espace étudiant) sur le même sujet. Les articles
+# mènent déjà aux pages de cours ; ces liens font le chemin inverse. Adresses relevées sur
+# https://etudiant.al-fissah.com/fr/articles — un article dépublié doit être retiré d'ici.
+ARTICLES_URL = "https://etudiant.al-fissah.com/fr/articles/"
+ARTICLES = {
+    'cours':     ("e2dcd611-3cc9-4546-b34d-9ba1b77b15ad", "Comment se passe un cours d'arabe en ligne avec Al-Fissah ?"),
+    'programme': ("bab1b02b-5131-478f-bef4-a808b458b359", "Quel programme choisir pour apprendre l'arabe : enfant ou adulte ?"),
+    'coran':     ("767bd11e-921d-4b87-a67f-aff3330bcb03", "Apprendre le Coran en ligne : comment ça marche ?"),
+    'essai':     ("84a5f337-fe35-4774-85ff-ae5c25e511bc", "Cours d'essai gratuit d'arabe ou de Coran : comment le réserver et s'y préparer ?"),
+    'parents':   ("069e6d10-4f71-4f6d-867b-a27d495148c0", "Parents : comment suivre l'apprentissage de l'arabe de votre enfant en ligne ?"),
+    'binome':    ("d18296b5-e367-495e-a5ea-b31cacc49909", "Cours d'arabe en ligne en binôme ou en groupe : comment ça marche ?"),
+    'ecole':     ("3297f4d9-568a-4a25-b44a-05148a529784", "École coranique en ligne pour enfant : 7 questions à se poser avant de choisir"),
+    'non_arabo': ("35f425dc-874b-4c25-bc8c-7d88902da894", "Mon enfant ne parle pas arabe à la maison : peut-il apprendre l'arabe en ligne ?"),
+    'commencer': ("42fbb779-e211-4bd1-bd19-f85366358c97", "Arabe ou Coran : par quoi commencer quand on est non-arabophone ?"),
+}
+A_LIRE = {
+    'cours-coran-enfants': ['ecole', 'coran', 'parents'],
+    'cours-coran-adultes': ['coran', 'commencer', 'essai'],
+    'cours-arabe-enfants': ['non_arabo', 'programme', 'parents'],
+    'cours-arabe-adultes': ['programme', 'cours', 'binome'],
+    'cours-lecture-arabe': ['commencer', 'programme', 'coran'],
+    'cours-mutun':         ['essai', 'cours'],
+}
+A_LIRE_H2 = "À lire aussi"
+
 # Bloc « Nos cours en ligne » de l'accueil (français) : une carte par page dédiée.
 ACCUEIL = dict(
     kick="Nos cours", h2="Nos cours en ligne", p="En direct avec un professeur, pour les enfants et les adultes.",
