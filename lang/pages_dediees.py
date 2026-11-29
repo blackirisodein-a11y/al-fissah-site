@@ -1,0 +1,113 @@
+# Pages dédiées (29/11/2026, référencement) — en français seulement.
+#
+# La Search Console montrait les recherches « cours coran en ligne », « école coranique enfant »,
+# « cours d'arabe pour enfant en ligne »… en 25ᵉ–50ᵉ position : la vitrine n'avait qu'une page
+# « Programmes » pour tout. Une page par recherche, avec UNIQUEMENT des faits déjà publiés sur le
+# site (lang/fr.py : programmes, tarifs, FAQ ; testimonials.py : témoignages réels) et les règles
+# de la plateforme (professeur du même sexe, bilan du mois aux parents). Rien d'inventé.
+#
+# Chaque page : titre et description visés, faits, sections (h2 + HTML), témoignages (indices de
+# TESTI), questions fréquentes (affichées ET balisées FAQPage), programme de la fiche Course
+# (`prog`, même grille de prix que la page Tarifs), paramètre d'inscription.
+
+COMMUN = dict(
+    crumb_prog="Programmes",
+    essai="Réserver un cours d'essai gratuit (30 min)",
+    insc="S'inscrire",
+    tarifs_h2="Tarifs",
+    tarifs_p="Une session dure 4 semaines, renouvelable. Vous choisissez le nombre d'heures par semaine : "
+             "<b>28 €</b> pour 1 h par semaine, 48 € pour 2 h, 72 € pour 3 h, jusqu'à 168 € pour 7 h. "
+             "Réduction de 10 % à partir de deux inscriptions dans une même famille.",
+    tarifs_lien="Toutes les formules",
+    avis_h2="Ils témoignent",
+    avis_lien="Lire tous les témoignages",
+    faq_h2="Questions fréquentes",
+    autres_h2="Nos autres cours en ligne",
+    note_b="Pas encore décidé ?",
+    note_p="Commencez par un cours d'essai gratuit de 30 minutes, sans engagement et sans moyen de paiement.",
+    deroulement_h2="Comment se passe un cours",
+    deroulement="""<p>Les cours se déroulent en direct, dans une salle de classe virtuelle intégrée à l'espace étudiant : à l'heure du cours, l'élève et le professeur s'y connectent et échangent à l'oral, à l'écrit et par partage d'écran.</p>
+<p>Après chaque cours, l'espace étudiant réunit les remarques du professeur, les devoirs et les notes. Il faut une connexion Internet stable, un ordinateur (ou une tablette), un casque et un micro ; le smartphone est fortement déconseillé.</p>""",
+)
+
+# Questions communes (textes repris de la FAQ du site)
+Q_ESSAI = ("Y a-t-il un cours d'essai ?", "<p>Oui, un cours d'essai gratuit de 30 minutes. L'essai est totalement gratuit et sans engagement.</p>")
+Q_PREREQUIS = ("Faut-il un niveau particulier ?", "<p>Aucun niveau particulier n'est requis : tous les niveaux sont acceptés, du débutant au niveau avancé.</p>")
+Q_SESSION = ("Combien de temps dure une session ?", "<p>Une session dure 4 semaines, renouvelable. À ne pas confondre avec le niveau : le niveau est le livre étudié, qui dure en général plus de 4 semaines selon l'élève.</p>")
+Q_LANGUE = ("En quelle langue se déroulent les cours ?", "<p>En arabe : c'est une méthode d'immersion à 100 % dans la langue arabe. Nos professeurs sont égyptiens et ont été formés à enseigner aux non-arabophones ; les programmes ont été conçus spécialement pour les non-arabophones.</p>")
+Q_CORAN_GROUPE = ("Peut-on étudier le Coran en groupe ?", "<p>Non : le Coran s'étudie uniquement en cours individuel.</p>")
+Q_30MIN = ("Peut-on étudier 30 minutes ?", "<p>Oui, des séances de 30 minutes sont possibles, pour le Coran seulement.</p>")
+Q_MATERIEL = ("Quel matériel faut-il ?", "<p>Une connexion Internet stable, un ordinateur, un casque et un micro. Les classes virtuelles sont compatibles Windows, Mac et tablettes ; l'utilisation d'un smartphone est fortement déconseillée.</p>")
+Q_LIVRES = ("Les livres sont-ils fournis ?", "<p>Non : les livres et supports ne sont pas fournis lors de l'inscription. Ils sont à commander sur <a href=\"https://livres.al-fissah.com\">livres.al-fissah.com</a> ; l'administration vous guide selon votre niveau.</p>")
+Q_DUO = ("Peut-on étudier à deux ?", "<p>Oui, pour la langue arabe : vous vous inscrivez directement en binôme. Le prix est de 4,50 € par élève et par heure, soit 36 € la session d'1 h par semaine pour deux personnes.</p>")
+
+PAGES = {
+ 'cours-coran-enfants': dict(
+    titre="Cours de Coran en ligne pour enfants",
+    title="Cours de Coran en ligne pour enfants, en individuel — Al-Fissah",
+    desc="Cours de Coran en ligne pour enfants : en direct et en individuel avec un professeur diplômé, dès 30 minutes, suivi des parents. Cours d'essai gratuit de 30 min.",
+    lead="Un professeur diplômé, en direct et en individuel, pour que votre enfant apprenne et mémorise le Livre d'Allah à son rythme, avec un suivi rigoureux.",
+    faits=["Cours individuels", "Dès 30 minutes", "Tous niveaux", "Professeur du même sexe"],
+    prog='coran', insc='programme=coran',
+    sections=[
+      ("Une véritable école de Coran à la maison", """<p>Al-Fissah propose des cours individuels de Coran pour les enfants, adaptés aux débutants comme aux élèves plus avancés. L'objectif principal est de permettre à l'élève de mémoriser le Livre d'Allah, avec des programmes soigneusement conçus et sélectionnés par l'école.</p>
+<p>Les professeurs sont diplômés et expérimentés dans l'enseignement du Livre d'Allah. Chaque élève étudie avec un professeur du même sexe.</p>"""),
+      ("Des séances adaptées à l'âge de l'enfant", """<p>Le Coran s'étudie uniquement en individuel : le professeur avance au rythme de votre enfant. Pour les plus jeunes, des séances de 30 minutes sont possibles ; les séances d'une heure restent la base de toutes les formules.</p>
+<p>Votre enfant ne lit pas encore l'arabe avec aisance ? La « méthode facile pour maîtriser la lecture » l'aide à gagner en fluidité et en précision, pour aborder la lecture du Coran plus sereinement.</p>"""),
+      ("Les parents suivent tout", """<p>Le suivi rigoureux est au cœur de l'école : la relation « Vous – Nous – Professeur ». Depuis l'espace étudiant, vous suivez l'avancement de votre enfant, les remarques du professeur, les devoirs et les notes, et vous consultez le planning en direct. Chaque mois, les parents reçoivent par e-mail un bilan de ce qui a été travaillé.</p>"""),
+    ],
+    temoignages=[6, 4, 8],
+    faq=[Q_ESSAI, Q_30MIN, Q_CORAN_GROUPE, Q_PREREQUIS, Q_SESSION, Q_MATERIEL],
+ ),
+ 'cours-coran-adultes': dict(
+    titre="Cours de Coran en ligne pour adultes",
+    title="Cours de Coran en ligne pour adultes, avec professeur — Al-Fissah",
+    desc="Cours de Coran en ligne pour adultes, débutants ou avancés : en direct et en individuel avec un professeur diplômé, à votre rythme. Cours d'essai gratuit de 30 min.",
+    lead="Apprenez et mémorisez le Coran en direct avec un professeur diplômé, en cours individuel, à votre rythme et selon vos horaires.",
+    faits=["Cours individuels", "Dès 30 minutes", "Débutants et avancés", "Professeur du même sexe"],
+    prog='coran', insc='programme=coran',
+    sections=[
+      ("Mémoriser le Livre d'Allah avec un professeur", """<p>Les cours individuels de Coran d'Al-Fissah s'adressent aussi aux adultes, débutants comme avancés. L'objectif principal est la mémorisation du Livre d'Allah, avec des programmes soigneusement conçus et sélectionnés par l'école. Des résultats concrets sont à la clé.</p>
+<p>Les professeurs sont diplômés et expérimentés dans l'enseignement du Livre d'Allah. Chaque élève étudie avec un professeur du même sexe.</p>"""),
+      ("À votre rythme", """<p>Le cours étant individuel, il suit votre progression. Vous choisissez le nombre d'heures par semaine, de 1 h à 7 h ; des séances de 30 minutes sont possibles pour le Coran.</p>
+<p>Votre lecture de l'arabe est encore lente ou hésitante ? La « méthode facile pour maîtriser la lecture » vous aide à gagner en fluidité, en rapidité et en précision, pour lire le Coran avec davantage d'aisance.</p>"""),
+      ("Un suivi rigoureux", """<p>Après chaque cours, vous retrouvez dans l'espace étudiant les remarques du professeur, les devoirs et les notes. L'école reste joignable par une adresse dédiée, et vos demandes (report, pause…) se font depuis votre compte.</p>"""),
+    ],
+    temoignages=[6, 8, 4],
+    faq=[Q_ESSAI, Q_30MIN, Q_CORAN_GROUPE, Q_PREREQUIS, Q_SESSION, Q_MATERIEL],
+ ),
+ 'cours-arabe-enfants': dict(
+    titre="Cours d'arabe en ligne pour enfants",
+    title="Cours d'arabe en ligne pour enfants de 5 à 18 ans — Al-Fissah",
+    desc="Cours d'arabe en ligne pour enfants de 5 à 18 ans : « L'arabe entre les mains de nos enfants », 12 manuels avec audio, immersion 100 % arabe, suivi des parents.",
+    lead="Faites de votre enfant un arabophone : un programme conçu pour les non-arabophones de 5 à 18 ans, en direct avec un professeur arabophone, 100 % en arabe.",
+    faits=["Enfants de 5 à 18 ans", "12 manuels avec audio", "Immersion 100 % arabe", "Professeur du même sexe"],
+    prog='arabe-enfants', insc='programme=arabe-enfants',
+    sections=[
+      ("« L'arabe entre les mains de nos enfants »", """<p>Le programme de référence pour les enfants non-arabophones de 5 à 18 ans. Élaboré par une élite d'académiciens spécialistes de l'enseignement aux non-arabophones, il se compose de 12 manuels accompagnés d'audio pour chaque leçon, avec des images, des couleurs, des dialogues et des exercices.</p>
+<p>Un examen à la fin de chaque livre valide le passage au niveau supérieur.</p>"""),
+      ("Immersion totale, sans français ni anglais", """<p>Les cours se déroulent exclusivement en arabe. Votre enfant travaille l'écoute et le parler, les deux compétences qui permettent à un non-arabophone d'avancer au mieux et de devenir à son tour arabophone. Les professeurs sont arabophones et formés à l'enseignement aux non-arabophones ; chaque élève étudie avec un professeur du même sexe.</p>"""),
+      ("Vous, nous et le professeur", """<p>Depuis l'espace étudiant, les parents suivent l'avancement, les remarques du professeur, les devoirs et les notes, et consultent le planning en direct. Chaque mois, ils reçoivent par e-mail un bilan de ce qui a été travaillé. Plusieurs enfants ? Réduction de 10 % à partir de deux inscriptions dans une même famille.</p>"""),
+    ],
+    temoignages=[22, 3, 2],
+    faq=[Q_ESSAI, Q_PREREQUIS, Q_LANGUE, Q_SESSION, Q_LIVRES, Q_MATERIEL],
+ ),
+ 'cours-arabe-adultes': dict(
+    titre="Cours d'arabe en ligne pour adultes",
+    title="Cours d'arabe en ligne pour adultes, en individuel ou en binôme — Al-Fissah",
+    desc="Cours d'arabe en ligne pour adultes, grands débutants acceptés : « L'arabe entre tes mains », 10 niveaux, immersion 100 % arabe, priorité à l'oral. Essai gratuit.",
+    lead="Vous apprenez depuis un moment mais vous ne parlez toujours pas l'arabe ? Priorité à l'oral et à la compréhension, en direct avec un professeur arabophone.",
+    faits=["Grands débutants acceptés", "10 niveaux", "Individuel ou binôme", "Professeur du même sexe"],
+    prog='arabe-adultes', insc='programme=arabe-adultes',
+    sections=[
+      ("« L'arabe entre tes mains »", """<p>Une série destinée aux adultes non-arabophones, conçue par les mêmes auteurs que « L'arabe entre les mains de nos enfants » : 8 manuels divisés en 10 niveaux au sein de l'école, avec des images, des dialogues, un style simple, des exercices et l'audio de chaque leçon.</p>
+<p>Un examen à la fin de chaque livre valide le passage au niveau supérieur (70 % pour passer).</p>"""),
+      ("Parler et comprendre", """<p>L'école insiste en priorité sur votre oral et votre compréhension, afin que vous soyez apte à tenir une conversation. Les cours se déroulent exclusivement en arabe, dès le premier niveau : écouter, parler, comprendre, sans français ni anglais. Les professeurs sont arabophones et formés à l'enseignement aux non-arabophones ; chaque élève étudie avec un professeur du même sexe.</p>"""),
+      ("Seul ou à deux", """<p>Vous progressez à votre rythme en cours individuel, de 1 h à 7 h par semaine, ou en binôme avec la personne de votre choix (4,50 € par élève et par heure, soit 36 € la session d'1 h par semaine pour deux).</p>"""),
+    ],
+    temoignages=[7, 5, 0],
+    faq=[Q_ESSAI, Q_PREREQUIS, Q_LANGUE, Q_DUO, Q_SESSION, Q_LIVRES],
+ ),
+}
+
+ORDRE = ['cours-coran-enfants', 'cours-coran-adultes', 'cours-arabe-enfants', 'cours-arabe-adultes']
