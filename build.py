@@ -1192,6 +1192,9 @@ class Builder:
             bloc_avis = (f'<article class="prose dedie-bloc"><h2>{C["avis_h2"]}</h2></article>\n  <div class="quotes dedie-avis">{avis}</div>\n'
                          f'  <p class="tarif-note"><a href="temoignages.html">{C["avis_lien"]} →</a></p>') if avis else ''
             faq = ''.join(self.qa(q, a, 'prose-lite') for q, a in P['faq'])
+            # « À lire aussi » (29/11/2026) : articles de l'école sur le même sujet (espace étudiant).
+            liens_articles = ''.join(f'<li><a href="{DED.ARTICLES_URL}{DED.ARTICLES[a][0]}">{DED.ARTICLES[a][1]}</a></li>' for a in DED.A_LIRE.get(k, []))
+            a_lire = f'<h2>{DED.A_LIRE_H2}</h2><ul>{liens_articles}</ul>' if liens_articles else ''
             autres =''.join(f'<li><a href="{a}.html">{DED.PAGES[a]["titre"]}</a></li>' for a in DED.ORDRE if a != k)
             html = f"""<div class="page-hero">
   <div class="wrap">
@@ -1212,6 +1215,7 @@ class Builder:
   <article class="prose dedie-bloc"><h2>{C['faq_h2']}</h2></article>
   <div class="faq wide">{faq}</div>
   <article class="prose dedie-bloc">
+    {a_lire}
     <h2>{C['autres_h2']}</h2><ul>{autres}<li><a href="programmes.html">{self.L['progs']['h1']}</a></li></ul>
     <div class="note"><b>{C['note_b']}</b> {C['note_p']} <a href="{self.essai_url()}">{C['essai']}</a></div>
   </article>
