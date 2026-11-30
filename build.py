@@ -994,7 +994,7 @@ class Builder:
                    + badge('ios', ico_apple, H['store_ios'], 'App Store')) if APPLI_PUBLIEE else '')                  + badge('windows', ico_ms, H['store_ms'], 'Microsoft Store')
         return f'''<section id="app"><div class="wrap"><div class="appdl">
   <div class="ad-waves" aria-hidden="true"><svg viewBox="0 0 1200 180" preserveAspectRatio="none"><defs><path id="adw" d="M-200 10 Q -150 0 -100 10 T 0 10 T 100 10 T 200 10 T 300 10 T 400 10 T 500 10 T 600 10 T 700 10 T 800 10 T 900 10 T 1000 10 T 1100 10 T 1200 10 T 1300 10 T 1400 10"/></defs><g class="ad-wg">{waves}</g></svg></div>
-  <div class="ad-mark" aria-hidden="true">AL-FISSAH</div>
+  <div class="ad-mark" aria-hidden="true"></div>
   <div class="ad-grid">
     <div class="ad-viz io io-l" aria-hidden="true">
       {pc_html}
