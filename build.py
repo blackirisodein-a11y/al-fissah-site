@@ -91,7 +91,9 @@ FONT_FAMILIES = {                      # familles chargées selon la langue de l
 # Amiri (lettres décoratives) est réduite au bloc arabe U+0600-06FF.
 FONT_PRELOAD = {                       # (famille, sous-ensemble, graisse ou None = fichier variable) préchargés : titre + texte courant
   'default': [('Space Grotesk', 'latin', None), ('Karla', 'latin', None)],
-  'ar': [('Tajawal', 'arabic', 700), ('Tajawal', 'arabic', 400)],
+  # 30/11/2026 : + Tajawal 800 = le grand titre arabe. Non préchargée, elle arrivait en dernier (4G lente) et le titre
+  # s'agrandissait de 75 px sous l'écran d'ouverture : bloc « classe virtuelle » poussé, décalage 0,308 (PageSpeed mobile).
+  'ar': [('Tajawal', 'arabic', 800), ('Tajawal', 'arabic', 700), ('Tajawal', 'arabic', 400)],
   'ru': [('Manrope', 'cyrillic', None)],
 }
 FONT_FACES = json.load(open(os.path.join(ROOT, 'assets/fonts/polices.json'), encoding='utf-8'))
