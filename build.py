@@ -34,6 +34,10 @@ APP = ''        # adresse de la plateforme des comptes (site.conf, clé app=) ; 
 # Vides = l'accès n'est pas affiché (seul « Se connecter » des étudiants reste).
 APP_ENSEIGNANT = ''
 APP_GESTION = ''
+# 30/11/2026 (campagne Google Ads) : mesure Google, inactive tant que site.conf ne donne pas
+# google_tag= (Analytics « G-… ») ou google_ads= (Google Ads « AW-… »). Voir GOOGLE_JS plus bas.
+GOOGLE_TAG = ''
+GOOGLE_ADS = ''
 ACCES = {  # libellés des trois accès, par langue
   'fr': ('Espace étudiant', 'Espace enseignant', 'Gestion'),
   'en': ('Student area', 'Teacher area', 'Administration'),
@@ -64,6 +68,10 @@ if os.path.exists(_conf):
             APP_ENSEIGNANT = _l[15:].strip().rstrip('/')
         elif _l.startswith('app_gestion='):
             APP_GESTION = _l[12:].strip().rstrip('/')
+        elif _l.startswith('google_tag='):
+            GOOGLE_TAG = _l[11:].strip()
+        elif _l.startswith('google_ads='):
+            GOOGLE_ADS = _l[11:].strip()
 if '--site' in sys.argv:
     SITE = sys.argv[sys.argv.index('--site') + 1].rstrip('/')
 if '--preview' in sys.argv:
@@ -71,6 +79,63 @@ if '--preview' in sys.argv:
 if '--public' in sys.argv:
     PREVIEW = False
 LOGO_ABS = f'{SITE}/{LOGO_PARTAGE}'
+
+# ─── Mesure Google (Analytics + Google Ads), 30/11/2026 ─────────────────────────────────────────
+# Règles (les mêmes que l'espace étudiant, src/lib/mesure-google.ts de la plateforme) :
+#  · identifiant mal recopié = ignoré ; aucun identifiant = rien de tout ceci dans les pages ;
+#  · mode « de base » : gtag.js n'est chargé qu'après « Accepter » — sans accord, rien ne part chez Google ;
+#  · publicité personnalisée toujours refusée (religion = catégorie sensible pour Google, pas de remarketing) ;
+#  · le choix est gardé 6 mois dans le cookie af_mesure sur .al-fissah.com, lu aussi par etudiant.al-fissah.com ;
+#  · le clic publicitaire suit le visiteur vers l'espace étudiant (suivi entre domaines, « linker ») ;
+#  · conversions secondaires : clic vers la page d'essai (clic_essai), clic e-mail / téléphone / WhatsApp
+#    (clic_contact, sans l'adresse). La conversion principale, la demande d'essai, est notée par la plateforme.
+if not re.fullmatch(r'G-[A-Z0-9]{4,20}', GOOGLE_TAG):
+    GOOGLE_TAG = ''
+if not re.fullmatch(r'AW-\d{6,15}', GOOGLE_ADS):
+    GOOGLE_ADS = ''
+GOOGLE_ACTIF = bool(GOOGLE_TAG or GOOGLE_ADS)
+COOKIES = {   # bandeau : texte, « en savoir plus », refuser, accepter, lien du pied de page
+  'fr': ("Avec votre accord, Google mesure les visites et quelle annonce vous a amené ici, pour améliorer nos cours (sans publicité personnalisée). Rien n'est envoyé à Google sans votre accord.", "En savoir plus", "Refuser", "Accepter", "Cookies"),
+  'en': ("With your consent, Google measures visits and which ad brought you here, to help us improve our classes (no personalised advertising). Nothing is sent to Google without your consent.", "Learn more", "Decline", "Accept", "Cookies"),
+  'es': ("Con su consentimiento, Google mide las visitas y qué anuncio le trajo aquí, para mejorar nuestras clases (sin publicidad personalizada). No se envía nada a Google sin su consentimiento.", "Más información", "Rechazar", "Aceptar", "Cookies"),
+  'de': ("Mit Ihrer Zustimmung misst Google die Besuche und welche Anzeige Sie hergeführt hat, damit wir unseren Unterricht verbessern können (ohne personalisierte Werbung). Ohne Ihre Zustimmung wird nichts an Google gesendet.", "Mehr erfahren", "Ablehnen", "Akzeptieren", "Cookies"),
+  'ru': ("С вашего согласия Google измеряет посещения и то, какая реклама привела вас сюда, чтобы мы улучшали наши занятия (без персонализированной рекламы). Без вашего согласия Google ничего не получает.", "Подробнее", "Отказаться", "Принять", "Файлы cookie"),
+  'ar': ("بموافقتكم، تقيس Google الزيارات والإعلان الذي أوصلكم إلينا، لنحسّن دروسنا (دون إعلانات مخصّصة). لا يُرسَل شيء إلى Google دون موافقتكم.", "اعرف المزيد", "أرفض", "أوافق", "ملفات الارتباط"),
+}
+# Paragraphe « Cookies » des mentions légales quand la mesure Google est active (remplace celui de lang/*.py,
+# qui affirme « aucun cookie publicitaire ni de mesure d'audience » — vrai tant que la mesure est coupée).
+COOKIES_MENTIONS = {
+  'fr': "<p>Avec votre accord seulement (bandeau « Accepter / Refuser »), le site utilise Google Analytics et Google Ads pour mesurer la fréquentation et savoir quelle annonce Google vous a amené jusqu'à une demande d'essai ou une inscription. Ces outils déposent des cookies de mesure de Google ; aucune publicité personnalisée n'est activée. Sans votre accord, rien n'est chargé ni envoyé à Google. Votre choix est gardé 6 mois dans le cookie « af_mesure », commun au site et à l'espace étudiant (etudiant.al-fissah.com) ; vous pouvez le changer à tout moment avec le lien « Cookies » en bas de chaque page.</p><p>Le site utilise aussi le stockage technique strictement nécessaire : la mémoire, le temps de la visite, du fait que l'écran d'ouverture a déjà été vu, et la session de l'espace élève lorsque vous vous connectez. Les polices de caractères sont hébergées sur le site lui-même. Les vignettes des vidéos sont chargées depuis les serveurs de YouTube à leur affichage, ce qui transmet votre adresse IP à YouTube (Google) ; la vidéo elle-même n'est chargée, en mode « nocookie », que lorsque vous cliquez sur le bouton de lecture.</p>",
+  'en': "<p>Only with your consent (“Accept / Decline” banner), the website uses Google Analytics and Google Ads to measure visits and to know which Google ad brought you to a trial request or a registration. These tools set Google measurement cookies; no personalised advertising is enabled. Without your consent, nothing is loaded or sent to Google. Your choice is kept for 6 months in the “af_mesure” cookie, shared by the website and the student area (etudiant.al-fissah.com); you can change it at any time with the “Cookies” link at the bottom of every page.</p><p>The website also uses strictly necessary technical storage: remembering, for the duration of the visit, that the opening screen has already been shown, and the student-area session when you log in. Fonts are hosted on the website itself. Video thumbnails are loaded from YouTube's servers when they are displayed, which sends your IP address to YouTube (Google); the video itself is only loaded, in “nocookie” mode, when you click the play button.</p>",
+  'es': "<p>Solo con su consentimiento (aviso «Aceptar / Rechazar»), el sitio utiliza Google Analytics y Google Ads para medir las visitas y saber qué anuncio de Google le llevó a una solicitud de clase de prueba o a una inscripción. Estas herramientas instalan cookies de medición de Google; no se activa ninguna publicidad personalizada. Sin su consentimiento, no se carga ni se envía nada a Google. Su elección se conserva 6 meses en la cookie «af_mesure», común al sitio y al espacio del estudiante (etudiant.al-fissah.com); puede cambiarla en cualquier momento con el enlace «Cookies» al pie de cada página.</p><p>El sitio también emplea el almacenamiento técnico estrictamente necesario: recordar, durante la visita, que la pantalla de bienvenida ya se ha mostrado, y la sesión del espacio del estudiante cuando inicia sesión. Las tipografías están alojadas en el propio sitio. Las miniaturas de los vídeos se cargan desde los servidores de YouTube al mostrarse, lo que transmite su dirección IP a YouTube (Google); el vídeo en sí solo se carga, en modo «nocookie», cuando pulsa el botón de reproducción.</p>",
+  'de': "<p>Nur mit Ihrer Zustimmung (Banner „Akzeptieren / Ablehnen“) nutzt die Website Google Analytics und Google Ads, um die Besuche zu messen und zu erfahren, welche Google-Anzeige Sie zu einer Anfrage für eine Probestunde oder zu einer Anmeldung geführt hat. Diese Werkzeuge setzen Mess-Cookies von Google; personalisierte Werbung ist nicht aktiviert. Ohne Ihre Zustimmung wird nichts geladen und nichts an Google gesendet. Ihre Wahl wird 6 Monate lang im Cookie „af_mesure“ gespeichert, das die Website und der Schülerbereich (etudiant.al-fissah.com) gemeinsam nutzen; Sie können sie jederzeit über den Link „Cookies“ unten auf jeder Seite ändern.</p><p>Die Website verwendet außerdem die unbedingt erforderliche technische Speicherung: für die Dauer des Besuchs die Information, dass der Startbildschirm bereits gezeigt wurde, sowie die Sitzung des Schülerbereichs, wenn Sie sich anmelden. Die Schriften werden auf der Website selbst gehostet. Die Vorschaubilder der Videos werden beim Anzeigen von den Servern von YouTube geladen, wodurch Ihre IP-Adresse an YouTube (Google) übermittelt wird; das Video selbst wird erst im Modus „nocookie“ geladen, wenn Sie auf die Wiedergabetaste klicken.</p>",
+  'ru': "<p>Только с вашего согласия (баннер «Принять / Отказаться») сайт использует Google Analytics и Google Ads, чтобы измерять посещаемость и понимать, какая реклама Google привела вас к заявке на пробный урок или к записи. Эти инструменты устанавливают измерительные cookie Google; персонализированная реклама не включена. Без вашего согласия ничего не загружается и не передаётся Google. Ваш выбор хранится 6 месяцев в cookie «af_mesure», общем для сайта и личного кабинета (etudiant.al-fissah.com); изменить его можно в любой момент по ссылке «Файлы cookie» внизу каждой страницы.</p><p>Сайт также использует строго необходимое техническое хранение: на время визита запоминается, что заставка уже была показана, а при входе — сессия личного кабинета. Шрифты размещены на самом сайте. Миниатюры видео загружаются с серверов YouTube при их показе, поэтому ваш IP-адрес передаётся YouTube (Google); само видео загружается в режиме «nocookie» только после нажатия кнопки воспроизведения.</p>",
+  'ar': "<p>بموافقتكم فقط (شريط «قبول / رفض»)، يستعمل الموقع Google Analytics وGoogle Ads لقياس الزيارات ومعرفة إعلان Google الذي أوصلكم إلى طلب حصة تجريبية أو إلى التسجيل. وتضع هذه الأدوات ملفات ارتباط للقياس تابعة لـGoogle، ولا تُفعَّل أي إعلانات مخصّصة. ودون موافقتكم لا يُحمَّل شيء ولا يُرسَل شيء إلى Google. ويُحفظ اختياركم 6 أشهر في ملف الارتباط «af_mesure» المشترك بين الموقع وفضاء الطالب (etudiant.al-fissah.com)، ويمكنكم تغييره في أي وقت عبر رابط «ملفات الارتباط» أسفل كل صفحة.</p><p>ويستخدم الموقع أيضًا التخزين التقني الضروري بحتًا: تذكّر، طوال الزيارة، أن شاشة الافتتاح قد عُرضت من قبل، وجلسة فضاء الطالب عند تسجيل الدخول. والخطوط مستضافة على الموقع نفسه. وتُحمَّل الصور المصغّرة لمقاطع الفيديو من خوادم يوتيوب عند عرضها، فيصل عنوان IP الخاص بكم إلى يوتيوب (Google)؛ أمّا الفيديو نفسه فلا يُحمَّل، في وضع «nocookie»، إلا عند الضغط على زر التشغيل.</p>",
+}
+GOOGLE_JS = r"""(function(){var G=window.AF_GOOGLE;if(!G)return;var D=document,charge=false;
+function choix(){var m=/(?:^|;\s*)af_mesure=(oui|non)(?:;|$)/.exec(D.cookie||'');return m?m[1]:null}
+function poser(v){var dom=/(^|\.)al-fissah\.com$/.test(location.hostname)?';domain=.al-fissah.com':'';D.cookie='af_mesure='+v+';max-age=15724800;path=/'+dom+';SameSite=Lax'+(location.protocol==='https:'?';Secure':'')}
+function charger(){if(charge)return;charge=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+gtag('consent','default',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'denied'});
+gtag('set','linker',{domains:['al-fissah.com','etudiant.al-fissah.com']});gtag('js',new Date());
+if(G.tag)gtag('config',G.tag,{allow_google_signals:false});if(G.ads)gtag('config',G.ads,{allow_ad_personalization_signals:false});
+var s=D.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(G.tag||G.ads);D.head.appendChild(s)}
+function effacer(){(D.cookie||'').split(';').forEach(function(x){var n=x.split('=')[0].trim();if(/^(_ga|_gid|_gcl)/.test(n))['','.al-fissah.com','.'+location.hostname].forEach(function(d){D.cookie=n+'=;max-age=0;path=/'+(d?';domain='+d:'')})})}
+var b=D.getElementById('af-cookies');function montrer(o){if(b)b.hidden=!o}
+var c=choix();if(c==='oui')charger();else if(!c)montrer(true);
+D.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-cookies],[data-cookies-oui],[data-cookies-non],a[href]'):null;if(!t)return;
+if(t.hasAttribute('data-cookies')){e.preventDefault();montrer(true);return}
+if(t.hasAttribute('data-cookies-oui')){poser('oui');montrer(false);charger();return}
+if(t.hasAttribute('data-cookies-non')){poser('non');montrer(false);if(charge)gtag('consent','update',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});effacer();return}
+if(!charge)return;var h=t.getAttribute('href')||'';
+if(/(\/essai(\?|#|$)|essai\.html)/.test(h))gtag('event','clic_essai');
+else if(/^(mailto:|tel:|https:\/\/(wa\.me|api\.whatsapp\.com)\/)/.test(h))gtag('event','clic_contact',{moyen:h.split(':')[0]})},true)})();"""
+COOKIES_CSS = ('.afck{position:fixed;left:12px;right:12px;bottom:12px;z-index:150;max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;'
+               'gap:12px;align-items:center;background:#0D204E;color:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 12px 40px rgba(7,18,51,.35);'
+               'font-size:14px;line-height:1.55}.afck[hidden]{display:none}.afck p{flex:1 1 320px;margin:0}.afck a{color:#A9BCE8}'
+               '.afck .afb{display:flex;gap:8px}.afck button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 18px;cursor:pointer}'
+               '.afck .non{background:#fff;color:#0D204E}.afck .oui{background:#F5871F;color:#071233}'
+               '.lien-cookies{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline}')
 LANGS = [c for c in ['fr', 'en', 'ar', 'ru', 'es', 'de'] if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lang', c + '.py'))]
 LANG_NAMES = {'fr': 'Français', 'en': 'English', 'ar': 'العربية', 'ru': 'Русский', 'es': 'Español', 'de': 'Deutsch'}
 # --- Polices : hébergées sur le site (assets/fonts/*.woff2, licence OFL, fichiers Google Fonts) ---
@@ -680,7 +745,7 @@ class Builder:
 <style>{fonts_css(self.c, self.rel, page)}</style>
 {("<style>" + CSS_INLINE + "</style>") if INLINE else f'<link rel="stylesheet" href="{self.rel}assets/style.css?v={ASSET_VER}">'}
 {ld_html}
-<script>window.I18N={json.dumps(L['js'], ensure_ascii=False)};</script>
+<script>window.I18N={json.dumps(L['js'], ensure_ascii=False)};</script>{('<script>window.AF_GOOGLE=' + json.dumps({'tag': GOOGLE_TAG, 'ads': GOOGLE_ADS}) + ';</script>') if GOOGLE_ACTIF else ''}
 {'<script>try{document.documentElement.classList.add(sessionStorage.getItem("af-intro")?"intro-seen":"intro-on")}catch(e){document.documentElement.classList.add("intro-on")}</script>' if page == 'index' else ''}
 {extra}
 </head>
@@ -803,7 +868,7 @@ class Builder:
           <li><a href="https://livres.al-fissah.com">{n['livres']}</a></li>
           <li><a href="https://blog.al-fissah.com">{n['blog']}</a></li>
           <li><a href="contact.html">{f['contact']}</a></li>
-          <li><a href="mentions-legales.html">{n['mentions']}</a></li>
+          <li><a href="mentions-legales.html">{n['mentions']}</a></li>{self.lien_cookies()}
         </ul>
       </div>
     </div>
@@ -814,10 +879,27 @@ class Builder:
   </div>
 </footer>
 
-{("<script>" + JS_INLINE + "</script>") if INLINE else f'<script src="{self.rel}assets/main.js?v={ASSET_VER}"></script>'}
+{self.bandeau_cookies()}{("<script>" + JS_INLINE + "</script>") if INLINE else f'<script src="{self.rel}assets/main.js?v={ASSET_VER}"></script>'}{('<script>' + GOOGLE_JS + '</script>') if GOOGLE_ACTIF else ''}
 </body>
 </html>
 '''
+
+    # 30/11/2026 (Google Ads) : bandeau « Accepter / Refuser » et lien « Cookies » — seulement
+    # quand la mesure Google est active (site.conf : google_tag= / google_ads=). Masqué au départ ;
+    # GOOGLE_JS l'affiche tant qu'aucun choix n'est fait. Les deux boutons ont le même poids.
+    def bandeau_cookies(self):
+        if not GOOGLE_ACTIF:
+            return ''
+        t, plus, non, oui, _ = COOKIES.get(self.c, COOKIES['en'])
+        return (f'<style>{COOKIES_CSS}</style><section id="af-cookies" class="afck" role="region" aria-label="{non} / {oui}" hidden>'
+                f'<p>{t} <a href="mentions-legales.html#cookies">{plus}</a></p>'
+                f'<div class="afb"><button type="button" class="non" data-cookies-non>{non}</button>'
+                f'<button type="button" class="oui" data-cookies-oui>{oui}</button></div></section>')
+
+    def lien_cookies(self):
+        if not GOOGLE_ACTIF:
+            return ''
+        return f'<li><button type="button" class="lien-cookies" data-cookies>{COOKIES.get(self.c, COOKIES["en"])[4]}</button></li>'
 
     def page_hero(self, crumb, h1, lead, updated=None):
         u = f'<span class="updated">{self.L["common"]["updated"]} {updated}</span>' if updated else ''
@@ -1179,9 +1261,12 @@ class Builder:
     def build_mentions(self):
         L = self.L; M = L['mentions']
         toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in M['toc'])
+        corps = M['body']
+        if GOOGLE_ACTIF:   # 30/11/2026 : le paragraphe « Cookies » dit la vérité sur la mesure Google
+            corps = re.sub(r'(<h2 id="cookies">.*?</h2>).*?(?=<h2 )', lambda m: m.group(1) + COOKIES_MENTIONS.get(self.c, COOKIES_MENTIONS['en']), corps, count=1, flags=re.S)
         html = self.page_hero(L['nav']['mentions'], M['h1'], M['lead'], M['updated']) + f'''<div class="page"><div class="wrap">
   <aside class="toc"><b>{L['common']['toc']}</b><ol>{toc}</ol></aside>
-  <article class="prose">{M['body']}</article>
+  <article class="prose">{corps}</article>
 </div></div>
 '''
         self.write('mentions-legales.html', self.head(M['title'], M['desc'], 'mentions-legales') + self.chrome('mentions-legales') + html + self.footer())
