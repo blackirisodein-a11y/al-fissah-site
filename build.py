@@ -38,6 +38,7 @@ APP_GESTION = ''
 # google_tag= (Analytics « G-… ») ou google_ads= (Google Ads « AW-… »). Voir GOOGLE_JS plus bas.
 GOOGLE_TAG = ''
 GOOGLE_ADS = ''
+GOOGLE_GTM = ''   # Tag Manager (« GTM-XXXXXXX »), 01/12/2026 : prioritaire sur google_tag / google_ads
 ACCES = {  # libellés des trois accès, par langue
   'fr': ('Espace étudiant', 'Espace enseignant', 'Gestion'),
   'en': ('Student area', 'Teacher area', 'Administration'),
@@ -72,6 +73,8 @@ if os.path.exists(_conf):
             GOOGLE_TAG = _l[11:].strip()
         elif _l.startswith('google_ads='):
             GOOGLE_ADS = _l[11:].strip()
+        elif _l.startswith('google_gtm='):
+            GOOGLE_GTM = _l[11:].strip()
 if '--site' in sys.argv:
     SITE = sys.argv[sys.argv.index('--site') + 1].rstrip('/')
 if '--preview' in sys.argv:
@@ -87,13 +90,20 @@ LOGO_ABS = f'{SITE}/{LOGO_PARTAGE}'
 #  · publicité personnalisée toujours refusée (religion = catégorie sensible pour Google, pas de remarketing) ;
 #  · le choix est gardé 6 mois dans le cookie af_mesure sur .al-fissah.com, lu aussi par etudiant.al-fissah.com ;
 #  · le clic publicitaire suit le visiteur vers l'espace étudiant (suivi entre domaines, « linker ») ;
-#  · conversions secondaires : clic vers la page d'essai (clic_essai), clic e-mail / téléphone / WhatsApp
-#    (clic_contact, sans l'adresse). La conversion principale, la demande d'essai, est notée par la plateforme.
+#  · conversions : la demande d'essai et l'inscription payée, notées par la plateforme (espace étudiant).
+#  · 01/12/2026 — Tag Manager (google_gtm=GTM-…) : s'il est donné, c'est LUI qui est chargé (après « Accepter »
+#    seulement), à la place de gtag.js ; les balises (Google Ads, liaison des conversions, deux conversions)
+#    sont réglées dans le conteneur. google_tag / google_ads sont alors ignorés : jamais deux balises qui
+#    compteraient deux fois. Plus de mesure des clics (clic_essai, clic_contact) : seul l'essentiel est suivi.
 if not re.fullmatch(r'G-[A-Z0-9]{4,20}', GOOGLE_TAG):
     GOOGLE_TAG = ''
 if not re.fullmatch(r'AW-\d{6,15}', GOOGLE_ADS):
     GOOGLE_ADS = ''
-GOOGLE_ACTIF = bool(GOOGLE_TAG or GOOGLE_ADS)
+if not re.fullmatch(r'GTM-[A-Z0-9]{4,12}', GOOGLE_GTM):
+    GOOGLE_GTM = ''
+if GOOGLE_GTM:
+    GOOGLE_TAG = GOOGLE_ADS = ''
+GOOGLE_ACTIF = bool(GOOGLE_TAG or GOOGLE_ADS or GOOGLE_GTM)
 COOKIES = {   # bandeau : texte, « en savoir plus », refuser, accepter, lien du pied de page
   'fr': ("Avec votre accord, Google mesure les visites et quelle annonce vous a amené ici, pour améliorer nos cours (sans publicité personnalisée). Rien n'est envoyé à Google sans votre accord.", "En savoir plus", "Refuser", "Accepter", "Cookies"),
   'en': ("With your consent, Google measures visits and which ad brought you here, to help us improve our classes (no personalised advertising). Nothing is sent to Google without your consent.", "Learn more", "Decline", "Accept", "Cookies"),
@@ -117,19 +127,18 @@ function choix(){var m=/(?:^|;\s*)af_mesure=(oui|non)(?:;|$)/.exec(D.cookie||'')
 function poser(v){var dom=/(^|\.)al-fissah\.com$/.test(location.hostname)?';domain=.al-fissah.com':'';D.cookie='af_mesure='+v+';max-age=15724800;path=/'+dom+';SameSite=Lax'+(location.protocol==='https:'?';Secure':'')}
 function charger(){if(charge)return;charge=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
 gtag('consent','default',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'denied'});
-gtag('set','linker',{domains:['al-fissah.com','etudiant.al-fissah.com']});gtag('js',new Date());
+var s=D.createElement('script');s.async=true;
+if(G.gtm){dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});s.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(G.gtm)}
+else{gtag('set','linker',{domains:['al-fissah.com','etudiant.al-fissah.com']});gtag('js',new Date());
 if(G.tag)gtag('config',G.tag,{allow_google_signals:false});if(G.ads)gtag('config',G.ads,{allow_ad_personalization_signals:false});
-var s=D.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(G.tag||G.ads);D.head.appendChild(s)}
+s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(G.tag||G.ads)}D.head.appendChild(s)}
 function effacer(){(D.cookie||'').split(';').forEach(function(x){var n=x.split('=')[0].trim();if(/^(_ga|_gid|_gcl)/.test(n))['','.al-fissah.com','.'+location.hostname].forEach(function(d){D.cookie=n+'=;max-age=0;path=/'+(d?';domain='+d:'')})})}
 var b=D.getElementById('af-cookies');function montrer(o){if(b)b.hidden=!o}
 var c=choix();if(c==='oui')charger();else if(!c)montrer(true);
-D.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-cookies],[data-cookies-oui],[data-cookies-non],a[href]'):null;if(!t)return;
+D.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('[data-cookies],[data-cookies-oui],[data-cookies-non]'):null;if(!t)return;
 if(t.hasAttribute('data-cookies')){e.preventDefault();montrer(true);return}
 if(t.hasAttribute('data-cookies-oui')){poser('oui');montrer(false);charger();return}
-if(t.hasAttribute('data-cookies-non')){poser('non');montrer(false);if(charge)gtag('consent','update',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});effacer();return}
-if(!charge)return;var h=t.getAttribute('href')||'';
-if(/(\/essai(\?|#|$)|essai\.html)/.test(h))gtag('event','clic_essai');
-else if(/^(mailto:|tel:|https:\/\/(wa\.me|api\.whatsapp\.com)\/)/.test(h))gtag('event','clic_contact',{moyen:h.split(':')[0]})},true)})();"""
+if(t.hasAttribute('data-cookies-non')){poser('non');montrer(false);if(charge)gtag('consent','update',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});effacer()}},true)})();"""
 COOKIES_CSS = ('.afck{position:fixed;left:12px;right:12px;bottom:12px;z-index:150;max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;'
                'gap:12px;align-items:center;background:#0D204E;color:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 12px 40px rgba(7,18,51,.35);'
                'font-size:14px;line-height:1.55}.afck[hidden]{display:none}.afck p{flex:1 1 320px;margin:0}.afck a{color:#A9BCE8}'
@@ -745,7 +754,7 @@ class Builder:
 <style>{fonts_css(self.c, self.rel, page)}</style>
 {("<style>" + CSS_INLINE + "</style>") if INLINE else f'<link rel="stylesheet" href="{self.rel}assets/style.css?v={ASSET_VER}">'}
 {ld_html}
-<script>window.I18N={json.dumps(L['js'], ensure_ascii=False)};</script>{('<script>window.AF_GOOGLE=' + json.dumps({'tag': GOOGLE_TAG, 'ads': GOOGLE_ADS}) + ';</script>') if GOOGLE_ACTIF else ''}
+<script>window.I18N={json.dumps(L['js'], ensure_ascii=False)};</script>{('<script>window.AF_GOOGLE=' + json.dumps({'tag': GOOGLE_TAG, 'ads': GOOGLE_ADS, 'gtm': GOOGLE_GTM}) + ';</script>') if GOOGLE_ACTIF else ''}
 {'<script>try{document.documentElement.classList.add(sessionStorage.getItem("af-intro")?"intro-seen":"intro-on")}catch(e){document.documentElement.classList.add("intro-on")}</script>' if page == 'index' else ''}
 {extra}
 </head>
