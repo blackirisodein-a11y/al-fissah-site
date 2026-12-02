@@ -170,13 +170,16 @@ ARTICLES = {
     'ecole':     ("3297f4d9-568a-4a25-b44a-05148a529784", "École coranique en ligne pour enfant : 7 questions à se poser avant de choisir"),
     'non_arabo': ("35f425dc-874b-4c25-bc8c-7d88902da894", "Mon enfant ne parle pas arabe à la maison : peut-il apprendre l'arabe en ligne ?"),
     'commencer': ("42fbb779-e211-4bd1-bd19-f85366358c97", "Arabe ou Coran : par quoi commencer quand on est non-arabophone ?"),
+    # 02/12/2026 : articles écrits d'après les recherches Search Console (institut arabe en ligne, arabe coranique)
+    'institut':  ("93c6d5d1-de39-4ddf-9041-834f48a842e4", "Comment choisir un institut de langue arabe en ligne : 7 critères"),
+    'arabe_coran': ("e439781b-0538-4813-a2ac-9d661b879ace", "Apprendre l'arabe coranique en ligne : par où commencer ?"),
 }
 A_LIRE = {
     'cours-coran-enfants': ['ecole', 'coran', 'parents'],
-    'cours-coran-adultes': ['coran', 'commencer', 'essai'],
-    'cours-arabe-enfants': ['non_arabo', 'programme', 'parents'],
-    'cours-arabe-adultes': ['programme', 'cours', 'binome'],
-    'cours-lecture-arabe': ['commencer', 'programme', 'coran'],
+    'cours-coran-adultes': ['coran', 'arabe_coran', 'commencer', 'essai'],
+    'cours-arabe-enfants': ['non_arabo', 'programme', 'institut', 'parents'],
+    'cours-arabe-adultes': ['institut', 'programme', 'cours', 'binome'],
+    'cours-lecture-arabe': ['arabe_coran', 'commencer', 'programme'],
     'cours-mutun':         ['essai', 'cours'],
 }
 A_LIRE_H2 = "À lire aussi"
