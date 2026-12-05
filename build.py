@@ -790,9 +790,9 @@ class Builder:
         return f'<div class="langsw"><button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false" aria-label="{self.c.upper()} — {self.L["nav"]["language"]}">{self.c.upper()}<span aria-hidden="true"> ▾</span></button><div class="langmenu">{items}</div></div>'
 
     def chrome(self, page, home=False, cta_essai=None):
-        """cta_essai (05/12/2026) : adresse du formulaire d'essai — la barre flottante (collée en bas sur téléphone)
-        mène alors à l'ESSAI GRATUIT au lieu de l'inscription. Pages d'annonces Google seulement : l'annonce promet
-        l'essai, la barre ne doit pas envoyer vers l'inscription payante."""
+        """Barre flottante (collée en bas sur téléphone) : l'ESSAI GRATUIT sur toutes les pages (décision du 05/12/2026).
+        cta_essai : adresse du formulaire d'essai, avec la matière pour les pages d'annonces (?matiere=…) ;
+        sans elle, le formulaire d'essai simple."""
         L = self.L; n = L['nav']
         # Écran d'ouverture : décoratif (le nom de l'école y est tapé lettre à lettre) → caché aux lecteurs d'écran.
         loader = f'''<div id="loader" aria-hidden="true">
@@ -819,7 +819,7 @@ class Builder:
         mob = '\n    '.join(f'<a href="{h}">{l}</a>' for h, l, k in nav)
         return loader + f'''<div id="progress" aria-hidden="true"></div>
 <button class="totop" id="totop" aria-label="{n['totop']}">↑</button>
-{self.cta_flottant(cta_essai)}
+{self.cta_flottant(cta_essai or self.essai_url())}
 
 <div class="dots" aria-hidden="true"></div>
 <div class="aur a1" aria-hidden="true"></div>
