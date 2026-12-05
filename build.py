@@ -230,6 +230,18 @@ PAGES = ['index', 'programmes', 'tarifs', 'faq', 'temoignages', 'reglement', 'a-
 
 # --- Deux parcours distincts : essai gratuit et inscription aux études ---
 # Chaque langue définit : les libellés des boutons, puis les textes des 2 pages.
+# Barre flottante des pages d'annonces (05/12/2026) : mène à l'essai gratuit (Builder.cta_flottant).
+CTA_ESSAI = {
+    'fr': ("Réserver mon essai gratuit", "30 min · sans engagement · sans paiement"),
+    'en': ("Book my free trial class", "30 min · no commitment · no payment"),
+    'ar': ("احجز حصتي التجريبية المجانية", "30 دقيقة · دون التزام · دون دفع"),
+    'es': ("Reservar mi clase de prueba gratis", "30 min · sin compromiso · sin pago"),
+    'de': ("Kostenlose Probestunde buchen", "30 Min. · unverbindlich · ohne Zahlung"),
+    'ru': ("Записаться на бесплатный пробный урок", "30 мин · без обязательств · без оплаты"),
+}
+# Matière transmise au formulaire d'essai depuis une page d'annonce (05/12/2026) : il commence à l'étape « Format ».
+MATIERE_ESSAI = {'coran': 'coran', 'arabe-enfants': 'arabe', 'arabe-adultes': 'arabe', 'lecture': 'arabe'}
+
 # Code couleur : « Commencer maintenant » (inscription) = orange ; « Demander un essai gratuit » = bleu marine.
 PARCOURS = {
  'fr': dict(
@@ -700,6 +712,13 @@ class Builder:
 
     # Parcours : dès que la plateforme est reliée (app=), « Demander un essai gratuit » et
     # « Commencer maintenant » y mènent DIRECTEMENT — aucune page intermédiaire sur le site.
+    def cta_flottant(self, cta_essai=None):
+        if not cta_essai:
+            return f'<aside aria-label="{self.I['btn_insc']}"><a class="btn btn-orange cta-float" id="ctafloat" href="{self.insc_url()}">{self.I['btn_insc']}</a></aside>'
+        t = CTA_ESSAI.get(self.c, CTA_ESSAI['en'])
+        return (f'<aside aria-label="{t[0]}"><a class="btn btn-navy cta-float cta-essai" id="ctafloat" href="{cta_essai}">'
+                f'<span>{t[0]} <span class="arr">→</span></span><span class="cta-sub">{t[1]}</span></a></aside>')
+
     def essai_url(self):
         return self.app_url('essai') if APP else 'essai.html'
 
@@ -770,7 +789,10 @@ class Builder:
         items = ''.join(f'<a href="{self.rel}{"" if c=="fr" else c+"/"}{cible(c)}" hreflang="{c}" lang="{c}"{" class=\"on\"" if c==self.c else ""}>{LANG_NAMES[c]}</a>' for c in LANGS)
         return f'<div class="langsw"><button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false" aria-label="{self.c.upper()} — {self.L["nav"]["language"]}">{self.c.upper()}<span aria-hidden="true"> ▾</span></button><div class="langmenu">{items}</div></div>'
 
-    def chrome(self, page, home=False):
+    def chrome(self, page, home=False, cta_essai=None):
+        """cta_essai (05/12/2026) : adresse du formulaire d'essai — la barre flottante (collée en bas sur téléphone)
+        mène alors à l'ESSAI GRATUIT au lieu de l'inscription. Pages d'annonces Google seulement : l'annonce promet
+        l'essai, la barre ne doit pas envoyer vers l'inscription payante."""
         L = self.L; n = L['nav']
         # Écran d'ouverture : décoratif (le nom de l'école y est tapé lettre à lettre) → caché aux lecteurs d'écran.
         loader = f'''<div id="loader" aria-hidden="true">
@@ -797,7 +819,7 @@ class Builder:
         mob = '\n    '.join(f'<a href="{h}">{l}</a>' for h, l, k in nav)
         return loader + f'''<div id="progress" aria-hidden="true"></div>
 <button class="totop" id="totop" aria-label="{n['totop']}">↑</button>
-<aside aria-label="{self.I['btn_insc']}"><a class="btn btn-orange cta-float" id="ctafloat" href="{self.insc_url()}">{self.I['btn_insc']}</a></aside>
+{self.cta_flottant(cta_essai)}
 
 <div class="dots" aria-hidden="true"></div>
 <div class="aur a1" aria-hidden="true"></div>
@@ -1313,6 +1335,8 @@ class Builder:
             return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + '…'
         for k in D.ORDRE:
             P = D.PAGES[k]; slug = ded_slug(self.c, k)
+            m = MATIERE_ESSAI.get(P['prog'])
+            essai = self.essai_url() + (f'?matiere={m}' if m else '')
             faits = ''.join(f'<span>{x}</span>' for x in P['faits'])
             sections = ''.join(f'<h2>{h}</h2>{b}' for h, b in P['sections'])
             guil = ('“', '”') if self.c == 'en' else ('« ', ' »')
@@ -1332,7 +1356,7 @@ class Builder:
     <h1>{P['titre']}</h1>
     <p class="lead">{P['lead']}</p>
     <div class="facts dedie-facts">{faits}</div>
-    <div class="hero-cta dedie-cta"><a class="btn btn-orange" href="{self.essai_url()}">{C['essai']} <span class="arr">→</span></a><a class="btn btn-ghost" href="{self.insc_url(P['insc'])}">{C['insc']}</a></div>
+    <div class="hero-cta dedie-cta"><a class="btn btn-orange" href="{essai}">{C['essai']} <span class="arr">→</span></a><a class="btn btn-ghost" href="{self.insc_url(P['insc'])}">{C['insc']}</a></div>
   </div>
 </div>
 <div class="page"><div class="wrap single">
@@ -1347,7 +1371,7 @@ class Builder:
   <article class="prose dedie-bloc">
     {a_lire}
     <h2>{C['autres_h2']}</h2><ul>{autres}<li><a href="programmes.html">{self.L['progs']['h1']}</a></li></ul>
-    <div class="note"><b>{C['note_b']}</b> {C['note_p']} <a href="{self.essai_url()}">{C['essai']}</a></div>
+    <div class="note"><b>{C['note_b']}</b> {C['note_p']} <a href="{essai}">{C['essai']}</a></div>
   </article>
 </div></div>
 """
@@ -1361,7 +1385,7 @@ class Builder:
             extra = f'<script type="application/ld+json">{cours}</script>\n<script type="application/ld+json">{faq_ld}</script>'
             ariane = [(C['crumb_prog'], self.url('programmes')), (P['titre'], self.url(slug))]
             variantes = [(c, ded_url(c, k)) for c in ded_langues(k)]
-            self.write(slug + '.html', self.head(P['title'], P['desc'], slug, extra, ariane=ariane, variantes=variantes) + self.chrome(slug) + html + self.footer())
+            self.write(slug + '.html', self.head(P['title'], P['desc'], slug, extra, ariane=ariane, variantes=variantes) + self.chrome(slug, cta_essai=essai) + html + self.footer())
 
     def build_ecole(self):
         """Page « École de langue arabe en ligne » (29/11/2026, référencement), en français seulement :
@@ -1406,7 +1430,7 @@ class Builder:
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": texte(a)}} for q, a in E['faq']]}, ensure_ascii=False)
         extra = f'<script type="application/ld+json">{faq_ld}</script>'
         self.write(slug + '.html', self.head(E['title'], E['desc'], slug, extra, ariane=[(E['titre'], self.url(slug))],
-                                             variantes=[('fr', self.url(slug))]) + self.chrome(slug) + html + self.footer())
+                                             variantes=[('fr', self.url(slug))]) + self.chrome(slug, cta_essai=self.essai_url()) + html + self.footer())
 
     def build_404(self):
         L = self.L; N = L['nf']
