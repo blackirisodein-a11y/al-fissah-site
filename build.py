@@ -905,7 +905,7 @@ class Builder:
     </div>
     <div class="base">
       <span>© 2020–{YEAR} Al-Fissah — {f['copy']}</span>
-      <span>{self.acces_liens()} · <a href="{self.register_url()}">{f['register']}</a></span>
+      <span><a href="{self.register_url()}">{f['register']}</a></span>
     </div>
   </div>
 </footer>
