@@ -194,6 +194,12 @@ d'ouverture lui-même (index de vitesse, blocage) : rythme voulu par le client, 
   Contact ») : les messages arrivent directement dans la boîte de l'école, « Répondre » répond au
   visiteur (`replyto`). La clé est publique par nature (elle ne sert qu'à envoyer vers l'école).
   Vider `FORM_ENDPOINT` revient à l'ouverture de la messagerie du visiteur vers `c.alfissah@gmail.com`.
+  **Page Contact, depuis le 07/12/2026** : le message part d'abord à la plateforme
+  (`CONTACT_APP_ENDPOINT` = `https://etudiant.al-fissah.com/api/site/contact`, avec `sujet_index` et `langue`), qui
+  écrit à l'école un courrier en français validé par l'école (pastille, tableau, « Répondre à <prénom> », heure de
+  Paris) ; Web3Forms (modèle anglais imposé) ne sert plus qu'en secours si la plateforme ne répond pas. Courrier :
+  `src/lib/courrier-contact-site.ts` du dépôt `al-fissah-app`. L'ordre des sujets (`contact.subjects`) doit rester le
+  même dans toutes les langues : la plateforme remet le sujet en français d'après sa place dans la liste.
   Web3Forms n'est pas joignable depuis l'environnement de Claude Code : essai réel à faire en ligne.
 - **Dépôt GitHub** : `blackirisodein-a11y/al-fissah-site` contient tout le dossier `site` (y compris
   `build.py`, `lang/`, `assets/`) — Netlify en a besoin pour reconstruire. La règle « ne pas
