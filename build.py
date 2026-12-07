@@ -48,7 +48,7 @@ ACCES = {  # libellés des trois accès, par langue
   'de': ('Schülerbereich', 'Lehrerbereich', 'Verwaltung'),
 }
 YEAR = '2026'
-MAIL = 'c.alfissah@gmail.com'
+MAIL = 'contact@al-fissah.com'
 ASSET_VER = '16'
 INLINE = '--inline' in sys.argv   # pages autonomes : style, script et logos intégrés   # à incrémenter à chaque modification de style.css ou main.js
 
@@ -734,7 +734,7 @@ class Builder:
             hreflang = '\n'.join(f'<link rel="alternate" hreflang="{c}" href="{u}">' for c, u in variantes)
         x_default = dict(variantes)['fr'] if variantes else f'{SITE}/{pp}'
         org = json.dumps({"@context":"https://schema.org","@type":"EducationalOrganization","name":"Al-Fissah","alternateName":["École Al-Fissah","Institut Al-Fissah","AL-FISSAH","الفصاح"],"url":SITE,"logo":LOGO_ABS,
-                          "description":m['org_desc'],"email":"c.alfissah@gmail.com",
+                          "description":m['org_desc'],"email":"contact@al-fissah.com",
                           "sameAs":["https://www.instagram.com/ecolealfissah/","https://twitter.com/AlFissah","https://www.youtube.com/@ecole-al-fissah","https://blog.al-fissah.com"]}, ensure_ascii=False)
         # Données structurées : l'école partout ; le site (accueil) ; le fil d'Ariane (pages internes indexables).
         ld = [org]
@@ -1265,7 +1265,7 @@ class Builder:
         subj = ''.join(f'<option>{s}</option>' for s in C['subjects'])
         html = self.page_hero(L['nav']['contact'], C['h1'], C['lead']) + f'''<div class="page"><div class="wrap form-grid contact-grid">
   <div class="form-aside io io-l"><div class="support-grid one">
-    <div class="sup"><div class="ico">✉</div><b>{C['mail_t']}</b><p>{C['mail_p']}</p><a class="btn btn-navy" href="mailto:c.alfissah@gmail.com">c.alfissah@gmail.com</a></div>
+    <div class="sup"><div class="ico">✉</div><b>{C['mail_t']}</b><p>{C['mail_p']}</p><a class="btn btn-navy" href="mailto:contact@al-fissah.com">contact@al-fissah.com</a></div>
     <div class="sup"><div class="ico">🕘</div><b>{C['hours_t']}</b><p>{C['hours_p']}</p></div>
     <div class="sup"><div class="ico">▶</div><b>{C['new_t']}</b><p>{C['new_p']}</p><a class="btn btn-navy" href="{self.essai_url()}">{self.I['btn_essai']}</a></div>
   </div></div>

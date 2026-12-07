@@ -23,14 +23,14 @@ Site 100 % statique : déposez le dossier tel quel sur n'importe quel hébergeur
 ## Formulaires (inscription, cours d'essai, contact) — à régler dans `assets/main.js`
 ```js
 const FORM_ENDPOINT="";                       // ex. "https://formspree.io/f/xxxxxxxx"
-const CONTACT_EMAIL="c.alfissah@gmail.com";   // adresse qui reçoit les demandes
+const CONTACT_EMAIL="contact@al-fissah.com";   // adresse qui reçoit les demandes
 const WHATSAPP_NUMBER="";                     // ex. "33612345678" — affiche un lien WhatsApp
 ```
 - Sans endpoint : le formulaire ouvre la messagerie du visiteur avec un e-mail pré-rempli.
 - Avec endpoint (Formspree, Web3Forms, Getform…) : envoi direct + confirmation à l'écran.
 
 ## À vérifier avant la mise en ligne
-1. **Adresse e-mail** : `c.alfissah@gmail.com` (confirmée) — présente dans `main.js`, les pages Contact et les mentions légales.
+1. **Adresse e-mail** : `contact@al-fissah.com` (confirmée) — présente dans `main.js`, les pages Contact et les mentions légales.
 2. **Témoignages** : les 24 avis réels du site sont intégrés (page `temoignages.html` + 3 extraits sur l'accueil).
 3. **Vidéo** : l'accueil intègre la vidéo YouTube « Livre 12 Unité 11 » ; changez l'ID dans `build.py` ou `index.html`.
 4. **Mentions légales** : rédigées pour **Al-Fissah LLC** (Nouveau-Mexique, USA). Restent à compléter : adresse du siège, NM Business ID, agent enregistré, directeur de publication, hébergeur.
