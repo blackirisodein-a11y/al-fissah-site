@@ -300,6 +300,7 @@ poster.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')playVid()}
 const FORM_ENDPOINT="https://api.web3forms.com/submit"; // Web3Forms (compte de l'école, 29/09/2026)
 const FORM_KEY="4e94cab7-80b5-436c-8a4f-9f02357ff67a"; // clé publique Web3Forms : faite pour être dans la page, elle ne permet que d'envoyer vers l'adresse de l'école
 const CONTACT_EMAIL="c.alfissah@gmail.com";  // adresse qui reçoit les demandes
+const CONTACT_APP_ENDPOINT="https://etudiant.al-fissah.com/api/site/contact";
 const WHATSAPP_NUMBER="";                     // ex. "33612345678" (sans + ni espaces) — optionnel
 const form=$('#trial-form');
 if(form){
@@ -350,8 +351,11 @@ const d=Object.fromEntries(new FormData(cform).entries());
 const body=`Nom : ${d.nom}\nPrénom : ${d.prenom}\nE-mail : ${d.email}\nSujet : ${d.sujet}\n\n${d.message}`;
 if(FORM_ENDPOINT){
 const I=window.I18N||{};btn.disabled=true;say(I.sending||'Envoi en cours…','pending');
-try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(FORM_KEY?{access_key:FORM_KEY,subject:'Contact — Al-Fissah',from_name:'Site Al-Fissah',replyto:d.email,...d,_type:'contact'}:{...d,_type:'contact'})});
-if(!r.ok)throw new Error(r.status);cform.reset();
+const envoi=(url,corps)=>fetch(url,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(corps)}).then(r=>{if(!r.ok)throw new Error(r.status)});
+try{const se=$('#c-sujet',cform);
+try{await envoi(CONTACT_APP_ENDPOINT,{...d,sujet_index:se?se.selectedIndex:0,langue:document.documentElement.lang||'fr'})}
+catch(e1){await envoi(FORM_ENDPOINT,FORM_KEY?{access_key:FORM_KEY,subject:'Contact — Al-Fissah',from_name:'Site Al-Fissah',replyto:d.email,...d,_type:'contact'}:{...d,_type:'contact'})}
+cform.reset();
 say(I.contact_ok||'Message envoyé.','ok');
 }catch(err){say((I.err||'Erreur. Écrivez à {email}.').replace('{email}',CONTACT_EMAIL),'err')}
 finally{btn.disabled=false}
