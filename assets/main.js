@@ -190,7 +190,7 @@ if(vid&&poster){
    ============================================================ */
 const FORM_ENDPOINT="https://api.web3forms.com/submit"; // Web3Forms (compte de l'école, 29/09/2026)
 const FORM_KEY="4e94cab7-80b5-436c-8a4f-9f02357ff67a"; // clé publique Web3Forms : faite pour être dans la page, elle ne permet que d'envoyer vers l'adresse de l'école
-const CONTACT_EMAIL="c.alfissah@gmail.com";  // adresse qui reçoit les demandes
+const CONTACT_EMAIL="contact@al-fissah.com";  // adresse qui reçoit les demandes
 // Page Contact (07/12/2026) : le message part d'abord à la plateforme, qui écrit à l'école un courrier en français
 // (modèle validé par l'école) ; Web3Forms, dont le modèle est imposé et en anglais, ne sert plus qu'en secours.
 const CONTACT_APP_ENDPOINT="https://etudiant.al-fissah.com/api/site/contact";
