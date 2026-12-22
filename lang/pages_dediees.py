@@ -38,7 +38,7 @@ Q_LANGUE = ("En quelle langue se déroulent les cours ?", "<p>En arabe : c'est u
 Q_CORAN_GROUPE = ("Peut-on étudier le Coran en groupe ?", "<p>Non : le Coran s'étudie uniquement en cours individuel.</p>")
 Q_30MIN = ("Peut-on étudier 30 minutes ?", "<p>Oui, des séances de 30 minutes sont possibles, pour le Coran seulement.</p>")
 Q_MATERIEL = ("Quel matériel faut-il ?", "<p>Une connexion Internet stable, un ordinateur, un casque et un micro. Les classes virtuelles sont compatibles Windows, Mac et tablettes ; l'utilisation d'un smartphone est fortement déconseillée.</p>")
-Q_LIVRES = ("Les livres sont-ils fournis ?", "<p>Non : les livres et supports ne sont pas fournis lors de l'inscription. Ils sont à commander sur <a href=\"https://livres.al-fissah.com\">livres.al-fissah.com</a> ; l'administration vous guide selon votre niveau.</p>")
+Q_LIVRES = ("Les livres sont-ils fournis ?", "<p>Non : les livres et supports ne sont pas fournis lors de l'inscription. Ils sont à commander ; l'administration vous guide selon votre niveau.</p>")
 Q_DUO = ("Peut-on étudier à deux ?", "<p>Oui, pour la langue arabe : vous vous inscrivez directement en binôme. Le prix est de 4,50 € par élève et par heure, soit 36 € la session d'1 h par semaine pour deux personnes.</p>")
 
 PAGES = {

@@ -43,7 +43,7 @@ Q_LANGUE = ("What language are the lessons in?", "<p>In Arabic: it is a method o
 Q_CORAN_GROUPE = ("Can the Quran be studied in a group?", "<p>No: the Quran is studied one-to-one only.</p>")
 Q_30MIN = ("Can I study for 30 minutes?", "<p>Yes, 30-minute sessions are possible, for the Quran only.</p>")
 Q_MATERIEL = ("What equipment is needed?", "<p>A stable Internet connection, a computer, a headset and a microphone. The virtual classrooms work on Windows, Mac and tablets; using a smartphone is strongly discouraged.</p>")
-Q_LIVRES = ("Are the books provided?", "<p>No: books and materials are not provided on enrolment. Order them at <a href=\"https://livres.al-fissah.com\">livres.al-fissah.com</a>; the administration guides you according to your level.</p>")
+Q_LIVRES = ("Are the books provided?", "<p>No: books and materials are not provided on enrolment. They must be ordered; the administration guides you according to your level.</p>")
 Q_DUO = ("Can two people study together?", "<p>Yes, for the Arabic language: you enrol directly as a pair. The price is €4.50 per student per hour, i.e. €36 for a session of 1 h per week for two people.</p>")
 
 PAGES = {

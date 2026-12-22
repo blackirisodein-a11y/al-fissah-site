@@ -7,7 +7,9 @@ En ligne : **https://al-fissah.com** (depuis le 21/11/2026, à la place d'al-fis
 Laravel d'OVH a disparu de cette adresse) — hébergement LWS, dépôt par FTP. al-fissah.fr et www renvoient
 vers al-fissah.com (`.htaccess`). Préproduction : https://al-fissah.blackirys.com (jamais indexée).
 Les comptes ne changent pas : etudiant / enseignant / gestion.al-fissah.com (plateforme, Vercel).
-blog.al-fissah.com et livres.al-fissah.com restent sur le serveur OVH de l'ancien site.
+Blog : depuis le 22/12/2026, ses trois articles sont des pages de la vitrine (`blog.html`, `blog-*.html`, `lang/blog.py`,
+français seulement) ; la boutique de livres (livres.al-fissah.com) est fermée, plus aucun lien vers elle. Le serveur OVH
+de l'ancien site doit être résilié.
 
 ---
 
