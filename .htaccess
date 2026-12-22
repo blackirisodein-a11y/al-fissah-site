@@ -56,6 +56,11 @@ ErrorDocument 404 /404.html
   #    Anciennes pages sans langue de l'ancien site → page équivalente.
   RewriteRule ^(a-propos|contact|tarifs)/?$ https://%{HTTP_HOST}/$1.html [L,R=301]
   RewriteRule ^(testimonials|temoignages)/?$ https://%{HTTP_HOST}/temoignages.html [L,R=301]
+  #    Blog (22/12/2026) : les articles sont dans la plateforme (Gestion du site › Articles).
+  RewriteRule ^blog\.html$ https://etudiant.al-fissah.com/fr/articles [L,R=301]
+  RewriteRule ^blog-immersion\.html$ https://etudiant.al-fissah.com/fr/articles/18a3085f-73fd-4ec0-81d8-afa6b3c1e672 [L,R=301]
+  RewriteRule ^blog-qui-sommes-nous\.html$ https://etudiant.al-fissah.com/fr/articles/54de0a3f-7192-4ffc-a0b3-fd7bd5bf46fa [L,R=301]
+  RewriteRule ^blog-suivi-rigoureux\.html$ https://etudiant.al-fissah.com/fr/articles/d1469255-fe9b-43f2-bcdc-3d30e0d017db [L,R=301]
   #    Boutique de livres fermée le 22/12/2026 → page des programmes.
   RewriteRule ^livres-et-support/?$ https://%{HTTP_HOST}/programmes.html [L,R=301]
   RewriteRule ^(watch|fissah|fissah\.50)/?$ https://%{HTTP_HOST}/ [L,R=301]
