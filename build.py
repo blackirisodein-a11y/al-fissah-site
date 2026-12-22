@@ -613,7 +613,12 @@ from testimonials import TESTI  # témoignages réels, en français
 import pages_dediees as DED   # 29/11/2026 : pages par recherche Google (français)
 import pages_dediees_en as DED_EN   # 29/11/2026 : les mêmes pages en anglais (adresses anglaises : SLUG)
 import pages_dediees_ar as DED_AR   # 29/11/2026 : les deux pages Coran seulement, en arabe
-import blog as BLOG   # 22/12/2026 : articles de l'ancien blog WordPress, en français seulement
+# Blog (22/12/2026) : les articles se gèrent dans la plateforme (Gestion du site › Articles,
+# etudiant.al-fissah.com/<langue>/articles) ; les trois articles de l'ancien blog WordPress y ont
+# leurs identifiants fixes (migration 20263330 de la plateforme).
+ARTICLES_ANCIEN_BLOG = {'blog-immersion': '18a3085f-73fd-4ec0-81d8-afa6b3c1e672',
+                        'blog-qui-sommes-nous': '54de0a3f-7192-4ffc-a0b3-fd7bd5bf46fa',
+                        'blog-suivi-rigoureux': 'd1469255-fe9b-43f2-bcdc-3d30e0d017db'}
 DED_LANGS = {'fr': DED, 'en': DED_EN, 'ar': DED_AR}
 
 def ded_langues(k):
@@ -673,8 +678,8 @@ class Builder:
         return PARCOURS.get(self.c, PARCOURS['fr'])
 
     def blog_url(self, slug='blog'):
-        """Pages du blog (22/12/2026) : en français seulement, à la racine du site ; les autres langues y renvoient."""
-        return f"{self.rel}{slug}.html"
+        """Blog (22/12/2026) : les articles de la plateforme ; un article de l'ancien blog a sa page /articles/<id>."""
+        return self.app_url('articles' if slug == 'blog' else 'articles/' + ARTICLES_ANCIEN_BLOG[slug])
 
     def url(self, page):
         p = '' if page == 'index' else page + '.html'
@@ -790,8 +795,6 @@ class Builder:
         k_ded = ded_cle(page)
         cible = lambda c: p if k_ded is None else (ded_slug(c, k_ded) + '.html' if c in ded_langues(k_ded) else 'programmes.html')
         if page == DED.ECOLE_SLUG:   # page « École de langue arabe en ligne » : français seulement → accueil des autres langues
-            cible = lambda c: p if c == 'fr' else 'index.html'
-        if page == 'blog' or page.startswith('blog-'):   # blog : français seulement → accueil des autres langues
             cible = lambda c: p if c == 'fr' else 'index.html'
         items = ''.join(f'<a href="{self.rel}{"" if c=="fr" else c+"/"}{cible(c)}" hreflang="{c}" lang="{c}"{" class=\"on\"" if c==self.c else ""}>{LANG_NAMES[c]}</a>' for c in LANGS)
         return f'<div class="langsw"><button type="button" class="langbtn" aria-haspopup="true" aria-expanded="false" aria-label="{self.c.upper()} — {self.L["nav"]["language"]}">{self.c.upper()}<span aria-hidden="true"> ▾</span></button><div class="langmenu">{items}</div></div>'
@@ -1437,41 +1440,6 @@ class Builder:
         self.write(slug + '.html', self.head(E['title'], E['desc'], slug, extra, ariane=[(E['titre'], self.url(slug))],
                                              variantes=[('fr', self.url(slug))]) + self.chrome(slug, cta_essai=self.essai_url()) + html + self.footer())
 
-    def build_blog(self):
-        """Blog de l'école (22/12/2026, lang/blog.py) : la liste des articles (blog.html) et une page par article,
-        en français seulement — remplace blog.al-fissah.com (serveur OVH fermé)."""
-        if self.c != 'fr':
-            return
-        B = BLOG; nav = self.L['nav']
-        cartes = ''.join(f'''<a class="post" href="{a['slug']}.html"><img src="{a['image']}" alt="" width="720" height="786" loading="lazy" decoding="async"><div class="in"><span class="post-tag">{a['tag']}</span><b>{a['titre']}</b><p>{a['resume']}</p><span class="post-meta">{a['date']}</span><span class="go">{B.LIRE} →</span></div></a>''' for a in B.ARTICLES)
-        html = self.page_hero(nav['blog'], B.TITRE, B.LEAD) + f'''<div class="page"><div class="wrap blog-liste"><div class="posts blog">{cartes}</div></div></div>
-'''
-        self.write('blog.html', self.head(B.TITLE, B.DESC, 'blog', ariane=[(nav['blog'], self.url('blog'))], variantes=[('fr', self.url('blog'))])
-                   + self.chrome('blog') + html + self.footer())
-        for a in B.ARTICLES:
-            ld = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": a['titre'], "datePublished": a['iso'],
-                             "image": f"{SITE}/{a['image']}", "inLanguage": "fr", "url": self.url(a['slug']),
-                             "author": {"@type": "EducationalOrganization", "name": "Al-Fissah", "url": SITE},
-                             "publisher": {"@type": "EducationalOrganization", "name": "Al-Fissah", "logo": {"@type": "ImageObject", "url": LOGO_ABS}}}, ensure_ascii=False)
-            html = f'''<div class="page-hero">
-  <div class="wrap">
-    <p class="crumbs"><a href="index.html">{nav['accueil']}</a> › <a href="blog.html">{nav['blog']}</a> › {a['court']}</p>
-    <h1>{a['titre']}</h1>
-    <p class="art-meta">{B.AUTEUR} · <time datetime="{a['iso']}">{a['date']}</time> · {a['tag']}</p>
-  </div>
-</div>
-<div class="page"><div class="wrap single"><article class="prose article-blog">
-  <figure class="art-fig"><img src="{a['image']}" alt="{a['alt']}" width="720" height="786" decoding="async"></figure>
-  {a['corps']}
-  <div class="note"><b>{self.L['apropos']['note_b']}</b> {self.L['apropos']['note_p']} <a href="{self.essai_url()}">{self.L['common']['request']}</a></div>
-  <p><a class="retour" href="blog.html">← {B.TOUS}</a></p>
-</article></div></div>
-'''
-            self.write(a['slug'] + '.html', self.head(f"{a['titre']} — Al-Fissah", a['resume'], a['slug'], f'<script type="application/ld+json">{ld}</script>',
-                                                      ariane=[(nav['blog'], self.url('blog')), (a['court'], self.url(a['slug']))],
-                                                      variantes=[('fr', self.url(a['slug']))])
-                       + self.chrome(a['slug']) + html + self.footer())
-
     def build_404(self):
         L = self.L; N = L['nf']
         html = f'''<div class="page-hero notfound"><div class="wrap">
@@ -1647,7 +1615,7 @@ class Builder:
 
     def build(self):
         for f in [self.build_index, self.build_programmes, self.build_tarifs, self.build_faq, self.build_temoignages,
-                  self.build_reglement, self.build_apropos, self.build_contact, self.build_mentions, self.build_essai, self.build_inscription, self.build_dediees, self.build_ecole, self.build_blog, self.build_404]:
+                  self.build_reglement, self.build_apropos, self.build_contact, self.build_mentions, self.build_essai, self.build_inscription, self.build_dediees, self.build_ecole, self.build_404]:
             f()
         print('✓', self.c, '→', os.path.relpath(self.out, ROOT) or '.')
 
@@ -1694,10 +1662,6 @@ def sitemap(codes):
         if 'fr' in codes:   # page « École de langue arabe en ligne » (français seulement)
             u = f"{SITE}/{DED.ECOLE_SLUG}.html"
             f.write(f'  <url><loc>{u}</loc><xhtml:link rel="alternate" hreflang="fr" href="{u}"/><xhtml:link rel="alternate" hreflang="x-default" href="{u}"/><lastmod>{lastmod}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>\n')
-        if 'fr' in codes:   # blog (français seulement, 22/12/2026)
-            for slug, pr in [('blog', '0.5')] + [(a['slug'], '0.5') for a in BLOG.ARTICLES]:
-                u = f"{SITE}/{slug}.html"
-                f.write(f'  <url><loc>{u}</loc><xhtml:link rel="alternate" hreflang="fr" href="{u}"/><xhtml:link rel="alternate" hreflang="x-default" href="{u}"/><lastmod>{lastmod}</lastmod><changefreq>yearly</changefreq><priority>{pr}</priority></url>\n')
         for k in DED.ORDRE:
             alts =''.join(f'<xhtml:link rel="alternate" hreflang="{a}" href="{ded_url(a, k)}"/>' for a in ded_langues(k)) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{ded_url("fr", k)}"/>'
             for c in ded_langues(k):
