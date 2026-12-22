@@ -62,9 +62,9 @@ L = {
     ("Pair plan","€36","1 h per week · 4 weeks · for 2 people",["Arabic language only","i.e. €4.50 per student per hour","Student area and follow-up","On request to the administration"])],
   tarifs_note="Up to 7 h per week (€168). 10% discount from the second enrolment in the same family.", tarifs_all="All plans",
   blog_kick="Blog &amp; videos", blog_h2="School news", blog_p="Our articles to understand the method, and lesson excerpts to hear the classroom.",
-  posts=[("http://blog.al-fissah.com/?p=2654","Method","Immersion teaching (100% Arabic): what is it? Why? (in French)","16 January 2022"),
-    ("http://blog.al-fissah.com/?p=2609","The school","Who are we? (in French)","26 August 2021"),
-    ("http://blog.al-fissah.com/?p=2533","Follow-up","Rigorous follow-up at Al-Fissah: what, why, how? (in French)","1 July 2021")],
+  posts=[("blog-immersion","Method","Immersion teaching (100% Arabic): what is it? Why? (in French)","16 January 2022"),
+    ("blog-qui-sommes-nous","The school","Who are we? (in French)","26 August 2021"),
+    ("blog-suivi-rigoureux","Follow-up","Rigorous follow-up at Al-Fissah: what, why, how? (in French)","1 July 2021")],
   book="Book", unit="Unit", blog_note="Arabic dialogues for children — العربية بين يدي أولادنا.", blog_all="All articles", yt="YouTube channel",
   avis_h2="What our students say", avis_all="Read all 24 testimonials",
   quotes=[("“My children are progressing wonderfully: they learned to read in under 2 weeks and are reading faster and faster.”","Imrane El Boutaïbi — parent"),
@@ -94,7 +94,7 @@ L = {
 
 'progs': dict(title="Online Arabic and Quran course programmes — AL-FISSAH", desc="Arabic for children and adults, Quran, memorisation of the Mutūn, reading method: all the programmes of the Al-Fissah institute.",
   h1="Our programmes", lead="One-to-one or group lessons, for non-Arabic-speaking children and adults. Every programme comes with materials and audio, and takes place live with a native Arabic teacher.",
-  toc_note="Books and materials are not provided on enrolment: order them at <a href=\"https://livres.al-fissah.com\">livres.al-fissah.com</a>. The administration guides you according to your level.",
+  toc_note="Books and materials are not provided on enrolment: they must be ordered, and the administration guides you according to your level.",
   items=[
    dict(id='arabe-enfants', tag='Arabic language', ar='العَرَبِيَّةُ بَيْنَ أَوْلَادِنَا', titre="Arabic in our children's hands", facts=['12 textbooks','Audio included','Children 5–18'],
      court="The reference programme for non-Arabic-speaking children aged 5 to 18: 12 textbooks with pictures, colours, dialogues and audio.",
@@ -149,7 +149,7 @@ L = {
     ("٤","Session ≠ level","A session lasts 4 weeks and can be renewed. The level is the book being studied: it usually takes more than 4 weeks.")],
   pay_h2="Payment and renewal",
   pay_body="""<p>Payment is made by bank card through a secure link (Stripe) or by bank transfer. By card, sessions renew automatically every 4 weeks, with no minimum term; to stop, make a request from your account at least 7 days before the end of the current session. By bank transfer, there is no subscription: renewal is requested from your account before the end of each session.</p>
-<p>All enrolments are final: no postponement or refund is granted after payment of the session. Enrol only if you are available and motivated to learn. Books and materials are not provided on enrolment and must be ordered at <a href="https://livres.al-fissah.com">livres.al-fissah.com</a>.</p>
+<p>All enrolments are final: no postponement or refund is granted after payment of the session. Enrol only if you are available and motivated to learn. Books and materials are not provided on enrolment and must be ordered.</p>
 <p>Lessons in pairs or in a group: you enrol with your own partner or your own group (3 to 10 students). The school does not form groups. The group price is given by the administration at enrolment.</p>""",
   note_b="Not decided yet?", note_p="Start with a 30-minute trial lesson."),
 
@@ -378,7 +378,7 @@ L = {
   coran_body="""<p>Al-Fissah has also taken the teaching of the Quran to heart. Certainly, the student, having begun learning the Arabic language, needs to add the learning of the Quran to it.</p>
 <p>Al-Fissah has qualified teachers experienced in teaching the Book of Allah. Our aim is also to build a real Quran school at home, with rigorous and careful follow-up, so as to establish a You–Us–Teacher relationship and give the whole family the best possible education.</p>""",
   more_h2="Read more", read="Read the article on the blog (French)",
-  links=[("http://blog.al-fissah.com/?p=2654","Immersion teaching (100% Arabic): what is it? Why?"),("http://blog.al-fissah.com/?p=2609","Who are we?"),("http://blog.al-fissah.com/?p=2533","Rigorous follow-up at Al-Fissah: what, why, how?")],
+  links=[("blog-immersion","Immersion teaching (100% Arabic): what is it? Why?"),("blog-qui-sommes-nous","Who are we?"),("blog-suivi-rigoureux","Rigorous follow-up at Al-Fissah: what, why, how?")],
   note_b="Would you like to meet us?", note_p="The best way to discover the school is a 30-minute trial lesson."),
 
 'contact': dict(title="Contact — Al-Fissah institute, online Arabic and Quran lessons", desc="Contact the Al-Fissah institute: our advisor replies as soon as possible, in shaa Allah.",

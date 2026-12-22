@@ -56,7 +56,8 @@ ErrorDocument 404 /404.html
   #    Anciennes pages sans langue de l'ancien site → page équivalente.
   RewriteRule ^(a-propos|contact|tarifs)/?$ https://%{HTTP_HOST}/$1.html [L,R=301]
   RewriteRule ^(testimonials|temoignages)/?$ https://%{HTTP_HOST}/temoignages.html [L,R=301]
-  RewriteRule ^livres-et-support/?$ https://livres.al-fissah.com/ [L,R=301]
+  #    Boutique de livres fermée le 22/12/2026 → page des programmes.
+  RewriteRule ^livres-et-support/?$ https://%{HTTP_HOST}/programmes.html [L,R=301]
   RewriteRule ^(watch|fissah|fissah\.50)/?$ https://%{HTTP_HOST}/ [L,R=301]
   #    Règlement sous une langue (/fr/reglement…) → page du règlement.
   RewriteRule ^fr/reglement/?$ https://%{HTTP_HOST}/reglement.html [L,R=301]

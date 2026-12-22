@@ -62,9 +62,9 @@ L = {
     ("Zweier-Formel","36 €","1 Std. pro Woche · 4 Wochen · für 2 Personen",["Nur arabische Sprache","d. h. 4,50 € pro Schüler und Stunde","Schülerbereich und Begleitung","Auf Anfrage bei der Verwaltung"])],
   tarifs_note="Bis zu 7 Std. pro Woche (168 €). 10 % Rabatt ab der zweiten Anmeldung in derselben Familie.", tarifs_all="Alle Formeln",
   blog_kick="Blog &amp; Videos", blog_h2="Neuigkeiten der Schule", blog_p="Unsere Artikel zum Verständnis der Methode und Unterrichtsauszüge, um die Klasse zu hören.",
-  posts=[("http://blog.al-fissah.com/?p=2654","Methode","Immersionsunterricht (100 % Arabisch): Was ist das? Warum? (auf Französisch)","16. Januar 2022"),
-    ("http://blog.al-fissah.com/?p=2609","Die Schule","Wer sind wir? (auf Französisch)","26. August 2021"),
-    ("http://blog.al-fissah.com/?p=2533","Begleitung","Strenge Begleitung bei Al-Fissah: Was, warum, wie? (auf Französisch)","1. Juli 2021")],
+  posts=[("blog-immersion","Methode","Immersionsunterricht (100 % Arabisch): Was ist das? Warum? (auf Französisch)","16. Januar 2022"),
+    ("blog-qui-sommes-nous","Die Schule","Wer sind wir? (auf Französisch)","26. August 2021"),
+    ("blog-suivi-rigoureux","Begleitung","Strenge Begleitung bei Al-Fissah: Was, warum, wie? (auf Französisch)","1. Juli 2021")],
   book="Buch", unit="Einheit", blog_note="Arabische Dialoge für Kinder — العربية بين يدي أولادنا.", blog_all="Alle Artikel", yt="YouTube-Kanal",
   avis_h2="Das sagen unsere Schüler", avis_all="Alle 24 Erfahrungsberichte lesen",
   quotes=[("„Meine Kinder entwickeln sich wunderbar: Sie haben in weniger als 2 Wochen lesen gelernt und lesen immer schneller.“","Imrane El Boutaïbi — Elternteil"),
@@ -94,7 +94,7 @@ L = {
 
 'progs': dict(title="Programme für Arabisch- und Koranunterricht online — AL-FISSAH", desc="Arabisch für Kinder und Erwachsene, Koran, Auswendiglernen der Mutūn, Lesemethode: alle Programme der Schule Al-Fissah.",
   h1="Unsere Programme", lead="Einzel- oder Gruppenunterricht für nicht arabischsprachige Kinder und Erwachsene. Jedes Programm enthält Material und Audio und findet live mit einem muttersprachlichen Lehrer statt.",
-  toc_note="Bücher und Material werden bei der Anmeldung nicht mitgeliefert: Bestellen Sie sie auf <a href=\"https://livres.al-fissah.com\">livres.al-fissah.com</a>. Die Verwaltung berät Sie entsprechend Ihrem Niveau.",
+  toc_note="Bücher und Material werden bei der Anmeldung nicht mitgeliefert: Sie müssen bestellt werden; die Verwaltung berät Sie entsprechend Ihrem Niveau.",
   items=[
    dict(id='arabe-enfants', tag='Arabische Sprache', ar='العَرَبِيَّةُ بَيْنَ أَوْلَادِنَا', titre="Arabisch in den Händen unserer Kinder", facts=['12 Lehrbücher','Audio inklusive','Kinder 5–18'],
      court="Das Referenzprogramm für nicht arabischsprachige Kinder von 5 bis 18 Jahren: 12 Lehrbücher mit Bildern, Farben, Dialogen und Audio.",
@@ -149,7 +149,7 @@ L = {
     ("٤","Sitzung ≠ Niveau","Eine Sitzung dauert 4 Wochen und kann verlängert werden. Das Niveau ist das gelernte Buch: Es dauert in der Regel länger als 4 Wochen.")],
   pay_h2="Zahlung und Verlängerung",
   pay_body="""<p>Die Zahlung erfolgt per Bankkarte über einen sicheren Link (Stripe) oder per Überweisung. Bei Kartenzahlung verlängern sich die Sitzungen automatisch alle 4 Wochen, ohne Mindestlaufzeit; zum Kündigen stellen Sie mindestens 7 Tage vor Ende der laufenden Sitzung eine Anfrage über Ihr Konto. Bei Überweisung gibt es kein Abonnement: Die Verlängerung wird vor Ende jeder Sitzung über Ihr Konto beantragt.</p>
-<p>Jede Anmeldung ist endgültig: Nach Zahlung der Sitzung wird keine Verschiebung und keine Rückerstattung gewährt. Melden Sie sich nur an, wenn Sie verfügbar und motiviert sind. Bücher und Material werden bei der Anmeldung nicht mitgeliefert und müssen auf <a href="https://livres.al-fissah.com">livres.al-fissah.com</a> bestellt werden.</p>
+<p>Jede Anmeldung ist endgültig: Nach Zahlung der Sitzung wird keine Verschiebung und keine Rückerstattung gewährt. Melden Sie sich nur an, wenn Sie verfügbar und motiviert sind. Bücher und Material werden bei der Anmeldung nicht mitgeliefert und müssen bestellt werden.</p>
 <p>Unterricht zu zweit oder in der Gruppe: Sie melden sich mit Ihrem eigenen Partner oder Ihrer eigenen Gruppe an (3 bis 10 Schüler). Die Schule stellt keine Gruppen zusammen. Den Gruppenpreis teilt Ihnen die Verwaltung bei der Anmeldung mit.</p>""",
   note_b="Noch unentschlossen?", note_p="Beginnen Sie mit einer 30-minütigen Probestunde."),
 
@@ -383,7 +383,7 @@ L = {
   coran_body="""<p>Al-Fissah hat sich auch den Koranunterricht zu Herzen genommen. Gewiss braucht der Schüler, nachdem er mit dem Lernen der arabischen Sprache begonnen hat, das Lernen des Korans als Ergänzung.</p>
 <p>Al-Fissah verfügt über diplomierte Lehrer mit Erfahrung im Unterricht des Buches Allahs. Unser Ziel ist ebenfalls eine echte Koranschule zu Hause, mit strenger und sorgfältiger Begleitung, um eine Beziehung Sie–Wir–Lehrer aufzubauen und der ganzen Familie den bestmöglichen Unterricht zu bieten.</p>""",
   more_h2="Mehr erfahren", read="Artikel im Blog lesen (Französisch)",
-  links=[("http://blog.al-fissah.com/?p=2654","Immersionsunterricht (100 % Arabisch): Was ist das? Warum?"),("http://blog.al-fissah.com/?p=2609","Wer sind wir?"),("http://blog.al-fissah.com/?p=2533","Strenge Begleitung bei Al-Fissah: Was, warum, wie?")],
+  links=[("blog-immersion","Immersionsunterricht (100 % Arabisch): Was ist das? Warum?"),("blog-qui-sommes-nous","Wer sind wir?"),("blog-suivi-rigoureux","Strenge Begleitung bei Al-Fissah: Was, warum, wie?")],
   note_b="Möchten Sie uns kennenlernen?", note_p="Der beste Weg, die Schule zu entdecken, ist eine 30-minütige Probestunde."),
 
 'contact': dict(title="Kontakt — Schule Al-Fissah, Arabisch- und Koranunterricht online", desc="Kontaktieren Sie die Schule Al-Fissah: Unser Berater antwortet so schnell wie möglich, in shaa Allah.",

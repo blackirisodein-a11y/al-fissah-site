@@ -62,9 +62,9 @@ L = {
     ("Fórmula en pareja","36&nbsp;€","1 h por semana · 4 semanas · para 2 personas",["Solo lengua árabe","Es decir, 4,50 € por alumno y hora","Área del estudiante y seguimiento","A petición a la administración"])],
   tarifs_note="Hasta 7 h por semana (168 €). Descuento del 10 % a partir de dos inscripciones en la misma familia.", tarifs_all="Todas las fórmulas",
   blog_kick="Blog y vídeos", blog_h2="Novedades de la escuela", blog_p="Nuestros artículos para entender el método, y extractos de clases para escuchar el aula.",
-  posts=[("http://blog.al-fissah.com/?p=2654","Método","La enseñanza por inmersión (100 % árabe): ¿qué es? ¿por qué? (en francés)","16 de enero de 2022"),
-    ("http://blog.al-fissah.com/?p=2609","La escuela","¿Quiénes somos? (en francés)","26 de agosto de 2021"),
-    ("http://blog.al-fissah.com/?p=2533","Seguimiento","Un seguimiento riguroso en Al-Fissah: ¿qué, por qué, cómo? (en francés)","1 de julio de 2021")],
+  posts=[("blog-immersion","Método","La enseñanza por inmersión (100 % árabe): ¿qué es? ¿por qué? (en francés)","16 de enero de 2022"),
+    ("blog-qui-sommes-nous","La escuela","¿Quiénes somos? (en francés)","26 de agosto de 2021"),
+    ("blog-suivi-rigoureux","Seguimiento","Un seguimiento riguroso en Al-Fissah: ¿qué, por qué, cómo? (en francés)","1 de julio de 2021")],
   book="Libro", unit="Unidad", blog_note="Diálogos en árabe para niños — العربية بين يدي أولادنا.", blog_all="Todos los artículos", yt="Canal de YouTube",
   avis_h2="Cuentan su experiencia", avis_all="Leer los 24 testimonios",
   quotes=[("«Mis hijos evolucionan magníficamente: aprendieron a leer en menos de 2 semanas y leen cada vez más rápido.»","Imrane El Boutaïbi — padre"),
@@ -94,7 +94,7 @@ L = {
 
 'progs': dict(title="Programas de clases de árabe y Corán en línea — AL-FISSAH", desc="Lengua árabe para niños y adultos, Corán, memorización de los Mutún, método de lectura: todos los programas del instituto Al-Fissah.",
   h1="Nuestros programas", lead="Clases individuales o en grupo, para niños y adultos no arabófonos. Cada programa incluye material y audios, y se imparte en directo con un profesor arabófono.",
-  toc_note="Los libros y el material no se entregan con la inscripción: se piden en <a href=\"https://livres.al-fissah.com\">livres.al-fissah.com</a>. La administración te orienta según tu nivel.",
+  toc_note="Los libros y el material no se entregan con la inscripción: se piden aparte, y la administración te orienta según tu nivel.",
   items=[
    dict(id='arabe-enfants', tag='Lengua árabe', ar='العَرَبِيَّةُ بَيْنَ أَوْلَادِنَا', titre="El árabe en manos de nuestros hijos", facts=['12 manuales','Audio incluido','Niños 5–18 años'],
      court="El programa de referencia para niños no arabófonos de 5 a 18 años: 12 manuales con imágenes, colores, diálogos y audios.",
@@ -149,7 +149,7 @@ L = {
     ("٤","Sesión ≠ nivel","Una sesión dura 4 semanas y es renovable. El nivel es el libro estudiado: suele durar más de 4 semanas.")],
   pay_h2="Pago y renovación",
   pay_body="""<p>El pago se realiza con tarjeta bancaria mediante un enlace seguro (Stripe) o por transferencia bancaria. Con tarjeta, las sesiones se renuevan automáticamente cada 4 semanas, sin permanencia; para darte de baja, haz la solicitud desde tu cuenta al menos 7 días antes del final de la sesión en curso. Con transferencia no hay suscripción: la renovación se solicita desde tu cuenta antes del final de cada sesión.</p>
-<p>Toda inscripción es definitiva: no se concede ningún aplazamiento ni reembolso tras el pago de la sesión. Inscríbete solo si estás disponible y motivado para aprender. Los libros y el material no se entregan con la inscripción y deben pedirse en <a href="https://livres.al-fissah.com">livres.al-fissah.com</a>.</p>
+<p>Toda inscripción es definitiva: no se concede ningún aplazamiento ni reembolso tras el pago de la sesión. Inscríbete solo si estás disponible y motivado para aprender. Los libros y el material no se entregan con la inscripción y deben pedirse aparte.</p>
 <p>Clases en pareja o en grupo: te inscribes con tu propia pareja o tu propio grupo (de 3 a 10 alumnos). La escuela no forma los grupos. El precio del grupo lo comunica la administración en el momento de la inscripción.</p>""",
   note_b="¿Aún no te has decidido?", note_p="Empieza con una clase de prueba de 30 minutos."),
 
@@ -385,7 +385,7 @@ L = {
   coran_body="""<p>Al-Fissah también se ha tomado a pecho la enseñanza del Corán. Sin duda, el estudiante, tras haber empezado el aprendizaje de la lengua árabe, necesita unir a este el aprendizaje del Corán.</p>
 <p>Al-Fissah cuenta con profesores titulados, experimentados en la enseñanza del Libro de Allah. Nuestro objetivo es también construir una verdadera escuela de Corán en casa, con un seguimiento riguroso y minucioso, para establecer una relación Tú-Nosotros-Profesor y dar así la mejor enseñanza posible a toda la familia.</p>""",
   more_h2="Para saber más", read="Leer el artículo en el blog (francés)",
-  links=[("http://blog.al-fissah.com/?p=2654","La enseñanza por inmersión (100 % árabe): ¿qué es? ¿por qué?"),("http://blog.al-fissah.com/?p=2609","¿Quiénes somos?"),("http://blog.al-fissah.com/?p=2533","Un seguimiento riguroso en Al-Fissah: ¿qué, por qué, cómo?")],
+  links=[("blog-immersion","La enseñanza por inmersión (100 % árabe): ¿qué es? ¿por qué?"),("blog-qui-sommes-nous","¿Quiénes somos?"),("blog-suivi-rigoureux","Un seguimiento riguroso en Al-Fissah: ¿qué, por qué, cómo?")],
   note_b="¿Quieres conocernos?", note_p="La mejor manera de descubrir la escuela es una clase de prueba de 30 minutos."),
 
 'contact': dict(title="Contacto — Instituto Al-Fissah, clases de árabe y Corán en línea", desc="Contacta con el instituto Al-Fissah: nuestro asesor te responde lo antes posible, in sha Allah.",
