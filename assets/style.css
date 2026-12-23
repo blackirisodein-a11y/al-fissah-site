@@ -32,7 +32,7 @@ a{color:inherit}
 /* Fond clair et vivant : dégradé blanc cassé → bleu pâle → pêche qui glisse lentement, deux halos (orange, bleu) qui dérivent,
    trame de points discrète et lettres arabes qui montent doucement. */
 #loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden;color:var(--navy);background:#F6F8FF;
-  animation:ldfailsafe .9s 7s forwards;
+  animation:ldfailsafe .6s 3s forwards;
   transition:transform 1.1s cubic-bezier(.76,0,.2,1),visibility 1.1s}
 /* Dégradé qui glisse : une couche de 260 % déplacée par transform (composée par la carte graphique) au lieu d'une
    background-position animée, qui repeignait tout l'écran à chaque image (≈ 0,8 s de blocage mesuré sur mobile). */
@@ -53,7 +53,7 @@ a{color:inherit}
 @keyframes lddots{from{transform:translate(0,0)}to{transform:translate(34px,34px)}}
 /* Sortie : le rideau remonte et découvre le site. */
 #loader.done{transform:translateY(-102%);visibility:hidden}
-/* Sécurité : si le script ne se charge pas (fichier absent, réseau coupé…), l'écran d'ouverture s'efface quand même au bout de 7 s et le site reste utilisable. */
+/* Sécurité : si le script ne se charge pas (fichier absent, réseau coupé…), l'écran d'ouverture s'efface quand même au bout de 3 s et le site reste utilisable. */
 @keyframes ldfailsafe{from{transform:translateY(0)}to{transform:translateY(-102%);visibility:hidden}}
 html.intro-seen #loader{display:none;animation:none}
 /* Pendant l'écran d'ouverture, tout ce qui est derrière lui est invisible : ses 44 animations (taches, vagues, cartes
@@ -542,7 +542,7 @@ footer.site .base{border-top:1px solid rgba(169,188,232,.2);margin-top:2.5rem;pa
 .field{display:grid;gap:.35rem}
 .field label{font-size:.85rem;font-weight:800;color:var(--navy)}
 .field label small{font-weight:500;color:var(--muted)}
-.field input,.field select,.field textarea{font-family:var(--body);font-size:.97rem;color:var(--navy);background:#F9FAFE;border:1.5px solid var(--line);border-radius:12px;padding:.75rem .95rem;width:100%;transition:border-color .2s,box-shadow .2s,background .2s}
+.field input,.field select,.field textarea{font-family:var(--body);font-size:max(16px,1rem);color:var(--navy);background:#F9FAFE;border:1.5px solid var(--line);border-radius:12px;padding:.75rem .95rem;width:100%;transition:border-color .2s,box-shadow .2s,background .2s}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(62,99,196,.14)}
 .field input:user-invalid,.field select:user-invalid{border-color:#E0483F}
 .field textarea{min-height:110px;resize:vertical}
@@ -1122,3 +1122,26 @@ body.intro-fin .hero{animation:ldsitein 1.1s cubic-bezier(.2,.8,.2,1) backwards}
 .article-blog .art-fig{margin:0 0 2rem;text-align:center}
 .article-blog .art-fig img{max-width:420px;width:100%;height:auto;border-radius:var(--r);box-shadow:var(--shadow)}
 .article-blog .retour{display:inline-block;margin-top:1rem;font-weight:800}
+
+/* ========== ÉCRAN D'OUVERTURE — 1,5 s (23/12/2026) ========== */
+/* Même dessin, mouvements raccourcis pour tenir dans la durée (assets/main.js). */
+.ld-logo{animation:logoin .5s cubic-bezier(.2,.9,.3,1.2) both}
+#loader .word-sub{transition-duration:.3s}
+#loader .ld-line,.ld-spark{transition-duration:.9s}
+#loader.typed .ld-spark{animation:ldsparkoff .3s .9s forwards}
+#loader.typed #typew{animation-duration:.8s}
+.ld-halo{animation:ldhaloin .5s .15s ease-out forwards,ldspin 9s linear infinite}
+#loader{transition:clip-path .5s cubic-bezier(.65,0,.35,1),visibility .5s}
+#loader.closing .ld-box,#loader.closing .ld-halo{animation-duration:.4s}
+
+/* ========== TRÈS PETITS ÉCRANS (téléphones pliables fermés, 280 px) ========== */
+@media(max-width:339px){
+  header .nav{padding-inline:12px;gap:.4rem}
+  .nav-right{gap:.3rem}
+  .logo{font-size:.95rem;gap:.35rem}
+  .logomark{height:34px}
+  .langbtn{padding:.4rem .45rem}
+  .burger{width:38px;flex:none}
+  #hd-essai{display:none}   /* le bouton d'essai reste dans le menu et sous le titre */
+}
+@media(prefers-reduced-motion:reduce){#loader .ld-logo,.ld-halo,#loader.typed #typew,#loader.typed .ld-spark{animation:none}}

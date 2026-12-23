@@ -49,7 +49,7 @@ ACCES = {  # libellés des trois accès, par langue
 }
 YEAR = '2026'
 MAIL = 'contact@al-fissah.com'
-ASSET_VER = '16'
+ASSET_VER = '17'
 INLINE = '--inline' in sys.argv   # pages autonomes : style, script et logos intégrés   # à incrémenter à chaque modification de style.css ou main.js
 
 # --- adresse du site : site.conf, puis --site / --preview en ligne de commande ---
