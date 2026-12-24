@@ -148,8 +148,8 @@ L = {
     ("٢","Lessons in pairs","Possible for the Arabic language: €4.50 per student per hour, i.e. €36 for a 4-week session of 1 h per week for two people."),
     ("٤","Session ≠ level","A session lasts 4 weeks and can be renewed. The level is the book being studied: it usually takes more than 4 weeks.")],
   pay_h2="Payment and renewal",
-  pay_body="""<p>Payment is made by bank card through a secure link (Stripe) or by bank transfer. By card, sessions renew automatically every 4 weeks, with no minimum term; to stop, make a request from your account at least 7 days before the end of the current session. By bank transfer, there is no subscription: renewal is requested from your account before the end of each session.</p>
-<p>All enrolments are final: no postponement or refund is granted after payment of the session. Enrol only if you are available and motivated to learn. Books and materials are not provided on enrolment and must be ordered.</p>
+  pay_body="""<p>Payment is made by bank card through a secure link (Stripe) or by bank transfer. By card, you choose: with automatic renewal, your time slot stays reserved, your price is kept and you stop whenever you like, without notice; without automatic renewal, or by bank transfer, you pay for one 4-week session and book the next one from your account before it ends.</p>
+<p>A session that has not started can be refunded, less a €15 administration fee per student and the payment fees, or kept as a credit with no fees. A session that has started is not refunded. Enrol only if you are available and motivated to learn. Books and materials are not provided on enrolment and must be ordered.</p>
 <p>Lessons in pairs or in a group: you enrol with your own partner or your own group (3 to 10 students). The school does not form groups. The group price is given by the administration at enrolment.</p>""",
   note_b="Not decided yet?", note_p="Start with a 30-minute trial lesson."),
 
@@ -176,7 +176,7 @@ L = {
  ('Is there a trial lesson or trial period?', """<p>Yes. You can have a free 30-minute trial lesson.</p>
 <p>To do so, click « Request a free trial » and follow the steps to send your request.</p>
 <p>The trial is completely free and with no commitment.</p>"""),
- ('If I change my mind, can I cancel my enrolment?', '<p>All enrolments are final; no postponement or refund will be granted. Enrol only if you are available and motivated to learn.</p>'),
+ ("If I change my mind, can I cancel my enrolment?", """<p>Yes, as long as the session has not started. From your account, you choose a credit for the full amount, with no fees, or a refund, less a €15 administration fee per student and the payment fees. The book is not refunded. A session that has started can no longer be refunded.</p>"""),
  ('How do I make the payment?', '<p>Payment is made by bank card or by bank transfer.</p>'),
  ('What equipment is needed to follow the lessons?', """<p>To follow the lessons in good conditions, we recommend:</p>
 <ul><li>a stable internet connection;</li><li>a computer;</li><li>a headset;</li><li>a microphone.</li></ul>
@@ -200,7 +200,7 @@ L = {
  'h1': 'School rules',
  'lead': 'Al-Fissah specialises in teaching the Arabic language, the Quran and its various subjects. It has no political affiliation and supports no activity contrary to the teachings of the Quran '
          'and the Sunnah.',
- 'updated': 'November 2026',
+ 'updated': 'December 2026',
  'article': 'Article',
  'intro_title': 'General principles',
  'intro': "<p>All requests are made <b>exclusively from the student's account</b>, by clicking “Make a request”. No request is accepted by WhatsApp, by email or by any other means.</p>\n"
@@ -208,7 +208,7 @@ L = {
           '<li><b>Requests covered:</b> postponing a lesson, reporting an absence, changing a time slot, requesting a break and requesting to stop.</li>\n'
           "<li><b>Messages to the administration:</b> every message is sent through the account's support section. No message is accepted by email.</li>\n"
           '<li><b>Time stamp:</b> the date and time of a request are those recorded by the platform. All deadlines in these rules are counted from this time stamp.</li>\n'
-          '<li><b>Stopping without a request:</b> a student who stops attending without making a break or stop request from their account will see their sessions renew. These sessions remain '
+          '<li><b>Stopping without a request:</b> a student who stops attending without making a break or stop request from their account will see their automatically renewed sessions continue. These sessions remain '
           'payable, and the student is recorded as owing money to the institute.</li>\n'
           '<li><b>Platform diagnostic:</b> in the event of a technical problem, the institute relies on the platform\'s diagnostic to determine its cause (<a href="#art-13">article 13</a>).</li>\n'
           '<li>By enrolling, the student (or their parent, for a minor) accepts these rules.</li>\n'
@@ -229,21 +229,22 @@ L = {
                '<li>In case of a breach, the student receives a first and then a second warning. At the next breach, their access to messaging is withdrawn.</li>\n'
                '</ul>'),
               ('Requests from the account',
-               "<p>Each request has a minimum deadline, based on the platform's time stamp. A request made late, or outside the account, is treated as not made.</p>\n"
-               '<table><tr><th>Request</th><th>Minimum deadline</th><th>Article</th></tr>\n'
-               '<tr><td>Postponing a lesson</td><td>24 h before the lesson</td><td><a href="#art-7">7</a></td></tr>\n'
-               '<tr><td>Reporting an absence</td><td>24 h before the lesson</td><td><a href="#art-6">6</a></td></tr>\n'
-               '<tr><td>Changing time slot</td><td>24 h before the lesson</td><td><a href="#art-4">4</a></td></tr>\n'
-               '<tr><td>Break (3 lessons or more)</td><td>7 days before the break starts</td><td><a href="#art-8">8</a></td></tr>\n'
-               '<tr><td>Stopping the subscription</td><td>7 days before the end of the session</td><td><a href="#art-9">9</a></td></tr>\n'
-               '<tr><td>Renewal (payment by bank transfer)</td><td>Before the end of each session</td><td><a href="#art-10">10</a></td></tr>\n'
-               '<tr><td>Absence on an exam day</td><td>Before the exam, with proof</td><td><a href="#art-11">11</a></td></tr>\n'
-               '<tr><td>Technical problem</td><td>Before the lesson starts</td><td><a href="#art-13">13</a></td></tr>\n'
-               '<tr><td>Complaint</td><td>No later than 24 h after the events</td><td><a href="#art-14">14</a></td></tr></table>\n'
-               '<ul>\n'
-               "<li>The student or their parent checks the account regularly: replies from the administration, teachers' remarks, homework and notifications.</li>\n"
-               "<li>The administration's replies are sent to the account.</li>\n"
-               '</ul>'),
+               """<p>Each request has a minimum deadline, based on the platform's time stamp. A request made late, or outside the account, is treated as not made.</p>
+<table><tr><th>Request</th><th>Minimum deadline</th><th>Article</th></tr>
+<tr><td>Postponing a lesson</td><td>24 h before the lesson</td><td><a href="#art-7">7</a></td></tr>
+<tr><td>Reporting an absence</td><td>24 h before the lesson</td><td><a href="#art-6">6</a></td></tr>
+<tr><td>Changing time slot</td><td>24 h before the lesson</td><td><a href="#art-4">4</a></td></tr>
+<tr><td>Break (3 lessons or more)</td><td>7 days before the break starts</td><td><a href="#art-8">8</a></td></tr>
+<tr><td>Stopping the subscription</td><td>At any time, without notice</td><td><a href="#art-9">9</a></td></tr>
+<tr><td>Renewal (payment by bank transfer)</td><td>Before the end of each session</td><td><a href="#art-10">10</a></td></tr>
+<tr><td>Absence on an exam day</td><td>Before the exam, with proof</td><td><a href="#art-11">11</a></td></tr>
+<tr><td>Refund or credit</td><td>Before the first lesson of the session</td><td><a href="#art-12">12</a></td></tr>
+<tr><td>Technical problem</td><td>Before the lesson starts</td><td><a href="#art-13">13</a></td></tr>
+<tr><td>Complaint</td><td>No later than 24 h after the events</td><td><a href="#art-14">14</a></td></tr></table>
+<ul>
+<li>The student or their parent checks the account regularly: replies from the administration, teachers' remarks, homework and notifications.</li>
+<li>The administration's replies are sent to the account.</li>
+</ul>"""),
               ('Equipment',
                '<p>A computer is recommended and a tablet is the minimum; smartphones are not recommended, and the institute does not guarantee that the tools work properly on them.</p>\n'
                '<p>The student prepares their equipment and logs in early. <b>The lesson opens 15 minutes before its start time</b> so that equipment can be tested. The student checks:</p>\n'
@@ -254,11 +255,11 @@ L = {
                '</ul>\n'
                '<p>Any problem found during this test is reported before the lesson starts (<a href="#art-13">article 13</a>).</p>'),
               ('Time slots',
-               '<p>Students change their time slot themselves from their account, at least 24 h before the lesson. The change is accepted automatically.</p>\n'
-               '<ul>\n'
-               '<li>The institute may ask a student to change time slot if a teacher stops teaching or if a prayer time falls during the lesson. The student is informed in their account.</li>\n'
-               '<li>Only subscribed students (paying by bank card) keep priority on their time slot. A non-subscribed student\'s time slot is not guaranteed (<a href="#art-10">article 10</a>).</li>\n'
-               '</ul>'),
+               """<p>Students change their time slot themselves from their account, at least 24 h before the lesson. The change is accepted automatically.</p>
+<ul>
+<li>The institute may ask a student to change time slot if a teacher stops teaching or if a prayer time falls during the lesson. The student is informed in their account.</li>
+<li>Only subscribed students (paying by card with automatic renewal) keep priority on their time slot. A non-subscribed student's time slot is not guaranteed (<a href="#art-10">article 10</a>).</li>
+</ul>"""),
               ('General organisation of studies',
                '<p>Students must complete all the homework set by their teachers.</p>\n'
                '<ul>\n'
@@ -302,28 +303,27 @@ L = {
                '<li>Without a break request in the account, or with a request made less than 7 days before, the remaining lessons are lost. Sessions keep renewing and remain payable.</li>\n'
                '</ul>'),
               ('Stopping the subscription',
-               '<p>The subscription has <b>no minimum term</b>: the student may stop it at any time from their account (“Make a request” → stop), at least 7 days before the end of the current '
-               'session.</p>\n'
-               '<ul>\n'
-               '<li>The current session continues until it ends; no further payment is taken after that.</li>\n'
-               '<li>Without a stop request within this deadline, the new session renews and is payable.</li>\n'
-               '<li>A student who stops without making a stop request in their account will see their sessions renew. These sessions remain payable, and the student is recorded as owing money to the '
-               'institute.</li>\n'
-               '<li>A student who comes back after stopping re-enrols without priority on their former time slot or teacher.</li>\n'
-               '</ul>'),
+               """<p>The subscription has <b>no minimum term</b>: the student may stop it at any time from their account (“Make a request” → stop), <b>without notice or conditions</b>. It stops as soon as the request is made.</p>
+<ul>
+<li>The current session, already paid for, continues until it ends; no further payment is taken after that.</li>
+<li>If the next session has already been renewed, stopping can no longer be requested for the session that is ending: it is requested for the new session.</li>
+<li>Without a stop request, sessions keep renewing.</li>
+<li>A student who comes back after stopping re-enrols without priority on their former time slot or teacher.</li>
+</ul>"""),
               ('Payment terms',
-               '<p>Two payment methods are offered: bank card with an automatic subscription, or bank transfer without a subscription.</p>\n'
-               '<table><tr><th></th><th>Bank card</th><th>Bank transfer</th></tr>\n'
-               '<tr><td>Subscription</td><td>Yes, renewed automatically every 4 weeks</td><td>No</td></tr>\n'
-               '<tr><td>Minimum term</td><td>None: stop at any time, 7 days before the end of the session</td><td>None</td></tr>\n'
-               '<tr><td>Renewal</td><td>Automatic, by card payment</td><td>Requested from the account before the end of each session</td></tr>\n'
-               '<tr><td>Priority on the time slot</td><td>Yes</td><td>No, time slot not guaranteed</td></tr></table>\n'
-               '<ul>\n'
-               '<li><b>Bank card:</b> payment is made through a secure link. Without a stop request at least 7 days before the end of the session, the new session renews and is payable.</li>\n'
-               '<li><b>Bank transfer:</b> before the end of each session, the student requests renewal from their account and pays for the next session, choosing the same time slot if it is free, or '
-               'another one. The institute does not guarantee a time slot to a non-subscribed student.</li>\n'
-               '<li><b>Family discount:</b> 10% off sessions from two enrolments in the same family.</li>\n'
-               '</ul>'),
+               """<p>Payment is made by bank card, with or without automatic renewal, or by bank transfer. For an order covering several children, a single choice applies to the whole order.</p>
+<table><tr><th></th><th>Card, with automatic renewal</th><th>Card without renewal, or bank transfer</th></tr>
+<tr><td>Period paid for</td><td>4 weeks, then automatic renewal</td><td>4 weeks only</td></tr>
+<tr><td>Next session</td><td>Renewed and charged automatically</td><td>To be booked from the account before the session ends</td></tr>
+<tr><td>Time slot</td><td>Reserved as long as no stop is requested</td><td>Reserved for the 4 weeks; another student may take it afterwards</td></tr>
+<tr><td>If prices go up</td><td>Price kept, as long as the plan stays the same</td><td>The new price applies to the next session</td></tr>
+<tr><td>Stopping</td><td>At any time, without notice or conditions</td><td>Nothing to request</td></tr></table>
+<ul>
+<li><b>Card payment declined:</b> the student is warned by email and has 48 hours from the time it is sent to pay. After that, the session is suspended and the time slot released.</li>
+<li>If the session has not started, it is then cancelled and is not payable.</li>
+<li>If it has started, even if the student did not attend, it is payable in full and remains a debt until it is paid.</li>
+<li><b>Family discount:</b> 10% off sessions from two enrolments in the same family.</li>
+</ul>"""),
               ('Exams',
                '<p>An exam is compulsory at the end of each session or book; a score of <b>at least 70%</b> is required to move up to the next level.</p>\n'
                '<ul>\n'
@@ -335,12 +335,15 @@ L = {
                '<li>The exam is printed before the lesson starts. If it is not printed, the lesson is cancelled and counted as taken.</li>\n'
                '</ul>'),
               ('Refunds',
-               '<p>No refund is made after payment.</p>\n'
-               '<ul>\n'
-               '<li>As soon as a session renews, it is payable, even if the student has not started studying it.</li>\n'
-               '<li>A student excluded from the institute is not refunded.</li>\n'
-               '<li>Lessons postponed by the institute (teacher absent, platform failure) are made up, not refunded.</li>\n'
-               '</ul>'),
+               """<p>A paid session can be refunded <b>only if it has not started</b>. The request is made from the account; the administration approves it.</p>
+<ul>
+<li>The following are kept: a €15 administration fee per student and the payment fees.</li>
+<li>The book is never refunded.</li>
+<li>A session that has started is not refunded, even if the student did not attend.</li>
+<li><b>Credit:</b> instead of a refund, the student may choose a credit. They keep the full amount of the session, with no fees. This choice is final: a refund is no longer possible afterwards.</li>
+<li>A student excluded from the institute is not refunded.</li>
+<li>Lessons postponed by the institute (teacher absent, platform failure) are made up, not refunded.</li>
+</ul>"""),
               ('Technical problems and diagnostic',
                '<p>For any problem on the teaching platform (microphone, headset, sound, connection, access), the institute runs a diagnostic on the platform to determine where the problem comes '
                'from.</p>\n'
@@ -395,8 +398,8 @@ L = {
   body="""<h2 id="editeur">Publisher</h2><p>This site is published by <strong>AL-FISSAH LLC</strong>, a limited liability company organized under the laws of the State of New Mexico (USA), with its registered office at 530B Harkle Rd Ste 100, Santa Fe, NM 87505-4739, United States. Contact: <a href="mailto:contact@al-fissah.com">contact@al-fissah.com</a>.</p>
 <h2 id="hebergement">Hosting</h2><p>The al-fissah.com website is hosted by LWS (Ligne Web Services), 10 rue Penthièvre, 75008 Paris, France, <a href="https://www.lws.fr" rel="noopener">www.lws.fr</a>.</p>
 <h2 id="propriete">Intellectual property</h2><p>The entire site — texts, textbooks, audio files, illustrations, logo and the name “Al-Fissah” — is protected by intellectual property law and remains the exclusive property of Al-Fissah LLC or its partners. Any reproduction, display, adaptation or distribution, in whole or in part, without prior written permission is prohibited. Teaching materials provided to students are for strictly personal use within the lessons.</p>
-<h2 id="cgv">Terms of sale</h2><p>Lessons are sold in 4-week sessions, payable in advance by card (Stripe) or bank transfer. Card payment works as a subscription, renewed automatically every 4 weeks with no minimum term; stopping is requested from the student's account at least 7 days before the end of the current session. Bank transfer involves no subscription: each session is renewed on request from the account, before the end of the previous one. Prices are shown in euros on the <a href="tarifs.html">Prices</a> page. The 30-minute trial lesson is free with no obligation to buy.</p>
-<p>Every enrolment is final: no postponement or refund is granted once a session has been paid for, in accordance with the <a href="reglement.html">school rules</a>, which form an integral part of these terms.</p>
+<h2 id="cgv">Terms of sale</h2><p>Lessons are sold in 4-week sessions, payable in advance by card (Stripe) or bank transfer. Card payment is made either with automatic renewal, every 4 weeks and with no minimum term (stopping is requested at any time from the student's account, without notice), or without automatic renewal, for a single session. Bank transfer involves no subscription: each session is renewed on request from the account, before the end of the previous one. Prices are shown in euros on the <a href="tarifs.html">Prices</a> page. The 30-minute trial lesson is free with no obligation to buy.</p>
+<p>A session that has been paid for and has not started can be refunded, less a €15 administration fee per student and the payment fees, or kept as a credit for its full amount; choosing the credit is final. The book is never refunded, nor is a session that has started, in accordance with the <a href="reglement.html">school rules</a>, which form an integral part of these terms.</p>
 <p>Students residing in the European Union benefit from the 14-day right of withdrawal provided by the consumer law of their country of residence. As lessons are a service starting on an agreed date, a student who asks for lessons to begin before that period ends acknowledges that the right of withdrawal lapses for services already delivered.</p>
 <h2 id="droit">Governing law</h2><p>These notices and the contractual relationship with Al-Fissah LLC are governed by the law of the State of New Mexico (USA), without prejudice to the mandatory consumer-protection provisions applicable in the student's country of habitual residence. Any dispute will first be handled amicably with the administration; failing agreement, it falls to the competent courts of New Mexico, except where the consumer's national law reserves jurisdiction to its own courts.</p>
 <h2 id="confidentialite">Privacy policy</h2>

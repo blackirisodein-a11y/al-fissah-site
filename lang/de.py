@@ -148,8 +148,8 @@ L = {
     ("٢","Unterricht zu zweit","Möglich für die arabische Sprache: 4,50 € pro Schüler und Stunde, d. h. 36 € für eine 4-Wochen-Sitzung mit 1 Std. pro Woche für zwei Personen."),
     ("٤","Sitzung ≠ Niveau","Eine Sitzung dauert 4 Wochen und kann verlängert werden. Das Niveau ist das gelernte Buch: Es dauert in der Regel länger als 4 Wochen.")],
   pay_h2="Zahlung und Verlängerung",
-  pay_body="""<p>Die Zahlung erfolgt per Bankkarte über einen sicheren Link (Stripe) oder per Überweisung. Bei Kartenzahlung verlängern sich die Sitzungen automatisch alle 4 Wochen, ohne Mindestlaufzeit; zum Kündigen stellen Sie mindestens 7 Tage vor Ende der laufenden Sitzung eine Anfrage über Ihr Konto. Bei Überweisung gibt es kein Abonnement: Die Verlängerung wird vor Ende jeder Sitzung über Ihr Konto beantragt.</p>
-<p>Jede Anmeldung ist endgültig: Nach Zahlung der Sitzung wird keine Verschiebung und keine Rückerstattung gewährt. Melden Sie sich nur an, wenn Sie verfügbar und motiviert sind. Bücher und Material werden bei der Anmeldung nicht mitgeliefert und müssen bestellt werden.</p>
+  pay_body="""<p>Die Zahlung erfolgt per Bankkarte über einen sicheren Link (Stripe) oder per Überweisung. Bei Kartenzahlung wählen Sie: Mit automatischer Verlängerung bleibt Ihr Zeitfenster reserviert, Ihr Preis bleibt gleich und Sie kündigen jederzeit ohne Frist; ohne automatische Verlängerung oder bei Überweisung zahlen Sie eine Sitzung von 4 Wochen und buchen die nächste vor deren Ende über Ihr Konto.</p>
+<p>Eine Sitzung, die noch nicht begonnen hat, kann abzüglich 15 € Bearbeitungsgebühr pro Schüler und der Zahlungsgebühren erstattet oder ohne Gebühren als Guthaben behalten werden. Eine begonnene Sitzung wird nicht erstattet. Melden Sie sich nur an, wenn Sie verfügbar und motiviert sind. Bücher und Material werden bei der Anmeldung nicht mitgeliefert und müssen bestellt werden.</p>
 <p>Unterricht zu zweit oder in der Gruppe: Sie melden sich mit Ihrem eigenen Partner oder Ihrer eigenen Gruppe an (3 bis 10 Schüler). Die Schule stellt keine Gruppen zusammen. Den Gruppenpreis teilt Ihnen die Verwaltung bei der Anmeldung mit.</p>""",
   note_b="Noch unentschlossen?", note_p="Beginnen Sie mit einer 30-minütigen Probestunde."),
 
@@ -176,7 +176,7 @@ L = {
  ('Gibt es eine Probestunde oder Probezeit?', """<p>Ja. Sie können eine kostenlose Probestunde von 30 Minuten in Anspruch nehmen.</p>
 <p>Klicken Sie dazu auf « Kostenlose Probestunde anfragen » und folgen Sie den Schritten, um Ihre Anfrage zu senden.</p>
 <p>Die Probestunde ist völlig kostenlos und unverbindlich.</p>"""),
- ('Kann ich meine Anmeldung stornieren, wenn ich es mir anders überlege?', '<p>Jede Anmeldung ist endgültig; es wird keine Verschiebung und keine Rückerstattung gewährt. Melden Sie sich nur an, wenn Sie verfügbar und motiviert sind zu lernen.</p>'),
+ ("Kann ich meine Anmeldung stornieren, wenn ich es mir anders überlege?", """<p>Ja, solange die Sitzung nicht begonnen hat. Über Ihr Konto wählen Sie ein Guthaben über den vollen Betrag, ohne Gebühren, oder eine Erstattung abzüglich 15 € Bearbeitungsgebühr pro Schüler und der Zahlungsgebühren. Das Buch wird nicht erstattet. Eine begonnene Sitzung kann nicht mehr erstattet werden.</p>"""),
  ('Wie erfolgt die Zahlung?', '<p>Die Zahlung erfolgt per Bankkarte oder per Banküberweisung.</p>'),
  ('Welche Ausrüstung wird für den Unterricht benötigt?', """<p>Damit der Unterricht gut verläuft, empfehlen wir:</p>
 <ul><li>eine stabile Internetverbindung;</li><li>einen Computer;</li><li>ein Headset;</li><li>ein Mikrofon.</li></ul>
@@ -200,7 +200,7 @@ L = {
  'h1': 'Die Schulordnung',
  'lead': 'Die Schule Al-Fissah ist auf den Unterricht der arabischen Sprache, des Korans und seiner verschiedenen Fächer spezialisiert. Sie hat keinerlei politische Zugehörigkeit und unterstützt '
          'keine Tätigkeit, die den Lehren des Korans und der Sunna widerspricht.',
- 'updated': 'November 2026',
+ 'updated': 'Dezember 2026',
  'article': 'Artikel',
  'intro_title': 'Allgemeine Grundsätze',
  'intro': '<p>Alle Anfragen erfolgen <b>ausschließlich über das Konto des Schülers</b>, mit einem Klick auf „Anfrage stellen“. Anfragen per WhatsApp, E-Mail oder auf anderem Weg werden nicht '
@@ -209,7 +209,7 @@ L = {
           '<li><b>Betroffene Anfragen:</b> Verschiebung einer Stunde, Abwesenheitsmeldung, Wechsel des Zeitfensters, Antrag auf Pause und Antrag auf Kündigung.</li>\n'
           '<li><b>Nachrichten an die Verwaltung:</b> Jede Nachricht wird über den Support des Kontos gesendet. Nachrichten per E-Mail werden nicht angenommen.</li>\n'
           '<li><b>Zeitstempel:</b> Datum und Uhrzeit einer Anfrage sind die von der Plattform erfassten. Alle Fristen dieser Ordnung werden ab diesem Zeitstempel berechnet.</li>\n'
-          '<li><b>Aufhören ohne Antrag:</b> Wer nicht mehr teilnimmt, ohne über sein Konto eine Pause oder Kündigung beantragt zu haben, dessen Sitzungen verlängern sich. Sie bleiben zu zahlen, und '
+          '<li><b>Aufhören ohne Antrag:</b> Wer nicht mehr teilnimmt, ohne über sein Konto eine Pause oder Kündigung beantragt zu haben, dessen Sitzungen mit automatischer Verlängerung verlängern sich. Sie bleiben zu zahlen, und '
           'der Schüler wird beim Institut als Schuldner geführt.</li>\n'
           '<li><b>Diagnose der Plattform:</b> Bei einem technischen Problem stützt sich das Institut auf die Diagnose der Plattform, um die Ursache festzustellen (<a href="#art-13">Artikel '
           '13</a>).</li>\n'
@@ -230,21 +230,22 @@ L = {
                '<li>Bei einem Verstoß erhält der Schüler eine erste und dann eine zweite Verwarnung. Beim nächsten Verstoß wird ihm der Zugang zur Nachrichtenfunktion entzogen.</li>\n'
                '</ul>'),
               ('Anfragen über das Konto',
-               '<p>Jede Anfrage hat eine Mindestfrist, berechnet nach dem Zeitstempel der Plattform. Eine verspätete oder außerhalb des Kontos gestellte Anfrage gilt als nicht gestellt.</p>\n'
-               '<table><tr><th>Anfrage</th><th>Mindestfrist</th><th>Artikel</th></tr>\n'
-               '<tr><td>Verschiebung einer Stunde</td><td>24 Std. vor der Stunde</td><td><a href="#art-7">7</a></td></tr>\n'
-               '<tr><td>Abwesenheitsmeldung</td><td>24 Std. vor der Stunde</td><td><a href="#art-6">6</a></td></tr>\n'
-               '<tr><td>Wechsel des Zeitfensters</td><td>24 Std. vor der Stunde</td><td><a href="#art-4">4</a></td></tr>\n'
-               '<tr><td>Pause (3 Stunden oder mehr)</td><td>7 Tage vor Beginn der Pause</td><td><a href="#art-8">8</a></td></tr>\n'
-               '<tr><td>Kündigung des Abonnements</td><td>7 Tage vor Ende der Sitzung</td><td><a href="#art-9">9</a></td></tr>\n'
-               '<tr><td>Verlängerung (Zahlung per Überweisung)</td><td>Vor Ende jeder Sitzung</td><td><a href="#art-10">10</a></td></tr>\n'
-               '<tr><td>Abwesenheit am Prüfungstag</td><td>Vor der Prüfung, mit Nachweis</td><td><a href="#art-11">11</a></td></tr>\n'
-               '<tr><td>Technisches Problem</td><td>Vor Beginn der Stunde</td><td><a href="#art-13">13</a></td></tr>\n'
-               '<tr><td>Beschwerde</td><td>Spätestens 24 Std. nach dem Vorfall</td><td><a href="#art-14">14</a></td></tr></table>\n'
-               '<ul>\n'
-               '<li>Der Schüler oder ein Elternteil sieht regelmäßig im Konto nach: Antworten der Verwaltung, Bemerkungen der Lehrkräfte, Hausaufgaben und Benachrichtigungen.</li>\n'
-               '<li>Die Antworten der Verwaltung werden in das Konto gesendet.</li>\n'
-               '</ul>'),
+               """<p>Jede Anfrage hat eine Mindestfrist, berechnet nach dem Zeitstempel der Plattform. Eine verspätete oder außerhalb des Kontos gestellte Anfrage gilt als nicht gestellt.</p>
+<table><tr><th>Anfrage</th><th>Mindestfrist</th><th>Artikel</th></tr>
+<tr><td>Verschiebung einer Stunde</td><td>24 Std. vor der Stunde</td><td><a href="#art-7">7</a></td></tr>
+<tr><td>Abwesenheitsmeldung</td><td>24 Std. vor der Stunde</td><td><a href="#art-6">6</a></td></tr>
+<tr><td>Wechsel des Zeitfensters</td><td>24 Std. vor der Stunde</td><td><a href="#art-4">4</a></td></tr>
+<tr><td>Pause (3 Stunden oder mehr)</td><td>7 Tage vor Beginn der Pause</td><td><a href="#art-8">8</a></td></tr>
+<tr><td>Kündigung des Abonnements</td><td>Jederzeit, ohne Frist</td><td><a href="#art-9">9</a></td></tr>
+<tr><td>Verlängerung (Zahlung per Überweisung)</td><td>Vor Ende jeder Sitzung</td><td><a href="#art-10">10</a></td></tr>
+<tr><td>Abwesenheit am Prüfungstag</td><td>Vor der Prüfung, mit Nachweis</td><td><a href="#art-11">11</a></td></tr>
+<tr><td>Erstattung oder Guthaben</td><td>Vor der ersten Stunde der Sitzung</td><td><a href="#art-12">12</a></td></tr>
+<tr><td>Technisches Problem</td><td>Vor Beginn der Stunde</td><td><a href="#art-13">13</a></td></tr>
+<tr><td>Beschwerde</td><td>Spätestens 24 Std. nach dem Vorfall</td><td><a href="#art-14">14</a></td></tr></table>
+<ul>
+<li>Der Schüler oder ein Elternteil sieht regelmäßig im Konto nach: Antworten der Verwaltung, Bemerkungen der Lehrkräfte, Hausaufgaben und Benachrichtigungen.</li>
+<li>Die Antworten der Verwaltung werden in das Konto gesendet.</li>
+</ul>"""),
               ('Ausrüstung',
                '<p>Ein Computer wird empfohlen, ein Tablet ist das Minimum; vom Smartphone wird abgeraten, und das Institut garantiert nicht, dass die Werkzeuge darauf richtig funktionieren.</p>\n'
                '<p>Der Schüler bereitet seine Ausrüstung vor und meldet sich früh an. <b>Die Stunde wird 15 Minuten vor Beginn geöffnet</b>, um die Ausrüstung zu testen. Der Schüler prüft:</p>\n'
@@ -255,13 +256,11 @@ L = {
                '</ul>\n'
                '<p>Ein bei diesem Test festgestelltes Problem wird vor Beginn der Stunde gemeldet (<a href="#art-13">Artikel 13</a>).</p>'),
               ('Zeitfenster',
-               '<p>Der Schüler wechselt sein Zeitfenster selbst über sein Konto, mindestens 24 Std. vor der Stunde. Der Wechsel wird automatisch angenommen.</p>\n'
-               '<ul>\n'
-               '<li>Das Institut kann den Schüler bitten, das Zeitfenster zu wechseln, wenn eine Lehrkraft ihre Tätigkeit beendet oder ein Gebet in die Unterrichtszeit fällt. Der Schüler wird in '
-               'seinem Konto informiert.</li>\n'
-               '<li>Nur Schüler mit Abonnement (Zahlung per Bankkarte) behalten den Vorrang auf ihr Zeitfenster. Das Zeitfenster eines Schülers ohne Abonnement ist nicht garantiert (<a '
-               'href="#art-10">Artikel 10</a>).</li>\n'
-               '</ul>'),
+               """<p>Der Schüler wechselt sein Zeitfenster selbst über sein Konto, mindestens 24 Std. vor der Stunde. Der Wechsel wird automatisch angenommen.</p>
+<ul>
+<li>Das Institut kann den Schüler bitten, das Zeitfenster zu wechseln, wenn eine Lehrkraft ihre Tätigkeit beendet oder ein Gebet in die Unterrichtszeit fällt. Der Schüler wird in seinem Konto informiert.</li>
+<li>Nur Schüler mit Abonnement (Kartenzahlung mit automatischer Verlängerung) behalten den Vorrang auf ihr Zeitfenster. Das Zeitfenster eines Schülers ohne Abonnement ist nicht garantiert (<a href="#art-10">Artikel 10</a>).</li>
+</ul>"""),
               ('Allgemeine Organisation des Studiums',
                '<p>Der Schüler muss alle Hausaufgaben seiner Lehrkräfte erledigen.</p>\n'
                '<ul>\n'
@@ -308,27 +307,27 @@ L = {
                'zahlen.</li>\n'
                '</ul>'),
               ('Kündigung des Abonnements',
-               '<p>Das Abonnement hat <b>keine Mindestlaufzeit</b>: Der Schüler kann es jederzeit über sein Konto kündigen („Anfrage stellen“ → Kündigung), mindestens 7 Tage vor Ende der laufenden '
-               'Sitzung.</p>\n'
-               '<ul>\n'
-               '<li>Die laufende Sitzung geht bis zu ihrem Ende weiter; danach erfolgt keine weitere Abbuchung.</li>\n'
-               '<li>Ohne Kündigung innerhalb dieser Frist verlängert sich die neue Sitzung und ist zu zahlen.</li>\n'
-               '<li>Wer aufhört, ohne über sein Konto zu kündigen, dessen Sitzungen verlängern sich. Sie bleiben zu zahlen, und der Schüler wird beim Institut als Schuldner geführt.</li>\n'
-               '<li>Wer nach einer Kündigung zurückkommt, meldet sich ohne Vorrang auf sein bisheriges Zeitfenster und seine bisherige Lehrkraft neu an.</li>\n'
-               '</ul>'),
+               """<p>Das Abonnement hat <b>keine Mindestlaufzeit</b>: Der Schüler kann es jederzeit über sein Konto kündigen („Anfrage stellen“ → Kündigung), <b>ohne Frist und ohne Bedingungen</b>. Die Kündigung gilt sofort mit der Anfrage.</p>
+<ul>
+<li>Die laufende, bereits bezahlte Sitzung geht bis zu ihrem Ende weiter; danach erfolgt keine weitere Abbuchung.</li>
+<li>Ist die nächste Sitzung bereits verlängert, kann die endende Sitzung nicht mehr gekündigt werden: Die Kündigung gilt dann für die neue Sitzung.</li>
+<li>Ohne Kündigung verlängern sich die Sitzungen weiter.</li>
+<li>Wer nach einer Kündigung zurückkommt, meldet sich ohne Vorrang auf sein bisheriges Zeitfenster und seine bisherige Lehrkraft neu an.</li>
+</ul>"""),
               ('Zahlungsbedingungen',
-               '<p>Es gibt zwei Zahlungsarten: Bankkarte mit automatischem Abonnement oder Banküberweisung ohne Abonnement.</p>\n'
-               '<table><tr><th></th><th>Bankkarte</th><th>Banküberweisung</th></tr>\n'
-               '<tr><td>Abonnement</td><td>Ja, automatisch alle 4 Wochen verlängert</td><td>Nein</td></tr>\n'
-               '<tr><td>Mindestlaufzeit</td><td>Keine: Kündigung jederzeit, 7 Tage vor Ende der Sitzung</td><td>Keine</td></tr>\n'
-               '<tr><td>Verlängerung</td><td>Automatisch, per Abbuchung</td><td>Über das Konto vor Ende jeder Sitzung zu beantragen</td></tr>\n'
-               '<tr><td>Vorrang auf das Zeitfenster</td><td>Ja</td><td>Nein, Zeitfenster nicht garantiert</td></tr></table>\n'
-               '<ul>\n'
-               '<li><b>Bankkarte:</b> Die Zahlung erfolgt über einen sicheren Link. Ohne Kündigung mindestens 7 Tage vor Ende der Sitzung verlängert sich die neue Sitzung und ist zu zahlen.</li>\n'
-               '<li><b>Banküberweisung:</b> Vor Ende jeder Sitzung beantragt der Schüler die Verlängerung über sein Konto und bezahlt die nächste Sitzung; er wählt dasselbe Zeitfenster, falls frei, '
-               'oder ein anderes. Das Institut garantiert einem Schüler ohne Abonnement sein Zeitfenster nicht.</li>\n'
-               '<li><b>Familienrabatt:</b> 10 % auf die Sitzungen ab zwei Anmeldungen in derselben Familie.</li>\n'
-               '</ul>'),
+               """<p>Die Zahlung erfolgt per Bankkarte, mit oder ohne automatische Verlängerung, oder per Banküberweisung. Bei einer Bestellung für mehrere Kinder gilt eine einzige Wahl für die gesamte Bestellung.</p>
+<table><tr><th></th><th>Karte, mit automatischer Verlängerung</th><th>Karte ohne Verlängerung oder Überweisung</th></tr>
+<tr><td>Bezahlter Zeitraum</td><td>4 Wochen, danach automatische Verlängerung</td><td>Nur 4 Wochen</td></tr>
+<tr><td>Nächste Sitzung</td><td>Automatisch verlängert und abgebucht</td><td>Vor Ende der Sitzung über das Konto zu buchen</td></tr>
+<tr><td>Zeitfenster</td><td>Reserviert, solange nicht gekündigt wird</td><td>Für die 4 Wochen reserviert; danach kann ein anderer Schüler es belegen</td></tr>
+<tr><td>Bei Preiserhöhung</td><td>Der Preis bleibt gleich, solange das Kursformat gleich bleibt</td><td>Der neue Preis gilt für die nächste Sitzung</td></tr>
+<tr><td>Kündigung</td><td>Jederzeit, ohne Frist und ohne Bedingungen</td><td>Nicht nötig</td></tr></table>
+<ul>
+<li><b>Kartenzahlung abgelehnt:</b> Der Schüler wird per E-Mail benachrichtigt und hat ab dem Versand 48 Stunden Zeit zu zahlen. Danach wird die Sitzung ausgesetzt und das Zeitfenster freigegeben.</li>
+<li>Hat die Sitzung noch nicht begonnen, wird sie dann storniert und ist nicht zu zahlen.</li>
+<li>Hat sie begonnen, ist sie vollständig zu zahlen, auch wenn der Schüler nicht erschienen ist, und bleibt bis zur Zahlung eine offene Schuld.</li>
+<li><b>Familienrabatt:</b> 10 % auf die Sitzungen ab zwei Anmeldungen in derselben Familie.</li>
+</ul>"""),
               ('Prüfungen',
                '<p>Am Ende jeder Sitzung oder jedes Buches ist eine Prüfung Pflicht; für den Aufstieg in das nächste Niveau sind <b>mindestens 70 %</b> nötig.</p>\n'
                '<ul>\n'
@@ -340,12 +339,15 @@ L = {
                '<li>Die Prüfung wird vor Beginn der Stunde ausgedruckt. Ohne Ausdruck entfällt die Stunde und gilt als gehalten.</li>\n'
                '</ul>'),
               ('Erstattungen',
-               '<p>Nach der Zahlung erfolgt keine Erstattung.</p>\n'
-               '<ul>\n'
-               '<li>Sobald sich eine Sitzung verlängert hat, ist sie zu zahlen, auch wenn der Schüler noch nicht damit begonnen hat.</li>\n'
-               '<li>Ein vom Institut ausgeschlossener Schüler erhält keine Erstattung.</li>\n'
-               '<li>Vom Institut verschobene Stunden (Abwesenheit der Lehrkraft, Ausfall der Plattform) werden nachgeholt, nicht erstattet.</li>\n'
-               '</ul>'),
+               """<p>Eine bezahlte Sitzung kann <b>nur erstattet werden, wenn sie noch nicht begonnen hat</b>. Der Antrag wird über das Konto gestellt und von der Verwaltung bestätigt.</p>
+<ul>
+<li>Einbehalten werden 15 € Bearbeitungsgebühr pro Schüler und die Zahlungsgebühren.</li>
+<li>Das Buch wird nie erstattet.</li>
+<li>Eine begonnene Sitzung wird nicht erstattet, auch wenn der Schüler nicht erschienen ist.</li>
+<li><b>Guthaben:</b> Statt der Erstattung kann der Schüler ein Guthaben wählen. Er behält den vollen Betrag der Sitzung, ohne Gebühren. Diese Wahl ist endgültig: Eine Erstattung ist danach nicht mehr möglich.</li>
+<li>Ein vom Institut ausgeschlossener Schüler erhält keine Erstattung.</li>
+<li>Vom Institut verschobene Stunden (Abwesenheit der Lehrkraft, Ausfall der Plattform) werden nachgeholt, nicht erstattet.</li>
+</ul>"""),
               ('Technische Probleme und Diagnose',
                '<p>Bei jedem Problem auf der Unterrichtsplattform (Mikrofon, Headset, Ton, Verbindung, Zugang) führt das Institut eine Diagnose auf der Plattform durch, um die Ursache '
                'festzustellen.</p>\n'
@@ -400,8 +402,8 @@ L = {
   body="""<h2 id="editeur">Herausgeber</h2><p>Diese Website wird herausgegeben von <strong>AL-FISSAH LLC</strong>, einer Gesellschaft mit beschränkter Haftung nach dem Recht des Staates New Mexico (USA), mit Sitz in 530B Harkle Rd Ste 100, Santa Fe, NM 87505-4739, Vereinigte Staaten. Kontakt: <a href="mailto:contact@al-fissah.com">contact@al-fissah.com</a>.</p>
 <h2 id="hebergement">Hosting</h2><p>Die Website al-fissah.com wird gehostet von LWS (Ligne Web Services), 10 rue Penthièvre, 75008 Paris, France, <a href="https://www.lws.fr" rel="noopener">www.lws.fr</a>.</p>
 <h2 id="propriete">Urheberrecht</h2><p>Die gesamte Website — Texte, Lehrbücher, Audiodateien, Illustrationen, Logo und die Bezeichnung „Al-Fissah“ — ist urheberrechtlich geschützt und bleibt ausschließliches Eigentum von Al-Fissah LLC oder ihrer Partner. Jede Vervielfältigung, Wiedergabe, Bearbeitung oder Verbreitung, ganz oder teilweise, ohne vorherige schriftliche Genehmigung ist untersagt. Die den Schülern übergebenen Lehrmaterialien sind ausschließlich für den persönlichen Gebrauch im Rahmen des Unterrichts bestimmt.</p>
-<h2 id="cgv">Verkaufsbedingungen</h2><p>Der Unterricht wird in Blöcken von 4 Wochen verkauft, im Voraus zahlbar per Karte (Stripe) oder Überweisung. Die Kartenzahlung gilt als Abonnement, das sich alle 4 Wochen ohne Mindestlaufzeit automatisch verlängert; die Kündigung wird mindestens 7 Tage vor Ende des laufenden Blocks über das Schülerkonto beantragt. Bei Überweisung besteht kein Abonnement: Jeder Block wird auf Antrag über das Konto vor Ende des vorherigen verlängert. Die Preise sind in Euro auf der Seite <a href="tarifs.html">Preise</a> angegeben. Die 30-minütige Probestunde ist kostenlos und unverbindlich.</p>
-<p>Jede Anmeldung ist verbindlich: Nach Bezahlung eines Blocks werden weder Verschiebung noch Erstattung gewährt, gemäß der <a href="reglement.html">Schulordnung</a>, die Bestandteil dieser Bedingungen ist.</p>
+<h2 id="cgv">Verkaufsbedingungen</h2><p>Der Unterricht wird in Blöcken von 4 Wochen verkauft, im Voraus zahlbar per Karte (Stripe) oder Überweisung. Die Kartenzahlung erfolgt wahlweise mit automatischer Verlängerung alle 4 Wochen ohne Mindestlaufzeit (die Kündigung ist jederzeit ohne Frist über das Schülerkonto möglich) oder ohne automatische Verlängerung für einen einzigen Block. Bei Überweisung besteht kein Abonnement: Jeder Block wird auf Antrag über das Konto vor Ende des vorherigen verlängert. Die Preise sind in Euro auf der Seite <a href="tarifs.html">Preise</a> angegeben. Die 30-minütige Probestunde ist kostenlos und unverbindlich.</p>
+<p>Ein bezahlter, noch nicht begonnener Block kann abzüglich 15 € Bearbeitungsgebühr pro Schüler und der Zahlungsgebühren erstattet oder in voller Höhe als Guthaben behalten werden; die Wahl des Guthabens ist endgültig. Das Buch und ein begonnener Block werden nicht erstattet, gemäß der <a href="reglement.html">Schulordnung</a>, die Bestandteil dieser Bedingungen ist.</p>
 <p>Schüler mit Wohnsitz in der Europäischen Union haben das 14-tägige Widerrufsrecht nach dem Verbraucherrecht ihres Wohnsitzlandes. Da der Unterricht eine zum vereinbarten Termin beginnende Dienstleistung ist, erkennt ein Schüler, der den Unterrichtsbeginn vor Ablauf dieser Frist wünscht, an, dass das Widerrufsrecht für bereits erbrachte Leistungen erlischt.</p>
 <h2 id="droit">Anwendbares Recht</h2><p>Diese Angaben und das Vertragsverhältnis mit Al-Fissah LLC unterliegen dem Recht des Staates New Mexico (USA), unbeschadet der zwingenden verbraucherschützenden Vorschriften des Landes des gewöhnlichen Aufenthalts. Streitigkeiten werden zunächst einvernehmlich mit der Verwaltung geklärt; kommt keine Einigung zustande, sind die zuständigen Gerichte in New Mexico berufen, es sei denn, das Recht des Wohnsitzlandes des Verbrauchers behält die Zuständigkeit seinen eigenen Gerichten vor.</p>
 <h2 id="confidentialite">Datenschutzerklärung</h2>

@@ -148,8 +148,8 @@ L = {
     ("٢","Cours en duo","Possible pour la langue arabe : 4,50 € par élève et par heure, soit 36 € la session d'1 h par semaine pour deux personnes."),
     ("٤","Session ≠ niveau","Une session dure 4 semaines, renouvelable. Le niveau est le livre étudié : il dure en général plus de 4 semaines.")],
   pay_h2="Paiement et renouvellement",
-  pay_body="""<p>Le paiement s'effectue par carte bancaire via un lien sécurisé (Stripe) ou par virement bancaire. Par carte, les sessions sont renouvelées automatiquement toutes les 4 semaines, sans engagement de durée ; pour arrêter, faites la demande depuis votre compte au moins 7 jours avant la fin de la session en cours. Par virement, il n'y a pas d'abonnement : le renouvellement se demande depuis votre compte avant la fin de chaque session.</p>
-<p>Toute inscription est définitive : aucun report ni remboursement n'est accordé après le paiement de la session. Inscrivez-vous uniquement si vous êtes disponible et motivé à apprendre. Les livres et supports ne sont pas fournis lors de l'inscription et sont à commander.</p>
+  pay_body="""<p>Le paiement s'effectue par carte bancaire via un lien sécurisé (Stripe) ou par virement bancaire. Par carte, vous choisissez : avec renouvellement automatique, votre créneau reste réservé, votre tarif est préservé et vous arrêtez quand vous voulez, sans préavis ; sans renouvellement automatique, ou par virement, vous payez une session de 4 semaines et réservez la suivante depuis votre compte avant sa fin.</p>
+<p>Une session qui n'a pas commencé peut être remboursée, moins 15 € de frais de dossier par élève et les frais de paiement, ou gardée en avoir sans aucun frais. Une session commencée n'est pas remboursée. Inscrivez-vous uniquement si vous êtes disponible et motivé à apprendre. Les livres et supports ne sont pas fournis lors de l'inscription et sont à commander.</p>
 <p>Cours en binôme ou en groupe : vous vous inscrivez avec votre propre binôme ou votre propre groupe (3 à 10 élèves). L'école ne constitue pas les groupes. Le tarif du groupe est communiqué par l'administration lors de l'inscription.</p>""",
   note_b="Pas encore décidé ?", note_p="Commencez par un cours d'essai de 30 minutes."),
 
@@ -176,7 +176,7 @@ L = {
  ("Y a-t-il un cours d'essai ou une période d'essai ?", """<p>Oui. Il est possible de bénéficier d'un cours d'essai gratuit de 30 minutes.</p>
 <p>Pour cela, cliquez sur « Demander un essai gratuit » et suivez les différentes étapes afin d'effectuer votre demande.</p>
 <p>L'essai est totalement gratuit et sans engagement.</p>"""),
- ("Si je change d'avis, puis-je annuler mon inscription ?", '<p>Toute inscription est définitive ; aucun report ou remboursement ne sera accordé. Inscrivez-vous uniquement si vous êtes disponible et motivé à apprendre.</p>'),
+ ("Si je change d'avis, puis-je annuler mon inscription ?", """<p>Oui, tant que la session n'a pas commencé. Vous choisissez depuis votre compte un avoir de la somme complète, sans frais, ou un remboursement, moins 15 € de frais de dossier par élève et les frais de paiement. Le livre n'est pas remboursé. Une session commencée n'est plus remboursable.</p>"""),
  ('Comment effectuer le paiement ?', "<p>Le paiement s'effectue par carte bancaire ou par virement bancaire.</p>"),
  ('Quel matériel est nécessaire pour suivre les cours ?', """<p>Pour suivre les cours dans de bonnes conditions, nous vous recommandons :</p>
 <ul><li>une connexion Internet stable ;</li><li>un ordinateur ;</li><li>un casque ;</li><li>un micro.</li></ul>
@@ -199,7 +199,7 @@ L = {
  'h1': 'Le règlement intérieur',
  'lead': "L'école Al-Fissah se spécialise dans l'enseignement de la langue arabe, du Coran et de ses différentes matières. Elle n'a aucune affiliation politique et ne soutient aucune activité "
          'contraire aux enseignements du Coran et de la Sounnah.',
- 'updated': 'novembre 2026',
+ 'updated': 'décembre 2026',
  'article': 'Article',
  'intro_title': 'Principes généraux',
  'intro': "<p>Toutes les demandes se font <b>exclusivement depuis le compte de l'étudiant</b>, en cliquant sur « Faire une demande ». Aucune demande n'est acceptée par WhatsApp, par e-mail ou par "
@@ -208,7 +208,7 @@ L = {
           "<li><b>Demandes concernées :</b> report d'un cours, déclaration d'une absence, changement de créneau, demande de pause et demande d'arrêt.</li>\n"
           "<li><b>Messages à l'administration :</b> tout message est envoyé depuis le support du compte. Aucun message n'est accepté par e-mail.</li>\n"
           "<li><b>Horodatage :</b> la date et l'heure d'une demande sont celles enregistrées par la plateforme. Les délais de ce règlement se calculent à partir de cet horodatage.</li>\n"
-          "<li><b>Arrêt sans demande :</b> un étudiant qui cesse de venir sans avoir fait de demande de pause ou d'arrêt depuis son compte voit ses sessions se renouveler. Elles restent dues, et il "
+          "<li><b>Arrêt sans demande :</b> un étudiant qui cesse de venir sans avoir fait de demande de pause ou d'arrêt depuis son compte voit ses sessions à renouvellement automatique se renouveler. Elles restent dues, et il "
           "est inscrit comme débiteur auprès de l'institut.</li>\n"
           '<li><b>Diagnostic de la plateforme :</b> en cas de problème technique, l\'institut s\'appuie sur le diagnostic de la plateforme pour déterminer son origine (<a href="#art-13">article '
           '13</a>).</li>\n'
@@ -230,21 +230,22 @@ L = {
                "<li>En cas de manquement, l'étudiant reçoit un premier puis un deuxième avertissement. Au manquement suivant, l'accès à la messagerie lui est retiré.</li>\n"
                '</ul>'),
               ('Demandes depuis le compte',
-               "<p>Chaque demande a son délai minimal, calculé sur l'horodatage de la plateforme. Une demande hors délai ou faite en dehors du compte est considérée comme non faite.</p>\n"
-               '<table><tr><th>Demande</th><th>Délai minimal</th><th>Article</th></tr>\n'
-               '<tr><td>Report d\'un cours</td><td>24 h avant le cours</td><td><a href="#art-7">7</a></td></tr>\n'
-               '<tr><td>Déclaration d\'une absence</td><td>24 h avant le cours</td><td><a href="#art-6">6</a></td></tr>\n'
-               '<tr><td>Changement de créneau</td><td>24 h avant le cours</td><td><a href="#art-4">4</a></td></tr>\n'
-               '<tr><td>Pause (3 cours ou plus)</td><td>7 jours avant le début de la pause</td><td><a href="#art-8">8</a></td></tr>\n'
-               '<tr><td>Arrêt de l\'abonnement</td><td>7 jours avant la fin de la session</td><td><a href="#art-9">9</a></td></tr>\n'
-               '<tr><td>Renouvellement (paiement par virement)</td><td>Avant la fin de chaque session</td><td><a href="#art-10">10</a></td></tr>\n'
-               '<tr><td>Absence le jour d\'un examen</td><td>Avant l\'examen, avec justificatif</td><td><a href="#art-11">11</a></td></tr>\n'
-               '<tr><td>Problème technique</td><td>Avant le début du cours</td><td><a href="#art-13">13</a></td></tr>\n'
-               '<tr><td>Réclamation</td><td>Au plus tard 24 h après les faits</td><td><a href="#art-14">14</a></td></tr></table>\n'
-               '<ul>\n'
-               "<li>L'étudiant ou son parent consulte régulièrement son compte : réponses de l'administration, remarques des enseignants, devoirs et notifications.</li>\n"
-               "<li>Les réponses de l'administration sont envoyées dans le compte.</li>\n"
-               '</ul>'),
+               """<p>Chaque demande a son délai minimal, calculé sur l'horodatage de la plateforme. Une demande hors délai ou faite en dehors du compte est considérée comme non faite.</p>
+<table><tr><th>Demande</th><th>Délai minimal</th><th>Article</th></tr>
+<tr><td>Report d'un cours</td><td>24 h avant le cours</td><td><a href="#art-7">7</a></td></tr>
+<tr><td>Déclaration d'une absence</td><td>24 h avant le cours</td><td><a href="#art-6">6</a></td></tr>
+<tr><td>Changement de créneau</td><td>24 h avant le cours</td><td><a href="#art-4">4</a></td></tr>
+<tr><td>Pause (3 cours ou plus)</td><td>7 jours avant le début de la pause</td><td><a href="#art-8">8</a></td></tr>
+<tr><td>Arrêt de l'abonnement</td><td>À tout moment, sans préavis</td><td><a href="#art-9">9</a></td></tr>
+<tr><td>Renouvellement (paiement par virement)</td><td>Avant la fin de chaque session</td><td><a href="#art-10">10</a></td></tr>
+<tr><td>Absence le jour d'un examen</td><td>Avant l'examen, avec justificatif</td><td><a href="#art-11">11</a></td></tr>
+<tr><td>Remboursement ou avoir</td><td>Avant le premier cours de la session</td><td><a href="#art-12">12</a></td></tr>
+<tr><td>Problème technique</td><td>Avant le début du cours</td><td><a href="#art-13">13</a></td></tr>
+<tr><td>Réclamation</td><td>Au plus tard 24 h après les faits</td><td><a href="#art-14">14</a></td></tr></table>
+<ul>
+<li>L'étudiant ou son parent consulte régulièrement son compte : réponses de l'administration, remarques des enseignants, devoirs et notifications.</li>
+<li>Les réponses de l'administration sont envoyées dans le compte.</li>
+</ul>"""),
               ('Matériel',
                "<p>Un ordinateur est recommandé, une tablette est le minimum ; le smartphone est déconseillé et l'institut ne garantit pas le bon fonctionnement des outils sur ce support.</p>\n"
                "<p>L'étudiant prépare son matériel et se connecte en avance. <b>Le cours est ouvert 15 minutes avant l'heure de début</b> pour tester le matériel. L'étudiant vérifie :</p>\n"
@@ -255,13 +256,11 @@ L = {
                '</ul>\n'
                '<p>Un problème constaté pendant ce test est signalé avant le début du cours (<a href="#art-13">article 13</a>).</p>'),
               ('Créneaux horaires',
-               "<p>L'étudiant change lui-même de créneau depuis son compte, au moins 24 h avant le cours. Le changement est accepté automatiquement.</p>\n"
-               '<ul>\n'
-               "<li>L'institut peut demander à l'étudiant de changer de créneau si un enseignant cesse son activité ou si une prière coïncide avec l'horaire. L'étudiant en est informé dans son "
-               'compte.</li>\n'
-               '<li>Seuls les étudiants abonnés (paiement par carte bancaire) gardent la priorité sur leur créneau. Le créneau d\'un étudiant non abonné n\'est pas garanti (<a href="#art-10">article '
-               '10</a>).</li>\n'
-               '</ul>'),
+               """<p>L'étudiant change lui-même de créneau depuis son compte, au moins 24 h avant le cours. Le changement est accepté automatiquement.</p>
+<ul>
+<li>L'institut peut demander à l'étudiant de changer de créneau si un enseignant cesse son activité ou si une prière coïncide avec l'horaire. L'étudiant en est informé dans son compte.</li>
+<li>Seuls les étudiants abonnés (paiement par carte avec renouvellement automatique) gardent la priorité sur leur créneau. Le créneau d'un étudiant non abonné n'est pas garanti (<a href="#art-10">article 10</a>).</li>
+</ul>"""),
               ('Organisation générale des études',
                "<p>L'étudiant fait obligatoirement tous les devoirs donnés par ses enseignants.</p>\n"
                '<ul>\n'
@@ -307,29 +306,27 @@ L = {
                'dues.</li>\n'
                '</ul>'),
               ("Arrêt de l'abonnement",
-               "<p>L'abonnement est <b>sans engagement de durée</b> : l'étudiant peut l'arrêter à tout moment depuis son compte (« Faire une demande » → arrêt), au moins 7 jours avant la fin de la "
-               'session en cours.</p>\n'
-               '<ul>\n'
-               "<li>La session en cours se poursuit jusqu'à son terme ; aucun nouveau prélèvement n'est effectué ensuite.</li>\n"
-               "<li>Sans demande d'arrêt dans ce délai, la nouvelle session se renouvelle et elle est due.</li>\n"
-               "<li>Un étudiant qui s'arrête sans faire de demande d'arrêt sur son compte voit ses sessions se renouveler. Elles restent dues, et il est inscrit comme débiteur auprès de "
-               "l'institut.</li>\n"
-               '<li>Un étudiant qui revient après un arrêt se réinscrit sans priorité sur son ancien créneau ni son ancien enseignant.</li>\n'
-               '</ul>'),
+               """<p>L'abonnement est <b>sans engagement de durée</b> : l'étudiant peut l'arrêter à tout moment depuis son compte (« Faire une demande » → arrêt), <b>sans préavis ni condition</b>. L'arrêt prend effet dès la demande.</p>
+<ul>
+<li>La session en cours, déjà payée, se poursuit jusqu'à son terme ; aucun nouveau prélèvement n'est effectué ensuite.</li>
+<li>Si la session suivante est déjà renouvelée, l'arrêt ne peut plus être demandé pour la session qui se termine : il se demande pour la nouvelle session.</li>
+<li>Sans demande d'arrêt, les sessions continuent de se renouveler.</li>
+<li>Un étudiant qui revient après un arrêt se réinscrit sans priorité sur son ancien créneau ni son ancien enseignant.</li>
+</ul>"""),
               ('Modalités de paiement',
-               '<p>Deux modes de paiement sont proposés : la carte bancaire avec abonnement automatique, ou le virement bancaire sans abonnement.</p>\n'
-               '<table><tr><th></th><th>Carte bancaire</th><th>Virement bancaire</th></tr>\n'
-               '<tr><td>Abonnement</td><td>Oui, renouvelé automatiquement toutes les 4 semaines</td><td>Non</td></tr>\n'
-               '<tr><td>Engagement de durée</td><td>Aucun : arrêt possible à tout moment, 7 jours avant la fin de la session</td><td>Aucun</td></tr>\n'
-               '<tr><td>Renouvellement</td><td>Automatique, par prélèvement</td><td>À demander depuis le compte avant la fin de chaque session</td></tr>\n'
-               '<tr><td>Priorité sur le créneau</td><td>Oui</td><td>Non, créneau non garanti</td></tr></table>\n'
-               '<ul>\n'
-               "<li><b>Carte bancaire :</b> le paiement se fait via un lien sécurisé. Sans demande d'arrêt au moins 7 jours avant la fin de la session, la nouvelle session se renouvelle et elle est "
-               'due.</li>\n'
-               "<li><b>Virement bancaire :</b> avant la fin de chaque session, l'étudiant demande le renouvellement depuis son compte et règle la session suivante, en choisissant le même créneau "
-               "s'il est libre ou un autre créneau. L'institut ne garantit pas son créneau à un étudiant non abonné.</li>\n"
-               '<li><b>Réduction famille :</b> 10 % sur les sessions à partir de deux inscrits dans une même famille.</li>\n'
-               '</ul>'),
+               """<p>Le paiement se fait par carte bancaire, avec ou sans renouvellement automatique, ou par virement bancaire. Pour une commande de plusieurs enfants, un seul choix vaut pour toute la commande.</p>
+<table><tr><th></th><th>Carte, avec renouvellement automatique</th><th>Carte sans renouvellement, ou virement</th></tr>
+<tr><td>Durée payée</td><td>4 semaines, puis renouvellement automatique</td><td>4 semaines seulement</td></tr>
+<tr><td>Session suivante</td><td>Renouvelée et prélevée automatiquement</td><td>À réserver depuis le compte avant la fin de la session</td></tr>
+<tr><td>Créneau</td><td>Réservé tant que l'arrêt n'est pas demandé</td><td>Réservé pour les 4 semaines ; il peut ensuite être pris par un autre étudiant</td></tr>
+<tr><td>En cas d'augmentation</td><td>Tarif préservé, tant que la formule reste la même</td><td>Le nouveau tarif s'applique à la session suivante</td></tr>
+<tr><td>Arrêt</td><td>À tout moment, sans préavis ni condition</td><td>Rien à demander</td></tr></table>
+<ul>
+<li><b>Paiement par carte refusé :</b> l'étudiant est averti par courrier et dispose de 48 heures, à partir de l'envoi, pour régler. Passé ce délai, la session est suspendue et le créneau libéré.</li>
+<li>Si la session n'a pas commencé, elle est alors annulée et n'est pas due.</li>
+<li>Si elle a commencé, même si l'étudiant ne s'est pas présenté, elle est due en totalité et constitue une dette jusqu'à son paiement.</li>
+<li><b>Réduction famille :</b> 10 % sur les sessions à partir de deux inscrits dans une même famille.</li>
+</ul>"""),
               ('Examens',
                '<p>Un examen est obligatoire à la fin de chaque session ou de chaque livre ; il faut obtenir <b>au minimum 70 %</b> pour passer au niveau supérieur.</p>\n'
                '<ul>\n'
@@ -341,12 +338,15 @@ L = {
                "<li>L'examen est imprimé avant le début du cours. Sans impression, le cours est annulé et compté comme effectué.</li>\n"
                '</ul>'),
               ('Remboursements',
-               "<p>Aucun remboursement n'est effectué après le paiement.</p>\n"
-               '<ul>\n'
-               "<li>Dès qu'une session est renouvelée, elle est due, même si l'étudiant n'a pas commencé à l'étudier.</li>\n"
-               "<li>Un étudiant exclu de l'institut n'est pas remboursé.</li>\n"
-               "<li>Les cours reportés par l'institut (absence de l'enseignant, panne de la plateforme) sont rattrapés, et non remboursés.</li>\n"
-               '</ul>'),
+               """<p>Une session payée peut être remboursée <b>uniquement si elle n'a pas commencé</b>. La demande se fait depuis le compte ; l'administration la valide.</p>
+<ul>
+<li>Sont retenus : 15 € de frais de dossier par élève et les frais de paiement.</li>
+<li>Le livre n'est jamais remboursé.</li>
+<li>Une session commencée n'est pas remboursée, même si l'étudiant ne s'est pas présenté au cours.</li>
+<li><b>Avoir :</b> à la place du remboursement, l'étudiant peut choisir un avoir. Il garde la somme complète de la session, sans aucun frais. Ce choix est définitif : le remboursement n'est plus possible ensuite.</li>
+<li>Un étudiant exclu de l'institut n'est pas remboursé.</li>
+<li>Les cours reportés par l'institut (absence de l'enseignant, panne de la plateforme) sont rattrapés, et non remboursés.</li>
+</ul>"""),
               ('Problèmes techniques et diagnostic',
                "<p>Pour tout problème sur la plateforme d'enseignement (micro, casque, son, connexion, accès), l'institut réalise un diagnostic sur la plateforme pour déterminer d'où vient le "
                'problème.</p>\n'
@@ -401,8 +401,8 @@ L = {
   body="""<h2 id="editeur">Éditeur</h2><p>Le site est édité par <strong>AL-FISSAH LLC</strong>, société à responsabilité limitée de l'État du Nouveau-Mexique (États-Unis), dont le siège est situé 530B Harkle Rd Ste 100, Santa Fe, NM 87505-4739, États-Unis. Contact : <a href="mailto:contact@al-fissah.com">contact@al-fissah.com</a>.</p>
 <h2 id="hebergement">Hébergement</h2><p>Le site al-fissah.com est hébergé par LWS (Ligne Web Services), 10 rue Penthièvre, 75008 Paris, France, <a href="https://www.lws.fr" rel="noopener">www.lws.fr</a>.</p>
 <h2 id="propriete">Propriété intellectuelle</h2><p>L'ensemble du site — textes, manuels, audios, illustrations, logo, dénomination « Al-Fissah » — est protégé par le droit de la propriété intellectuelle et reste la propriété exclusive d'Al-Fissah LLC ou de ses partenaires. Toute reproduction, représentation, adaptation ou diffusion, totale ou partielle, sans autorisation écrite préalable est interdite. Les supports pédagogiques remis aux élèves sont destinés à un usage strictement personnel, dans le cadre des cours.</p>
-<h2 id="cgv">Conditions de vente</h2><p>Les cours sont vendus par sessions de 4 semaines, payables d'avance par carte bancaire (Stripe) ou virement. Le paiement par carte vaut abonnement, renouvelé automatiquement toutes les 4 semaines sans engagement de durée ; l'arrêt se demande depuis le compte de l'élève au moins 7 jours avant la fin de la session en cours. Le paiement par virement ne donne lieu à aucun abonnement : chaque session se renouvelle sur demande depuis le compte, avant la fin de la session précédente. Les tarifs sont indiqués en euros sur la page <a href="tarifs.html">Tarifs</a>. Le cours d'essai de 30 minutes est gratuit et sans obligation d'achat.</p>
-<p>Toute inscription est définitive : aucun report ni remboursement n'est accordé après le paiement de la session, conformément au <a href="reglement.html">règlement intérieur</a>, qui fait partie intégrante des conditions de vente.</p>
+<h2 id="cgv">Conditions de vente</h2><p>Les cours sont vendus par sessions de 4 semaines, payables d'avance par carte bancaire (Stripe) ou virement. Le paiement par carte se fait au choix avec renouvellement automatique, toutes les 4 semaines et sans engagement de durée (l'arrêt se demande à tout moment depuis le compte de l'élève, sans préavis), ou sans renouvellement automatique, pour une seule session. Le paiement par virement ne donne lieu à aucun abonnement : chaque session se renouvelle sur demande depuis le compte, avant la fin de la session précédente. Les tarifs sont indiqués en euros sur la page <a href="tarifs.html">Tarifs</a>. Le cours d'essai de 30 minutes est gratuit et sans obligation d'achat.</p>
+<p>Une session payée et non commencée peut être remboursée, moins 15 € de frais de dossier par élève et les frais de paiement, ou gardée en avoir pour sa somme complète ; le choix de l'avoir est définitif. Le livre n'est jamais remboursé, et une session commencée ne l'est pas, conformément au <a href="reglement.html">règlement intérieur</a>, qui fait partie intégrante des conditions de vente.</p>
 <p>Les élèves résidant dans l'Union européenne bénéficient du droit de rétractation de 14 jours prévu par le droit de la consommation de leur pays de résidence. Les cours étant un service dont l'exécution commence à la date convenue, l'élève qui demande le début des cours avant l'expiration de ce délai reconnaît que le droit de rétractation s'éteint pour les prestations déjà exécutées.</p>
 <h2 id="droit">Droit applicable</h2><p>Les présentes mentions et les relations contractuelles avec Al-Fissah LLC sont régies par le droit de l'État du Nouveau-Mexique (États-Unis), sans préjudice des dispositions impératives protectrices du consommateur applicables dans son pays de résidence habituelle. Tout litige sera d'abord traité amiablement avec l'administration ; à défaut d'accord, il relèvera des juridictions compétentes du Nouveau-Mexique, sauf lorsque la loi du pays de résidence du consommateur lui réserve la compétence de ses propres tribunaux.</p>
 <h2 id="confidentialite">Politique de confidentialité</h2>
