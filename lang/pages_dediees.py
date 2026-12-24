@@ -239,7 +239,7 @@ ECOLE = dict(
       ("Mon professeur sera-t-il un homme ou une femme ?", "<p>Chaque élève étudie avec un professeur du même sexe.</p>"),
       ("Les cours sont-ils individuels ?", "<p>Oui, en individuel, de 1 h à 7 h par semaine. La langue arabe peut aussi se suivre en binôme, avec la personne de votre choix.</p>"),
       Q_LIVRES,
-      ("Y a-t-il un engagement ?", "<p>Non. Une session dure 4 semaines ; pour arrêter, il suffit d'en faire la demande depuis votre compte au moins 7 jours avant la fin de la session en cours.</p>"),
+      ("Y a-t-il un engagement ?", "<p>Non. Une session dure 4 semaines ; pour arrêter, il suffit d'en faire la demande depuis votre compte, à tout moment et sans préavis.</p>"),
     ],
     accueil_lien="Tout savoir sur notre école de langue arabe en ligne",
 )

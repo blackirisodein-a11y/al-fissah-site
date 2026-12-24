@@ -148,8 +148,8 @@ L = {
     ("٢","Clases en pareja","Posible para la lengua árabe: 4,50 € por alumno y hora, es decir, 36 € la sesión de 1 h por semana para dos personas."),
     ("٤","Sesión ≠ nivel","Una sesión dura 4 semanas y es renovable. El nivel es el libro estudiado: suele durar más de 4 semanas.")],
   pay_h2="Pago y renovación",
-  pay_body="""<p>El pago se realiza con tarjeta bancaria mediante un enlace seguro (Stripe) o por transferencia bancaria. Con tarjeta, las sesiones se renuevan automáticamente cada 4 semanas, sin permanencia; para darte de baja, haz la solicitud desde tu cuenta al menos 7 días antes del final de la sesión en curso. Con transferencia no hay suscripción: la renovación se solicita desde tu cuenta antes del final de cada sesión.</p>
-<p>Toda inscripción es definitiva: no se concede ningún aplazamiento ni reembolso tras el pago de la sesión. Inscríbete solo si estás disponible y motivado para aprender. Los libros y el material no se entregan con la inscripción y deben pedirse aparte.</p>
+  pay_body="""<p>El pago se realiza con tarjeta bancaria mediante un enlace seguro (Stripe) o por transferencia bancaria. Con tarjeta, eliges: con renovación automática, tu horario sigue reservado, tu precio se conserva y te das de baja cuando quieras, sin preaviso; sin renovación automática, o por transferencia, pagas una sesión de 4 semanas y reservas la siguiente desde tu cuenta antes de que termine.</p>
+<p>Una sesión que no ha empezado puede reembolsarse, menos 15 € de gastos de gestión por alumno y los gastos de pago, o conservarse como saldo a favor sin ningún gasto. Una sesión empezada no se reembolsa. Inscríbete solo si estás disponible y motivado para aprender. Los libros y el material no se entregan con la inscripción y deben pedirse aparte.</p>
 <p>Clases en pareja o en grupo: te inscribes con tu propia pareja o tu propio grupo (de 3 a 10 alumnos). La escuela no forma los grupos. El precio del grupo lo comunica la administración en el momento de la inscripción.</p>""",
   note_b="¿Aún no te has decidido?", note_p="Empieza con una clase de prueba de 30 minutos."),
 
@@ -176,7 +176,7 @@ L = {
  ('¿Hay una clase o un período de prueba?', """<p>Sí. Es posible disfrutar de una clase de prueba gratuita de 30 minutos.</p>
 <p>Para ello, haz clic en « Solicitar clase de prueba » y sigue los distintos pasos para enviar tu solicitud.</p>
 <p>La prueba es totalmente gratuita y sin compromiso.</p>"""),
- ('Si cambio de opinión, ¿puedo anular mi inscripción?', '<p>Toda inscripción es definitiva; no se concederá ningún aplazamiento ni reembolso. Inscríbete solo si estás disponible y motivado para aprender.</p>'),
+ ("Si cambio de opinión, ¿puedo anular mi inscripción?", """<p>Sí, mientras la sesión no haya empezado. Desde tu cuenta eliges un saldo a favor por el importe completo, sin gastos, o un reembolso, menos 15 € de gastos de gestión por alumno y los gastos de pago. El libro no se reembolsa. Una sesión empezada ya no puede reembolsarse.</p>"""),
  ('¿Cómo se efectúa el pago?', '<p>El pago se efectúa con tarjeta bancaria o por transferencia bancaria.</p>'),
  ('¿Qué material es necesario para seguir las clases?', """<p>Para seguir las clases en buenas condiciones, te recomendamos:</p>
 <ul><li>una conexión a Internet estable;</li><li>un ordenador;</li><li>unos auriculares;</li><li>un micrófono.</li></ul>
@@ -200,7 +200,7 @@ L = {
  'h1': 'El reglamento interno',
  'lead': 'La escuela Al-Fissah se especializa en la enseñanza de la lengua árabe, del Corán y de sus diferentes materias. No tiene ninguna afiliación política y no apoya ninguna actividad contraria '
          'a las enseñanzas del Corán y de la Sunna.',
- 'updated': 'noviembre de 2026',
+ 'updated': 'diciembre de 2026',
  'article': 'Artículo',
  'intro_title': 'Principios generales',
  'intro': '<p>Todas las solicitudes se hacen <b>exclusivamente desde la cuenta del alumno</b>, pulsando «Hacer una solicitud». No se acepta ninguna solicitud por WhatsApp, por correo electrónico ni '
@@ -209,7 +209,7 @@ L = {
           '<li><b>Solicitudes afectadas:</b> aplazamiento de una clase, aviso de ausencia, cambio de horario, solicitud de pausa y solicitud de baja.</li>\n'
           '<li><b>Mensajes a la administración:</b> todo mensaje se envía desde el soporte de la cuenta. No se acepta ningún mensaje por correo electrónico.</li>\n'
           '<li><b>Registro horario:</b> la fecha y la hora de una solicitud son las que registra la plataforma. Los plazos de este reglamento se calculan a partir de ese registro.</li>\n'
-          '<li><b>Baja sin solicitud:</b> el alumno que deja de asistir sin haber solicitado una pausa o la baja desde su cuenta verá sus sesiones renovarse. Estas sesiones siguen debiéndose, y el '
+          '<li><b>Baja sin solicitud:</b> el alumno que deja de asistir sin haber solicitado una pausa o la baja desde su cuenta verá renovarse sus sesiones con renovación automática. Estas sesiones siguen debiéndose, y el '
           'alumno queda registrado como deudor ante el instituto.</li>\n'
           '<li><b>Diagnóstico de la plataforma:</b> ante un problema técnico, el instituto se basa en el diagnóstico de la plataforma para determinar su origen (<a href="#art-13">artículo '
           '13</a>).</li>\n'
@@ -231,21 +231,22 @@ L = {
                '<li>En caso de incumplimiento, el alumno recibe un primer y luego un segundo aviso. Al siguiente incumplimiento, se le retira el acceso a la mensajería.</li>\n'
                '</ul>'),
               ('Solicitudes desde la cuenta',
-               '<p>Cada solicitud tiene un plazo mínimo, calculado según el registro horario de la plataforma. Una solicitud fuera de plazo o hecha fuera de la cuenta se considera no realizada.</p>\n'
-               '<table><tr><th>Solicitud</th><th>Plazo mínimo</th><th>Artículo</th></tr>\n'
-               '<tr><td>Aplazamiento de una clase</td><td>24 h antes de la clase</td><td><a href="#art-7">7</a></td></tr>\n'
-               '<tr><td>Aviso de ausencia</td><td>24 h antes de la clase</td><td><a href="#art-6">6</a></td></tr>\n'
-               '<tr><td>Cambio de horario</td><td>24 h antes de la clase</td><td><a href="#art-4">4</a></td></tr>\n'
-               '<tr><td>Pausa (3 clases o más)</td><td>7 días antes del inicio de la pausa</td><td><a href="#art-8">8</a></td></tr>\n'
-               '<tr><td>Baja de la suscripción</td><td>7 días antes del final de la sesión</td><td><a href="#art-9">9</a></td></tr>\n'
-               '<tr><td>Renovación (pago por transferencia)</td><td>Antes del final de cada sesión</td><td><a href="#art-10">10</a></td></tr>\n'
-               '<tr><td>Ausencia el día de un examen</td><td>Antes del examen, con justificante</td><td><a href="#art-11">11</a></td></tr>\n'
-               '<tr><td>Problema técnico</td><td>Antes del inicio de la clase</td><td><a href="#art-13">13</a></td></tr>\n'
-               '<tr><td>Reclamación</td><td>Como máximo 24 h después de los hechos</td><td><a href="#art-14">14</a></td></tr></table>\n'
-               '<ul>\n'
-               '<li>El alumno o su padre o madre consulta regularmente la cuenta: respuestas de la administración, observaciones de los profesores, deberes y notificaciones.</li>\n'
-               '<li>Las respuestas de la administración se envían a la cuenta.</li>\n'
-               '</ul>'),
+               """<p>Cada solicitud tiene un plazo mínimo, calculado según el registro horario de la plataforma. Una solicitud fuera de plazo o hecha fuera de la cuenta se considera no realizada.</p>
+<table><tr><th>Solicitud</th><th>Plazo mínimo</th><th>Artículo</th></tr>
+<tr><td>Aplazamiento de una clase</td><td>24 h antes de la clase</td><td><a href="#art-7">7</a></td></tr>
+<tr><td>Aviso de ausencia</td><td>24 h antes de la clase</td><td><a href="#art-6">6</a></td></tr>
+<tr><td>Cambio de horario</td><td>24 h antes de la clase</td><td><a href="#art-4">4</a></td></tr>
+<tr><td>Pausa (3 clases o más)</td><td>7 días antes del inicio de la pausa</td><td><a href="#art-8">8</a></td></tr>
+<tr><td>Baja de la suscripción</td><td>En cualquier momento, sin preaviso</td><td><a href="#art-9">9</a></td></tr>
+<tr><td>Renovación (pago por transferencia)</td><td>Antes del final de cada sesión</td><td><a href="#art-10">10</a></td></tr>
+<tr><td>Ausencia el día de un examen</td><td>Antes del examen, con justificante</td><td><a href="#art-11">11</a></td></tr>
+<tr><td>Reembolso o saldo a favor</td><td>Antes de la primera clase de la sesión</td><td><a href="#art-12">12</a></td></tr>
+<tr><td>Problema técnico</td><td>Antes del inicio de la clase</td><td><a href="#art-13">13</a></td></tr>
+<tr><td>Reclamación</td><td>Como máximo 24 h después de los hechos</td><td><a href="#art-14">14</a></td></tr></table>
+<ul>
+<li>El alumno o su padre o madre consulta regularmente la cuenta: respuestas de la administración, observaciones de los profesores, deberes y notificaciones.</li>
+<li>Las respuestas de la administración se envían a la cuenta.</li>
+</ul>"""),
               ('Material',
                '<p>Se recomienda un ordenador y una tableta como mínimo; se desaconseja el teléfono móvil y el instituto no garantiza el buen funcionamiento de las herramientas en ese '
                'dispositivo.</p>\n'
@@ -257,12 +258,11 @@ L = {
                '</ul>\n'
                '<p>Todo problema detectado durante esta prueba se comunica antes del inicio de la clase (<a href="#art-13">artículo 13</a>).</p>'),
               ('Horarios',
-               '<p>El alumno cambia él mismo de horario desde su cuenta, al menos 24 h antes de la clase. El cambio se acepta automáticamente.</p>\n'
-               '<ul>\n'
-               '<li>El instituto puede pedir al alumno que cambie de horario si un profesor deja su actividad o si una oración coincide con el horario. El alumno es informado en su cuenta.</li>\n'
-               '<li>Solo los alumnos suscritos (pago con tarjeta bancaria) conservan la prioridad sobre su horario. El horario de un alumno no suscrito no está garantizado (<a '
-               'href="#art-10">artículo 10</a>).</li>\n'
-               '</ul>'),
+               """<p>El alumno cambia él mismo de horario desde su cuenta, al menos 24 h antes de la clase. El cambio se acepta automáticamente.</p>
+<ul>
+<li>El instituto puede pedir al alumno que cambie de horario si un profesor deja su actividad o si una oración coincide con el horario. El alumno es informado en su cuenta.</li>
+<li>Solo los alumnos suscritos (pago con tarjeta y renovación automática) conservan la prioridad sobre su horario. El horario de un alumno no suscrito no está garantizado (<a href="#art-10">artículo 10</a>).</li>
+</ul>"""),
               ('Organización general de los estudios',
                '<p>El alumno debe hacer obligatoriamente todos los deberes que le den sus profesores.</p>\n'
                '<ul>\n'
@@ -307,29 +307,27 @@ L = {
                '<li>Sin solicitud de pausa en la cuenta, o con una solicitud hecha menos de 7 días antes, las clases restantes se pierden. Las sesiones siguen renovándose y siguen debiéndose.</li>\n'
                '</ul>'),
               ('Baja de la suscripción',
-               '<p>La suscripción es <b>sin permanencia</b>: el alumno puede darse de baja en cualquier momento desde su cuenta («Hacer una solicitud» → baja), al menos 7 días antes del final de la '
-               'sesión en curso.</p>\n'
-               '<ul>\n'
-               '<li>La sesión en curso continúa hasta su fin; después no se realiza ningún cobro más.</li>\n'
-               '<li>Sin solicitud de baja en ese plazo, la nueva sesión se renueva y se debe.</li>\n'
-               '<li>El alumno que deja las clases sin solicitar la baja en su cuenta verá sus sesiones renovarse. Estas sesiones siguen debiéndose, y el alumno queda registrado como deudor ante el '
-               'instituto.</li>\n'
-               '<li>El alumno que vuelve tras una baja se reinscribe sin prioridad sobre su antiguo horario ni su antiguo profesor.</li>\n'
-               '</ul>'),
+               """<p>La suscripción es <b>sin permanencia</b>: el alumno puede darse de baja en cualquier momento desde su cuenta («Hacer una solicitud» → baja), <b>sin preaviso ni condiciones</b>. La baja tiene efecto desde la solicitud.</p>
+<ul>
+<li>La sesión en curso, ya pagada, continúa hasta su fin; después no se realiza ningún cobro más.</li>
+<li>Si la sesión siguiente ya se ha renovado, la baja ya no puede pedirse para la sesión que termina: se pide para la nueva sesión.</li>
+<li>Sin solicitud de baja, las sesiones siguen renovándose.</li>
+<li>El alumno que vuelve tras una baja se reinscribe sin prioridad sobre su antiguo horario ni su antiguo profesor.</li>
+</ul>"""),
               ('Modalidades de pago',
-               '<p>Se ofrecen dos formas de pago: tarjeta bancaria con suscripción automática, o transferencia bancaria sin suscripción.</p>\n'
-               '<table><tr><th></th><th>Tarjeta bancaria</th><th>Transferencia bancaria</th></tr>\n'
-               '<tr><td>Suscripción</td><td>Sí, renovada automáticamente cada 4 semanas</td><td>No</td></tr>\n'
-               '<tr><td>Permanencia</td><td>Ninguna: baja posible en cualquier momento, 7 días antes del final de la sesión</td><td>Ninguna</td></tr>\n'
-               '<tr><td>Renovación</td><td>Automática, mediante cobro</td><td>Se solicita desde la cuenta antes del final de cada sesión</td></tr>\n'
-               '<tr><td>Prioridad sobre el horario</td><td>Sí</td><td>No, horario no garantizado</td></tr></table>\n'
-               '<ul>\n'
-               '<li><b>Tarjeta bancaria:</b> el pago se realiza mediante un enlace seguro. Sin solicitud de baja al menos 7 días antes del final de la sesión, la nueva sesión se renueva y se '
-               'debe.</li>\n'
-               '<li><b>Transferencia bancaria:</b> antes del final de cada sesión, el alumno solicita la renovación desde su cuenta y paga la sesión siguiente, eligiendo el mismo horario si está '
-               'libre u otro horario. El instituto no garantiza su horario a un alumno no suscrito.</li>\n'
-               '<li><b>Descuento familiar:</b> 10 % en las sesiones a partir de dos inscritos de una misma familia.</li>\n'
-               '</ul>'),
+               """<p>El pago se realiza con tarjeta bancaria, con o sin renovación automática, o por transferencia bancaria. En un pedido para varios hijos, una sola elección vale para todo el pedido.</p>
+<table><tr><th></th><th>Tarjeta, con renovación automática</th><th>Tarjeta sin renovación, o transferencia</th></tr>
+<tr><td>Periodo pagado</td><td>4 semanas y después renovación automática</td><td>Solo 4 semanas</td></tr>
+<tr><td>Sesión siguiente</td><td>Se renueva y se cobra automáticamente</td><td>Se reserva desde la cuenta antes del final de la sesión</td></tr>
+<tr><td>Horario</td><td>Reservado mientras no se pida la baja</td><td>Reservado para las 4 semanas; después puede ocuparlo otro alumno</td></tr>
+<tr><td>Si suben los precios</td><td>Precio conservado mientras se mantenga la misma modalidad</td><td>El nuevo precio se aplica a la sesión siguiente</td></tr>
+<tr><td>Baja</td><td>En cualquier momento, sin preaviso ni condiciones</td><td>No hay que pedirla</td></tr></table>
+<ul>
+<li><b>Pago con tarjeta rechazado:</b> se avisa al alumno por correo y dispone de 48 horas desde el envío para pagar. Pasado ese plazo, la sesión se suspende y el horario queda libre.</li>
+<li>Si la sesión no ha empezado, se anula y no se debe.</li>
+<li>Si ha empezado, aunque el alumno no haya asistido, se debe en su totalidad y constituye una deuda hasta su pago.</li>
+<li><b>Descuento familiar:</b> 10 % en las sesiones a partir de dos inscritos de una misma familia.</li>
+</ul>"""),
               ('Exámenes',
                '<p>Un examen es obligatorio al final de cada sesión o de cada libro; hay que obtener <b>como mínimo un 70 %</b> para pasar al nivel superior.</p>\n'
                '<ul>\n'
@@ -341,12 +339,15 @@ L = {
                '<li>El examen se imprime antes del inicio de la clase. Si no está impreso, la clase se anula y se cuenta como realizada.</li>\n'
                '</ul>'),
               ('Reembolsos',
-               '<p>No se realiza ningún reembolso después del pago.</p>\n'
-               '<ul>\n'
-               '<li>En cuanto una sesión se renueva, se debe, aunque el alumno no haya empezado a estudiarla.</li>\n'
-               '<li>Un alumno expulsado del instituto no es reembolsado.</li>\n'
-               '<li>Las clases aplazadas por el instituto (ausencia del profesor, fallo de la plataforma) se recuperan, no se reembolsan.</li>\n'
-               '</ul>'),
+               """<p>Una sesión pagada puede reembolsarse <b>solo si no ha empezado</b>. La solicitud se hace desde la cuenta y la administración la valida.</p>
+<ul>
+<li>Se descuentan 15 € de gastos de gestión por alumno y los gastos de pago.</li>
+<li>El libro no se reembolsa nunca.</li>
+<li>Una sesión empezada no se reembolsa, aunque el alumno no haya asistido a la clase.</li>
+<li><b>Saldo a favor:</b> en lugar del reembolso, el alumno puede elegir un saldo a favor. Conserva el importe completo de la sesión, sin ningún gasto. Esta elección es definitiva: después ya no es posible el reembolso.</li>
+<li>Un alumno expulsado del instituto no es reembolsado.</li>
+<li>Las clases aplazadas por el instituto (ausencia del profesor, fallo de la plataforma) se recuperan, no se reembolsan.</li>
+</ul>"""),
               ('Problemas técnicos y diagnóstico',
                '<p>Ante cualquier problema en la plataforma de enseñanza (micrófono, auriculares, sonido, conexión, acceso), el instituto realiza un diagnóstico en la plataforma para determinar de '
                'dónde viene el problema.</p>\n'
@@ -402,8 +403,8 @@ L = {
   body="""<h2 id="editeur">Editor</h2><p>Este sitio es editado por <strong>AL-FISSAH LLC</strong>, sociedad de responsabilidad limitada del Estado de Nuevo México (EE. UU.), con domicilio social en 530B Harkle Rd Ste 100, Santa Fe, NM 87505-4739, Estados Unidos. Contacto: <a href="mailto:contact@al-fissah.com">contact@al-fissah.com</a>.</p>
 <h2 id="hebergement">Alojamiento</h2><p>El sitio al-fissah.com está alojado por LWS (Ligne Web Services), 10 rue Penthièvre, 75008 Paris, France, <a href="https://www.lws.fr" rel="noopener">www.lws.fr</a>.</p>
 <h2 id="propriete">Propiedad intelectual</h2><p>Todo el sitio — textos, manuales, audios, ilustraciones, logotipo y la denominación «Al-Fissah» — está protegido por el derecho de propiedad intelectual y sigue siendo propiedad exclusiva de Al-Fissah LLC o de sus socios. Queda prohibida toda reproducción, representación, adaptación o difusión, total o parcial, sin autorización escrita previa. Los materiales pedagógicos entregados a los alumnos son de uso estrictamente personal, en el marco de las clases.</p>
-<h2 id="cgv">Condiciones de venta</h2><p>Las clases se venden por sesiones de 4 semanas, pagaderas por adelantado con tarjeta (Stripe) o transferencia. El pago con tarjeta funciona como suscripción, renovada automáticamente cada 4 semanas sin permanencia; la baja se solicita desde la cuenta del alumno al menos 7 días antes del fin de la sesión en curso. El pago por transferencia no implica suscripción: cada sesión se renueva a petición desde la cuenta, antes del fin de la anterior. Los precios se indican en euros en la página <a href="tarifs.html">Precios</a>. La clase de prueba de 30 minutos es gratuita y sin obligación de compra.</p>
-<p>Toda inscripción es definitiva: no se concede aplazamiento ni reembolso tras el pago de la sesión, conforme al <a href="reglement.html">reglamento interno</a>, que forma parte integrante de estas condiciones.</p>
+<h2 id="cgv">Condiciones de venta</h2><p>Las clases se venden por sesiones de 4 semanas, pagaderas por adelantado con tarjeta (Stripe) o transferencia. El pago con tarjeta se hace, a elección, con renovación automática cada 4 semanas y sin permanencia (la baja se solicita en cualquier momento desde la cuenta del alumno, sin preaviso), o sin renovación automática, para una sola sesión. El pago por transferencia no implica suscripción: cada sesión se renueva a petición desde la cuenta, antes del fin de la anterior. Los precios se indican en euros en la página <a href="tarifs.html">Precios</a>. La clase de prueba de 30 minutos es gratuita y sin obligación de compra.</p>
+<p>Una sesión pagada que no ha empezado puede reembolsarse, menos 15 € de gastos de gestión por alumno y los gastos de pago, o conservarse como saldo a favor por su importe completo; la elección del saldo es definitiva. El libro no se reembolsa nunca, ni tampoco una sesión empezada, conforme al <a href="reglement.html">reglamento interno</a>, que forma parte integrante de estas condiciones.</p>
 <p>Los alumnos residentes en la Unión Europea disfrutan del derecho de desistimiento de 14 días previsto por la legislación de consumo de su país de residencia. Al tratarse de un servicio cuya ejecución comienza en la fecha acordada, el alumno que solicite el inicio de las clases antes de que expire ese plazo reconoce que el derecho de desistimiento se extingue para las prestaciones ya ejecutadas.</p>
 <h2 id="droit">Ley aplicable</h2><p>El presente aviso legal y la relación contractual con Al-Fissah LLC se rigen por la ley del Estado de Nuevo México (EE. UU.), sin perjuicio de las disposiciones imperativas de protección al consumidor aplicables en su país de residencia habitual. Todo litigio se tratará primero de forma amistosa con la administración; a falta de acuerdo, corresponderá a los tribunales competentes de Nuevo México, salvo cuando la ley del país de residencia del consumidor reserve la competencia a sus propios tribunales.</p>
 <h2 id="confidentialite">Política de privacidad</h2>
